@@ -272,6 +272,36 @@ async function isRevived(item) {
   return Date.now() - started > RESTORED_AGE_MS;
 }
 
+// How long after a browser session begins a reappearing capture still counts
+// as revived rather than clicked. Long enough to cover a slow startup with
+// several downloads being restored, short enough that a deliberate
+// re-download a minute later still prompts.
+const ZOMBIE_WINDOW_MS = 60_000;
+
+/**
+ * isRevived trusts the resumed download to report its original startTime.
+ * Observed 2026-11-25: after a scheduled shutdown mid-session, Brave revived
+ * a capture at the next launch with a startTime recent enough to read as a
+ * fresh click, so the user was prompted to approve a link that had expired
+ * overnight.
+ *
+ * Our own record does not depend on the browser's timestamp. A URL this
+ * extension captured in an earlier session, arriving again in the first
+ * moments of a new one, was revived by the browser: the cancel and erase
+ * after that capture never landed before the browser closed.
+ */
+async function isZombieOfPreviousSession(url, rawUrl) {
+  const sessionStart = await sessionStartReady;
+  // Without storage.session there are no session boundaries to compare
+  // against; isRevived's own age fallback is the only defence available.
+  if (!sessionStart) return false;
+  if (Date.now() - sessionStart > ZOMBIE_WINDOW_MS) return false;
+
+  const { captured } = await chrome.storage.local.get({ captured: {} });
+  const capturedAt = captured[url] ?? captured[rawUrl];
+  return typeof capturedAt === "number" && capturedAt < sessionStart;
+}
+
 async function captureDownload(item) {
   await configReady;
   if (!config.enabled || !config.token) return;
@@ -280,6 +310,14 @@ async function captureDownload(item) {
   if (!/^https?:\/\//i.test(url)) return; // leave blob:, data:, file: alone
   if (url.startsWith(`http://127.0.0.1:${config.port}`)) return;
   if (handedBack.delete(url)) return;
+
+  // Revived from an earlier session by our own record, whatever startTime
+  // says. Checked before isRevived because it catches the case isRevived
+  // misses: a resumed download that reports a fresh start.
+  if (await isZombieOfPreviousSession(url, item.url)) {
+    cancelAndErase(item.id);
+    return;
+  }
 
   // A download the browser revived from an earlier session, not a click just
   // now: never prompt for it. If Apex already took it over, it is a leftover
