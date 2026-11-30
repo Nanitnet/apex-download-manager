@@ -77,21 +77,20 @@ export const PHASES: Phase[] = [
   {
     id: "1.2.3",
     title: "1.2.3",
-    when: "This week",
-    status: "now",
+    when: "1 Dec 2026",
+    status: "shipped",
     summary: "A cleaner download prompt and an About page.",
     items: [
       { text: "Restyled browser capture prompt", done: true },
       { text: "Settings > About", done: true },
       { text: "Library updates, incl. Tauri CLI 2.12.6", done: true },
-      { text: "Tag, release, VirusTotal scan, winget / Scoop / Chocolatey" },
     ],
   },
   {
     id: "december",
     title: "Launch prep",
     when: "December",
-    status: "next",
+    status: "now",
     summary: "Proof before reach.",
     items: [
       { text: "Honest benchmark: method, raw numbers, where Apex loses" },
