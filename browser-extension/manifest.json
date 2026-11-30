@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Apex Download Manager",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "description": "Send downloads to Apex Download Manager: multi-connection speed, pause/resume, scheduling.",
   "permissions": ["downloads", "downloads.ui", "cookies", "contextMenus", "storage", "notifications", "activeTab", "webRequest"],
   "host_permissions": ["http://*/*", "https://*/*"],
