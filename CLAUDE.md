@@ -57,6 +57,8 @@ Backend → frontend communication is via Tauri events: `download:changed`, `dow
 
 `bg.js` cancels the browser's download immediately (during `onDeterminingFilename`, before any Save As dialog), hands the URL + cookie/referer/UA to Apex's capture endpoint, and **restarts the download in the browser if Apex is unreachable or rejects it** - nothing is ever lost. Extra care in the startup path: Chromium auto-resumes interrupted downloads before Apex is running, so a sweep erases entries Apex already owns and restored downloads that can't reach Apex are dropped (with a notification) rather than re-prompted. Pairing: token copied from Apex Settings → pasted in the extension popup.
 
+Before an extension release, run the end-to-end test: `cd browser-extension/tests; npm install; npm test` (~90 s). It drives a throwaway Brave profile against a mock Apex on port 43667, so a running Apex is untouched. `node e2e-test.mjs <folder>` tests another copy, e.g. an older version, to prove a test catches a bug. `tests/` is outside the zip file list.
+
 Store packages: run `powershell -File browser-extension\build-zips.ps1` after any extension change. It emits three zips at the repo root from one source: `browser-extension.zip` (Firefox/AMO, manifest as-is), `browser-extension-chromium.zip` (Edge: no `browser_specific_settings`, `service_worker` only), `browser-extension-chrome.zip` (Chrome Web Store: additionally strips the video-grab feature and `activeTab`, since CWS bans streaming-media grabbers). The grab code is fenced by `#grab-begin`/`#grab-end` markers - keep them balanced. Store copy lives in `STORE_LISTING.md` / `SUBMISSION_NOTES.md`.
 
 ## Website
