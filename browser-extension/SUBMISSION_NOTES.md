@@ -190,7 +190,25 @@ the last *published* version, not the last one you uploaded. If a version
 was cancelled before review, its changes were never seen, so fold them
 into these notes too.
 
-**v1.3.4 (paste this):**
+**v1.3.8 (paste this; last published on Edge: 1.3.7):**
+
+```
+What changed since 1.3.7
+
+One bug fix in bg.js. No new permissions; the manifest changes only the version number.
+
+The fix: if the browser exits before the extension's cancel and erase of a captured download lands, Edge and other Chromium browsers can resume that download at the next launch with a fresh start time. The existing "revived download" check then let it through, and the desktop app asked the user to approve a link they never clicked. The extension already keeps a local record of URLs it handed to the app (storage.local, URL to timestamp, pruned after 14 days) and the time the browser session started (storage.session). A captured URL from an earlier session that reappears within 60 seconds of the new session starting is now cancelled and erased without contacting the app. Nothing new is stored or sent.
+
+Standing notes
+- No build step: plain unminified JavaScript, no bundler, minifier or external libraries. The package is the source.
+- No remote code and no requests to any remote server. The only destination is http://127.0.0.1:<port>, the Apex desktop app on the user's own machine, gated by a pairing token the user approves in the app.
+- No content scripts; no page content is read. No analytics or data collection.
+- No test account needed.
+
+Testing without the app: downloads are handed straight back to the browser and complete normally; the popup shows "Apex isn't running". Full path: install the free Windows app from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, and approve the prompt in the app.
+```
+
+**v1.3.4 (published, kept for reference):**
 
 ```
 New since 1.3.2 (1.3.3 was never submitted)
