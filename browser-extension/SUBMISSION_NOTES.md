@@ -94,7 +94,7 @@ Standing notes
 - No content scripts; no page content is read.
 - No analytics, telemetry or data collection. The manifest declares data_collection_permissions: none.
 
-Testing without the app: a download is handed straight back to the browser and completes normally, and the popup shows "Apex isn't running". Nothing is lost.
+Testing without the app: a download is handed straight back to the browser and completes normally, and the popup shows "Apex app not reachable". Nothing is lost.
 
 Full path: install the free Windows app from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, and approve the prompt in the app.
 ```
@@ -122,7 +122,7 @@ Standing notes
 - No content scripts; no page content is read.
 - No analytics, telemetry or data collection. The manifest declares data_collection_permissions: none.
 
-Testing without the app: a download is handed straight back to the browser and completes normally, the popup shows "Apex isn't running", and the grab button reports it could not reach Apex. Nothing is lost.
+Testing without the app: a download is handed straight back to the browser and completes normally, the popup shows "Apex app not reachable", and the grab button reports it could not reach Apex. Nothing is lost.
 
 Full path: install the free Windows app (1.0.10 or newer) from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, and approve the prompt in the app.
 ```
@@ -205,7 +205,7 @@ Standing notes
 - No content scripts; no page content is read. No analytics or data collection.
 - No test account needed.
 
-Testing without the app: downloads are handed straight back to the browser and complete normally; the popup shows "Apex isn't running". Full path: install the free Windows app from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, and approve the prompt in the app.
+Testing without the app: downloads are handed straight back to the browser and complete normally; the popup shows "Apex app not reachable". Full path: install the free Windows app from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, and approve the prompt in the app.
 ```
 
 **v1.3.4 (published, kept for reference):**
@@ -227,7 +227,7 @@ Standing notes
 - No remote requests. The only destination is http://127.0.0.1, the Apex app on the user's machine, gated by a pairing token the user approves in the app.
 - No content scripts, no analytics, no data collection.
 
-Without the app: a download is handed back to the browser and completes, the popup shows "Apex isn't running", and grab reports it could not reach Apex.
+Without the app: a download is handed back to the browser and completes, the popup shows "Apex app not reachable", and grab reports it could not reach Apex.
 
 Full path: install the free Windows app (1.0.10+) from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, approve in the app.
 ```
@@ -599,6 +599,18 @@ The answer, if asked, is that nothing leaves the user's machine.
 **Privacy policy URL:** https://apexdownloadmanager.com/privacy.html
 (verified live 2026-07-27, and its text matches these declarations).
 
+### v1.3.8 upload (last published on Chrome: 1.3.7)
+
+The Chrome dashboard has no per-version release-notes or reviewer-notes
+field: an update is the package upload plus the standing tabs below. For
+1.3.8 nothing on those tabs changes (same permissions, no new data
+handling), so upload `browser-extension-chrome.zip` on the Package tab and
+submit for review. If a free-text "what changed" box does appear, paste:
+
+```
+Bug fix only, no new permissions. If the browser closed before the extension's cancel of a captured download landed, Chrome could resume it on the next launch and the desktop app asked the user to approve a link they never clicked. A URL the extension handed to the app in an earlier session that reappears within 60 seconds of a new session is now cancelled and erased without contacting the app. Nothing new is stored or sent.
+```
+
 ### Test instructions (500 char limit, Username and Password left empty)
 
 There is no account, so both credential boxes stay blank. The instruction
@@ -610,7 +622,7 @@ edited.
 ```
 No account or credentials needed.
 
-Windows only. Install the free app: https://apexdownloadmanager.com
+Windows or Linux. Install the free app: https://apexdownloadmanager.com
 
 Click the extension icon, choose "Pair with Apex app", and approve the prompt that opens in the app. Then download any file: Apex takes over and the browser's own download is cancelled. Right-click a link for "Download with Apex".
 
