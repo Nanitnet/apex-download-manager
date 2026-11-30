@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
   Archive,
@@ -9,10 +9,11 @@ import {
   File,
   FileText,
   FolderOpen,
+  Globe,
   Image as ImageIcon,
+  Link2,
   Music,
   Package,
-  ShieldAlert,
   X,
 } from "lucide-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -170,8 +171,8 @@ export function CapturePopup() {
     const raf = requestAnimationFrame(() => {
       const h = bodyRef.current?.offsetHeight ?? 0;
       if (h > 0) {
-        // 36px draggable header + 16px padding top and bottom.
-        const total = Math.min(Math.max(h + 36 + 32, 300), 800);
+        // The measured body holds the header and its own padding.
+        const total = Math.min(Math.max(h, 240), 800);
         appWindow.setSize(new LogicalSize(440, total)).catch(() => {});
       }
     });
@@ -189,94 +190,90 @@ export function CapturePopup() {
     freeBytes !== null &&
     current.sizeBytes > freeBytes;
 
-  return (
-    <div className="h-screen w-screen bg-card overflow-hidden flex flex-col select-none">
-      {/* Draggable header (window has no OS chrome). */}
-      <div
-        data-tauri-drag-region
-        className="flex items-center justify-between px-4 h-9 shrink-0 border-b border-white/[0.06]"
-      >
-        <span className="flex items-center gap-1.5 text-[11px] font-medium text-ink-muted pointer-events-none">
-          <LogoBadge className="w-4 h-4" />
-          Apex Download Manager
-        </span>
-        <button
-          onClick={() => resolve(false)}
-          className="text-ink-muted hover:text-ink transition-colors"
-          title="Block"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-      </div>
+  const showPage = !!current?.referrer && hostOf(current.referrer) !== host;
 
+  return (
+    <div className="h-screen w-screen bg-card overflow-hidden select-none">
       {/* overflow-y-auto is the last-resort safety net: the window normally
           auto-sizes to fit, so the scrollbar only appears if that fails. */}
-      <div className="flex-1 p-4 overflow-y-auto overflow-x-hidden">
-        <AnimatePresence mode="wait">
-          {current && (
-            <motion.div
-              ref={bodyRef}
-              key={current.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.14 }}
-            >
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center shrink-0">
-                  <ShieldAlert className="w-4 h-4 text-on-accent" />
-                </span>
-                <h1 className="text-sm font-semibold text-ink">
-                  Approve download?
-                </h1>
-                {queue.length > 1 && (
-                  <span className="text-[11px] text-ink-muted ml-auto">
-                    1 of {queue.length}
-                  </span>
-                )}
-              </div>
+      <div className="h-full overflow-y-auto overflow-x-hidden">
+        {current && (
+          // Keyed, enter-only fade: AnimatePresence mode="wait" can wedge under
+          // React 19 StrictMode and leave the next capture unmounted.
+          <motion.div
+            ref={bodyRef}
+            key={current.id}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
+            className="relative bg-gradient-to-b from-white/[0.025] to-transparent p-4"
+          >
+            {/* Drag by the header strip (no OS chrome); its buttons still click. */}
+            <div data-tauri-drag-region className="absolute inset-x-0 top-0 h-12" />
 
-              <div className="mb-3 rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-2">
-                <span className="text-[10px] font-medium text-ink-muted block">
-                  From
+            <div className="relative flex items-center gap-2.5">
+              <LogoBadge className="w-[26px] h-[26px] shrink-0 pointer-events-none" />
+              <h1 className="flex-1 text-sm font-medium text-ink pointer-events-none">
+                Approve download?
+              </h1>
+              {queue.length > 1 && (
+                <span className="text-[11.5px] text-ink-muted tabular-nums pointer-events-none">
+                  1 of {queue.length}
                 </span>
-                <span className="text-sm text-ink font-medium block truncate" title={host}>
-                  {host}
-                </span>
-                <span
-                  className="text-[10px] text-ink-muted block mt-0.5 truncate"
-                  title={current.url}
-                >
-                  {current.url}
-                </span>
-                {current.url.startsWith("http://") && (
-                  <span className="text-[10px] text-warning block mt-0.5">
-                    Not encrypted: plain HTTP
+              )}
+              <button
+                onClick={() => resolve(false)}
+                className="text-ink-muted hover:text-ink transition-colors"
+                title="Block"
+                aria-label="Block"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* The file, then where it comes from: one grouped list. */}
+            <div className="mt-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] overflow-hidden">
+              <div className="flex items-center gap-3 px-3 py-2.5">
+                <CategoryIcon className="w-4 h-4 text-ink-muted shrink-0" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[13px] text-ink font-medium truncate" title={fileName}>
+                    {fileName || "Unnamed file"}
                   </span>
-                )}
-                {current.referrer && hostOf(current.referrer) !== host && (
-                  <span
-                    className="text-[10px] text-ink-muted block mt-1 truncate"
-                    title={current.referrer}
-                  >
-                    Page: <span className="text-ink-mid">{hostOf(current.referrer)}</span>
-                  </span>
-                )}
-                <div className="flex items-center gap-2 mt-1.5">
-                  {ext && (
-                    <>
-                      <CategoryIcon className="w-3.5 h-3.5 text-ink-muted" />
-                      <span className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-[9px] font-semibold text-ink-mid tracking-wide">
-                        {ext}
-                      </span>
-                    </>
-                  )}
-                  <span className="text-[11px] text-ink-muted tabular-nums">
+                  <span className="block text-[11px] text-ink-muted tabular-nums mt-0.5">
+                    {ext ? `${ext} · ` : ""}
                     {current.sizeBytes > 0 ? formatBytes(current.sizeBytes) : "Size unknown"}
                   </span>
-                </div>
+                </span>
               </div>
+              <div className="relative flex items-center gap-3 px-3 py-2.5">
+                <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-white/[0.07]" />
+                <Globe className="w-4 h-4 text-ink-muted shrink-0" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[13px] text-ink truncate" title={host}>
+                    {host}
+                  </span>
+                  <span className="block text-[11px] text-ink-muted truncate mt-0.5" title={current.url}>
+                    {current.url}
+                  </span>
+                  {current.url.startsWith("http://") && (
+                    <span className="block text-[11px] text-warning mt-0.5">
+                      Not encrypted: plain HTTP
+                    </span>
+                  )}
+                </span>
+              </div>
+              {showPage && (
+                <div className="relative flex items-center gap-3 px-3 py-2.5">
+                  <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-white/[0.07]" />
+                  <Link2 className="w-4 h-4 text-ink-muted shrink-0" />
+                  <span className="flex-1 min-w-0 text-[11px] text-ink-muted truncate" title={current.referrer}>
+                    Linked from <span className="text-ink-mid">{hostOf(current.referrer!)}</span>
+                  </span>
+                </div>
+              )}
+            </div>
 
+            <div className="mt-3">
               {current.warning && (
                 <p className="flex items-start gap-1.5 text-[11px] text-warning mb-3">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-px" />
@@ -370,9 +367,9 @@ export function CapturePopup() {
                   Download
                 </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
       </div>
     </div>
   );

@@ -341,7 +341,28 @@ if (!("__TAURI_INTERNALS__" in window)) {
       totalBytes: Math.round(512 * GB),
       label: "C:",
     }),
-    list_pending_captures: () => [],
+    // Two samples so ?window=capture previews the prompt, its queue count and
+    // the "Linked from" row; the main window never asks.
+    list_pending_captures: () => [
+      {
+        id: "demo-cap-1",
+        url: "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.2.0-amd64-netinst.iso",
+        name: "debian-13.2.0-amd64-netinst.iso",
+        folder: "C:\\Users\\demo\\Downloads\\Programs",
+        referrer: "https://www.debian.org/distrib/",
+        sizeBytes: 790_626_304,
+        warning: "",
+      },
+      {
+        id: "demo-cap-2",
+        url: "http://example.com/files/report.pdf",
+        name: "report.pdf",
+        folder: "C:\\Users\\demo\\Downloads\\Documents",
+        referrer: "",
+        sizeBytes: 0,
+        warning: "",
+      },
+    ],
     // One row of each kind so ?window=progress shows every state;
     // &single shows the one-download view instead.
     list_progress_tracked: () =>
