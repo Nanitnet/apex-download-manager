@@ -19,7 +19,24 @@ What users see. Write for a user, not a reviewer: what is new, what is
 fixed, and anything that needs a matching app version. Keep it to a
 handful of bullets.
 
-**v1.3.4 (paste this).** 1.3.3 was never submitted, so this covers both:
+**v1.3.8 (paste this):**
+
+```
+Fixed in 1.3.8
+
+- No more surprise approval prompts after a browser restart. If the browser
+  closed while Apex was taking over a download, some browsers restart that
+  unfinished download on the next launch as if you had just clicked it, so
+  Apex asked you to approve a link you never clicked. The extension now
+  recognises a download it already handed to Apex in an earlier session and
+  quietly removes it. Clicking the same link again yourself still works as
+  usual.
+
+As always, if Apex is not running the download simply continues in the
+browser, so nothing is lost.
+```
+
+**v1.3.4 (published, kept for reference).** 1.3.3 was never submitted, so this covers both:
 
 ```
 New in 1.3.4
@@ -60,7 +77,29 @@ Reviewers want: what changed since the last reviewed version, why any new
 permission is there, whether a build step is involved, and how to test
 without an account. Lead with the changes, then the standing answers.
 
-**v1.3.4 (paste this, 2,695 of AMO's 3,000 characters):**
+**v1.3.8 (paste this):**
+
+```
+What changed since 1.3.7
+
+One bug fix in bg.js. No new permissions, no manifest changes beyond the version number.
+
+The fix: when the browser exits before the extension's cancel+erase of a captured download lands, Chromium-based browsers can resume that download at the next launch. Brave reported it with a fresh startTime, so the existing "revived download" check let it through and the desktop app prompted the user for a link they never clicked. The extension already keeps a local record of URLs it handed to the app (storage.local, URL to timestamp, pruned after 14 days) and the time the browser session started (storage.session). A captured URL from an earlier session that reappears within 60 seconds of the new session starting is now cancelled and erased without contacting the app. Nothing new is stored or sent.
+
+Standing notes
+
+- No build step. The zip is the source: plain unminified JavaScript, no bundler, minifier or external libraries. No source package is needed.
+- No test account needed.
+- No requests to any remote server. The only destination is http://127.0.0.1:<port>, the Apex desktop app on the user's own machine, gated by a pairing token the user approves in a native prompt in the app.
+- No content scripts; no page content is read.
+- No analytics, telemetry or data collection. The manifest declares data_collection_permissions: none.
+
+Testing without the app: a download is handed straight back to the browser and completes normally, and the popup shows "Apex isn't running". Nothing is lost.
+
+Full path: install the free Windows app from https://apexdownloadmanager.com, click "Pair with Apex app" in the popup, and approve the prompt in the app.
+```
+
+**v1.3.4 (published, kept for reference; 2,695 of AMO's 3,000 characters):**
 
 ```
 What changed since 1.3.2 (1.3.3 was never submitted, so both are here)
