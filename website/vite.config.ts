@@ -72,8 +72,10 @@ function devPulsePath(): Plugin {
     name: "dev-pulse-path",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (req.url === "/pulse" || req.url?.startsWith("/pulse?")) {
-          req.url = `/pulse.html${req.url.slice("/pulse".length)}`;
+        for (const page of ["pulse", "roadmap"]) {
+          if (req.url === `/${page}` || req.url?.startsWith(`/${page}?`)) {
+            req.url = `/${page}.html${req.url.slice(page.length + 1)}`;
+          }
         }
         next();
       });
@@ -115,6 +117,7 @@ export default defineConfig({
       input: {
         index: fileURLToPath(new URL("./index.html", import.meta.url)),
         pulse: fileURLToPath(new URL("./pulse.html", import.meta.url)),
+        roadmap: fileURLToPath(new URL("./roadmap.html", import.meta.url)),
       },
     },
   },

@@ -1,0 +1,299 @@
+/* The hidden /roadmap page. Scoped under .rm so nothing reaches the marketing
+   page. Like /pulse, it borrows the product's amber as its one accent (the
+   deliberate exception to "amber only in mockups"); radii 6/12/pill and
+   weight 590 max, as everywhere on the site. */
+
+.rm {
+  --accent: var(--mk-amber);
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px var(--gutter) 96px;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.rm-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 16px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rm-home {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  color: var(--text);
+  transition:
+    color 0.16s var(--ease),
+    transform 0.16s var(--ease);
+}
+
+.rm-home:hover {
+  color: var(--accent);
+}
+
+.rm-home:active {
+  transform: scale(0.94);
+}
+
+.rm-title h1 {
+  font-size: 30px;
+  font-weight: 590;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+}
+
+.rm-sub {
+  margin-top: 8px;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-mute);
+  text-wrap: pretty;
+}
+
+/* Timeline ---------------------------------------------------------------- */
+
+.rm-line {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+}
+
+.rm-phase {
+  display: grid;
+  grid-template-columns: 112px 28px 1fr;
+  align-items: start;
+}
+
+.rm-when {
+  padding-top: 15px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* The rail runs through every row; the dot marks the phase. */
+.rm-rail {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+}
+
+.rm-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.rm-phase:first-child .rm-rail::before {
+  top: 20px;
+}
+
+.rm-phase:last-child .rm-rail::before {
+  bottom: auto;
+  height: 20px;
+}
+
+.rm-dot {
+  position: relative;
+  margin-top: 16px;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+}
+
+.is-shipped .rm-dot {
+  background: var(--text-3);
+  border-color: var(--text-3);
+}
+
+.is-now .rm-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(230, 180, 80, 0.14);
+}
+
+.is-now .rm-when {
+  color: var(--accent);
+}
+
+/* Card -------------------------------------------------------------------- */
+
+.rm-card {
+  margin: 0 0 14px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--bg-2);
+}
+
+.is-shipped .rm-card {
+  background: transparent;
+}
+
+.is-now .rm-card {
+  border-color: rgba(230, 180, 80, 0.35);
+}
+
+.rm-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rm-card-head h2 {
+  font-size: 15px;
+  font-weight: 590;
+  letter-spacing: -0.01em;
+}
+
+.rm-pill {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.is-now .rm-pill {
+  color: var(--accent);
+  border-color: rgba(230, 180, 80, 0.35);
+}
+
+.rm-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.rm-summary {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-mute);
+}
+
+.rm-items {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.rm-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.rm-items li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.rm-items li.done .rm-text {
+  color: var(--text-mute);
+}
+
+/* A ring for to-do, a filled dot for done: readable without colour. */
+.rm-check {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+  transform: translateY(-1px);
+}
+
+.rm-items li.done .rm-check {
+  background: var(--text-3);
+  border-color: var(--text-3);
+}
+
+.is-now .rm-items li.done .rm-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.rm-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.rm-tag {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.rm-tail {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+.rm-tail a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--text-mute);
+}
+
+.rm-tail a:hover {
+  color: var(--text);
+}
+
+/* Small screens: date moves above the card, rail stays on the left. */
+@media (max-width: 640px) {
+  .rm {
+    padding-top: 36px;
+  }
+
+  .rm-phase {
+    grid-template-columns: 20px 1fr;
+  }
+
+  .rm-when {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  .rm-rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .rm-card {
+    grid-column: 2;
+  }
+
+  .rm-dot {
+    margin-top: 4px;
+  }
+
+  .rm-tag {
+    display: none;
+  }
+}

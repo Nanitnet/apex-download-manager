@@ -6,5 +6,6 @@ Disallow: /dl
 # An unlinked page of project totals. Listing it here is the point: it keeps
 # the page out of search results without pretending it is a secret.
 Disallow: /pulse
+Disallow: /roadmap
 
 Sitemap: https://apexdownloadmanager.com/sitemap.xml

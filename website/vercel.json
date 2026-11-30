@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/dl", "destination": "/api/dl" },
-    { "source": "/pulse", "destination": "/pulse.html" }
+    { "source": "/pulse", "destination": "/pulse.html" },
+    { "source": "/roadmap", "destination": "/roadmap.html" }
   ],
   "headers": [
     {
