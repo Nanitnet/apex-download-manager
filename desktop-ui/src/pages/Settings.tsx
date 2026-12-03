@@ -835,7 +835,7 @@ function AppUpdatesSection() {
   );
 }
 
-const REPO = "https://github.com/Nanitnet/apex-download-manager";
+const UPSTREAM_REPO = "https://github.com/ThembaTman0/apex-download-manager";
 
 function openExternal(url: string) {
   import("@tauri-apps/plugin-opener")
@@ -856,8 +856,8 @@ function AboutSection() {
   // One grouped list, macOS Settings style: a tinted icon tile per row,
   // hairline dividers inset past the tile, an arrow saying "opens outside".
   const links: { icon: React.ElementType; label: string; hint: string; url: string }[] = [
-    { icon: Star, label: "Поставить звезду на GitHub", hint: "Помогите другим узнать об Apex", url: REPO },
-    { icon: Bug, label: "Сообщить об ошибке", hint: "При проблемах с загрузкой приложите apex.log из раздела «Обновления»", url: `${REPO}/issues/new/choose` },
+    { icon: Star, label: "Поставить звезду на GitHub", hint: "Помогите другим узнать об Apex", url: UPSTREAM_REPO },
+    { icon: Bug, label: "Сообщить об ошибке", hint: "При проблемах с загрузкой приложите apex.log из раздела «Обновления»", url: `${UPSTREAM_REPO}/issues/new/choose` },
     { icon: Globe, label: "Сайт", hint: "apexdownloadmanager.com", url: "https://apexdownloadmanager.com/" },
     { icon: Heart, label: "Поддержать на Ko-fi", hint: "На сертификат подписи кода", url: "https://ko-fi.com/thembatman0" },
   ];
@@ -879,6 +879,21 @@ function AboutSection() {
         </p>
         <p className="mt-2 text-xs text-ink-muted">
           Свободная программа с открытым исходным кодом. Автор — Темба Нгобени, ЮАР.
+        </p>
+        <p className="mt-1 text-xs text-ink-muted">
+          На русский перевёл{" "}
+          <a
+            href="https://github.com/Nanitnet"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => {
+              event.preventDefault();
+              openExternal(event.currentTarget.href);
+            }}
+            className="text-accent-ink underline underline-offset-2"
+          >
+            Nanitnet
+          </a>
         </p>
       </div>
 
@@ -912,7 +927,7 @@ function AboutSection() {
           Конфиденциальность
         </button>
         <span className="text-ink-faint mx-2">·</span>
-        <button onClick={() => openExternal(`${REPO}/blob/main/LICENSE`)} className="text-ink-muted hover:text-ink transition-colors">
+        <button onClick={() => openExternal(`${UPSTREAM_REPO}/blob/main/LICENSE`)} className="text-ink-muted hover:text-ink transition-colors">
           Лицензия GPL-3.0
         </button>
       </p>
