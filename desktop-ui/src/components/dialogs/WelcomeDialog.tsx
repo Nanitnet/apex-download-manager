@@ -196,7 +196,7 @@ export function WelcomeDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-control shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-4">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
@@ -222,7 +222,7 @@ export function WelcomeDialog() {
                       С чего начать
                     </p>
 
-                    <section className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4">
+                    <section className="rounded-lg bg-overlay/[0.04] border border-control p-4">
                       <p className="text-sm text-ink font-medium flex items-center gap-2 mb-1">
                         <Globe className="w-4 h-4 text-accent-ink" />
                         Перехват загрузок из браузера
@@ -236,7 +236,7 @@ export function WelcomeDialog() {
                           <button
                             key={s.name}
                             onClick={() => openExternal(s.url)}
-                            className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
+                            className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-control text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                           >
                             {s.name}
                           </button>
@@ -244,7 +244,7 @@ export function WelcomeDialog() {
                       </div>
                     </section>
 
-                    <section className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4">
+                    <section className="rounded-lg bg-overlay/[0.04] border border-control p-4">
                       <p className="text-sm text-ink font-medium flex items-center gap-2 mb-1">
                         <Clapperboard className="w-4 h-4 text-accent-ink" />
                         Загрузка видео
@@ -257,13 +257,13 @@ export function WelcomeDialog() {
                           close();
                           setVideoDialogOpen(true);
                         }}
-                        className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
+                        className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-control text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                       >
                         Скачать видео
                       </button>
                     </section>
 
-                    <section className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4">
+                    <section className="rounded-lg bg-overlay/[0.04] border border-control p-4">
                       <p className="text-sm text-ink font-medium flex items-center gap-2 mb-1">
                         <FolderTree className="w-4 h-4 text-accent-ink" />
                         Сортировка загрузок
@@ -276,7 +276,7 @@ export function WelcomeDialog() {
                           close();
                           setActiveNav("settings");
                         }}
-                        className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
+                        className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-control text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                       >
                         Открыть настройки
                       </button>

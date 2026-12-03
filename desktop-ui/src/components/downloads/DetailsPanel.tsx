@@ -276,7 +276,7 @@ function UrlBlock({
                 setError(null);
               }
             }}
-            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-[11px] text-ink font-mono break-all px-2 py-1.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
+            className="w-full bg-overlay/[0.04] border border-control rounded-md text-[11px] text-ink font-mono break-all px-2 py-1.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
           />
           <p className="text-[10px] text-ink-faint mt-1 leading-relaxed">
             Загрузка продолжится с сохранённого места. Если по новой ссылке доступен другой файл, он начнёт загружаться с нуля.
@@ -345,7 +345,7 @@ function SpeedLimitRow({ id, limit }: { id: string; limit: number }) {
           onBlur={apply}
           onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
           placeholder="без ограничений"
-          className="w-20 bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-xs text-ink text-right px-2 py-1 outline-none focus:border-accent/50 transition-colors tabular-nums placeholder:text-ink-faint"
+          className="w-20 bg-overlay/[0.04] border border-control rounded-md text-xs text-ink text-right px-2 py-1 outline-none focus:border-accent/50 transition-colors tabular-nums placeholder:text-ink-faint"
         />
         <span className="text-[10px] text-ink-muted">КБ/с</span>
       </span>

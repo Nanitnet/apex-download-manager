@@ -68,7 +68,7 @@ export function ScheduleDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[400px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[400px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-control shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-1">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
@@ -92,7 +92,7 @@ export function ScheduleDialog() {
                     value={when}
                     min={toLocalInputValue(new Date())}
                     onChange={(e) => setWhen(e.target.value)}
-                    className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                    className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                   />
                 </label>
 

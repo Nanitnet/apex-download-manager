@@ -260,7 +260,7 @@ export function GrabVideoDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-control shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-5">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
@@ -275,7 +275,7 @@ export function GrabVideoDialog() {
                 </div>
 
                 {ytdlpMissing ? (
-                  <div className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4 mb-5">
+                  <div className="rounded-lg bg-overlay/[0.04] border border-control p-4 mb-5">
                     <p className="text-sm text-ink mb-1.5 font-medium">
                       yt-dlp не установлен
                     </p>
@@ -338,13 +338,13 @@ export function GrabVideoDialog() {
                               if (e.key === "Enter" && !probing) analyze();
                             }}
                             placeholder="https://www.youtube.com/watch?v=…"
-                            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                            className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                           />
                         </div>
                         <button
                           onClick={() => analyze()}
                           disabled={probing}
-                          className="px-3.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3.5 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
                         >
                           {probing ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -365,7 +365,7 @@ export function GrabVideoDialog() {
 
                     {probe && (
                       <>
-                        <div className="flex gap-3 mb-4 rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-3">
+                        <div className="flex gap-3 mb-4 rounded-lg bg-overlay/[0.04] border border-control p-3">
                           {probe.thumbnail && (
                             <img
                               src={probe.thumbnail}
@@ -415,7 +415,7 @@ export function GrabVideoDialog() {
                                 {excluded.size > 0 ? "Выбрать все" : "Снять выделение"}
                               </button>
                             </span>
-                            <div className="rounded-lg border border-overlay/[0.08] divide-y divide-overlay/[0.04] overflow-y-auto max-h-44">
+                            <div className="rounded-lg border border-control divide-y divide-overlay/[0.04] overflow-y-auto max-h-44">
                               {probe.playlist.map((entry, i) => (
                                 <label
                                   key={i}
@@ -449,7 +449,7 @@ export function GrabVideoDialog() {
                           <span className="text-xs font-medium text-ink-muted mb-1.5 block">
                             Качество
                           </span>
-                          <div className="rounded-lg border border-overlay/[0.08] divide-y divide-overlay/[0.06] overflow-hidden">
+                          <div className="rounded-lg border border-control divide-y divide-overlay/[0.06] overflow-hidden">
                             {probe.options.map((opt, i) => (
                               <button
                                 key={opt.selector + opt.label}
@@ -507,7 +507,7 @@ export function GrabVideoDialog() {
                               <select
                                 value={subtitleLang}
                                 onChange={(e) => setSubtitleLang(e.target.value)}
-                                className="w-full bg-raised text-ink border border-overlay/[0.08] rounded-lg text-sm px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                                className="w-full bg-raised text-ink border border-control rounded-lg text-sm px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                               >
                                 <option value="" className="bg-raised text-ink">
                                   Без субтитров
@@ -541,11 +541,11 @@ export function GrabVideoDialog() {
                             <input
                               value={saveDir}
                               onChange={(e) => setSaveDir(e.target.value)}
-                              className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                              className="flex-1 bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                             />
                             <button
                               onClick={browse}
-                              className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+                              className="px-3 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
                               title="Обзор…"
                             >
                               <FolderOpen className="w-4 h-4" />
@@ -561,11 +561,11 @@ export function GrabVideoDialog() {
                   <p className="text-xs text-error-soft mb-4 break-all">{error}</p>
                 )}
                 {signInGated && pendingVideoHasCookies && (
-                  <div className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-3 mb-4">
+                  <div className="rounded-lg bg-overlay/[0.04] border border-control p-3 mb-4">
                     <button
                       onClick={() => analyze(undefined, true)}
                       disabled={probing}
-                      className="px-3.5 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink hover:bg-overlay/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                      className="px-3.5 py-2 rounded-lg bg-overlay/[0.06] border border-control text-ink hover:bg-overlay/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
                     >
                       <KeyRound className="w-3.5 h-3.5" />
                       Повторить с авторизацией из браузера
@@ -582,7 +582,7 @@ export function GrabVideoDialog() {
                 )}
 
                 {stopped && (
-                  <div className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4 mb-4">
+                  <div className="rounded-lg bg-overlay/[0.04] border border-control p-4 mb-4">
                     <p className="text-sm text-ink mb-1">
                       Добавлено {stopped.ids.length} из {stopped.total}. Добавление остановлено.
                     </p>
@@ -594,7 +594,7 @@ export function GrabVideoDialog() {
                     <div className="flex gap-2">
                       <button
                         onClick={() => setOpen(false)}
-                        className="px-3.5 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
+                        className="px-3.5 py-2 rounded-lg bg-overlay/[0.06] border border-control text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                       >
                         {stopped.ids.length === 0 ? "Закрыть" : "Оставить"}
                       </button>

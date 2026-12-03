@@ -100,7 +100,7 @@ function Chip({
       {active && (
         <motion.span
           layoutId="status-filter-active"
-          className="absolute inset-0 rounded-md bg-overlay/[0.08] border border-overlay/[0.08]"
+          className="absolute inset-0 rounded-md bg-overlay/[0.08] border border-control"
           transition={{ type: "spring", bounce: 0, duration: 0.3 }}
         />
       )}

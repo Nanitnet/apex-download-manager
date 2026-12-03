@@ -151,7 +151,7 @@ export function AddUrlDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[480px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[480px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-control shadow-2xl shadow-black/40 p-6"
                 onKeyDown={(e) => {
                   const inTextarea = e.target instanceof HTMLTextAreaElement;
                   if (e.key === "Enter" && !busy && (!inTextarea || e.ctrlKey)) {
@@ -208,7 +208,7 @@ export function AddUrlDialog() {
                       onChange={(e) => setUrl(e.target.value)}
                       rows={urls.length > 1 ? 4 : 1}
                       placeholder="https://example.com/file.zip"
-                      className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
+                      className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
                     />
                   </div>
                   {/* While adding, the new entries already match themselves. */}
@@ -241,11 +241,11 @@ export function AddUrlDialog() {
                     <input
                       value={saveDir}
                       onChange={(e) => setSaveDir(e.target.value)}
-                      className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                      className="flex-1 bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                     />
                     <button
                       onClick={browse}
-                      className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+                      className="px-3 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
                       title="Обзор…"
                     >
                       <FolderOpen className="w-4 h-4" />
@@ -262,7 +262,7 @@ export function AddUrlDialog() {
                     value={fileName}
                     onChange={(e) => setFileName(e.target.value)}
                     placeholder="Оставьте пустым, чтобы определить имя по ссылке"
-                    className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                    className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                   />
                 </label>
 

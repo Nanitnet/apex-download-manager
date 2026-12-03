@@ -16,6 +16,7 @@
   --color-card: #0f131a; /* cards, dialogs */
   --color-raised: #161b24; /* popovers, toasts, menus */
   --color-overlay: #ffffff; /* translucent borders and control backgrounds */
+  --color-control: color-mix(in srgb, var(--color-overlay) 8%, transparent);
 
   --color-accent: #94724d;
   --color-accent-hover: #aa855c;
@@ -39,11 +40,12 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #f3f5f8;
-  --color-surface: #edf0f5;
+  --color-bg: #f4f4f4;
+  --color-surface: #ebebeb;
   --color-card: #ffffff;
   --color-raised: #ffffff;
-  --color-overlay: #1b2942;
+  --color-overlay: #333333;
+  --color-control: #828282;
 
   --color-accent-hover: #a37d54;
   --color-accent-ink: #755537;
@@ -56,11 +58,11 @@
   --color-error-soft: #a52e38;
   --color-on-error: #ffffff;
 
-  --color-ink: #1c2636;
-  --color-ink-mid: #3e4b60;
-  --color-ink-muted: #526078;
-  --color-ink-faint: #5d6a80;
-  --color-ink-dim: #78859b;
+  --color-ink: #242424;
+  --color-ink-mid: #333333;
+  --color-ink-muted: #333333;
+  --color-ink-faint: #505050;
+  --color-ink-dim: #626262;
 }
 
 @layer base {

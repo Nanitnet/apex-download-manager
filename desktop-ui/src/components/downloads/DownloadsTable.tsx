@@ -486,7 +486,7 @@ function TableRow({
           // Leave focus where the chosen action put it (e.g. the address
           // field Refresh Address opens) instead of returning it to the row.
           onCloseAutoFocus={(e) => e.preventDefault()}
-          className="z-50 min-w-[190px] rounded-xl bg-raised border border-overlay/[0.08] shadow-2xl shadow-black/50 p-1.5 text-sm">
+          className="z-50 min-w-[190px] rounded-xl bg-raised border border-control shadow-2xl shadow-black/50 p-1.5 text-sm">
           <MenuItem
             icon={ExternalLink}
             label="Открыть"

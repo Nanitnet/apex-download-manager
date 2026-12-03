@@ -84,7 +84,7 @@ export function SpeedChart() {
                   if (!active || !payload?.length) return null;
                   const p = payload[0].payload as { time: number; speed: number };
                   return (
-                    <div className="rounded-lg bg-raised border border-overlay/[0.08] px-3 py-2 text-xs shadow-xl">
+                    <div className="rounded-lg bg-raised border border-control px-3 py-2 text-xs shadow-xl">
                       <p className="text-ink-muted">
                         {new Date(p.time).toLocaleTimeString("ru-RU")}
                       </p>

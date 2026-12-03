@@ -83,7 +83,7 @@ export function Toolbar() {
         onClick={() => setVideoDialogOpen(true)}
         title="Скачать видео или аудио с YouTube и других сайтов"
         aria-label="Скачать видео"
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-overlay/[0.06] border border-overlay/[0.08] hover:bg-overlay/[0.1] text-ink transition-colors ml-1 whitespace-nowrap"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-overlay/[0.06] border border-control hover:bg-overlay/[0.1] text-ink transition-colors ml-1 whitespace-nowrap"
       >
         <Clapperboard className="w-3.5 h-3.5" />
         <span className="hidden @6xl/toolbar:inline">Скачать видео</span>
@@ -177,7 +177,7 @@ export function Toolbar() {
       >
         <Command className="w-3.5 h-3.5" />
         <span className="hidden @6xl/toolbar:inline">Команды</span>
-        <kbd className="text-[10px] text-ink-faint border border-overlay/[0.08] rounded px-1 font-sans">
+        <kbd className="text-[10px] text-ink-faint border border-control rounded px-1 font-sans">
           Ctrl K
         </kbd>
       </button>
@@ -186,7 +186,7 @@ export function Toolbar() {
       <div
         className={cn(
           "relative flex items-center w-52 rounded-md border bg-overlay/[0.04] transition-colors",
-          focused ? "border-accent/50" : "border-overlay/[0.08]"
+          focused ? "border-accent/50" : "border-control"
         )}
       >
         <Search className="absolute left-2.5 w-3.5 h-3.5 text-ink-muted" />
@@ -209,7 +209,7 @@ export function Toolbar() {
             <X className="w-3.5 h-3.5" />
           </button>
         ) : (
-          <kbd className="absolute right-2 text-[10px] text-ink-faint border border-overlay/[0.08] rounded px-1 select-none">
+          <kbd className="absolute right-2 text-[10px] text-ink-faint border border-control rounded px-1 select-none">
             Ctrl F
           </kbd>
         )}
@@ -246,7 +246,7 @@ function QueueSelect({
         "relative flex items-center gap-1.5 pl-2 @max-6xl/toolbar:pr-2 @max-6xl/toolbar:py-1.5 rounded-md border bg-overlay/[0.04] cursor-pointer transition-colors",
         active
           ? "border-warning/40 text-warning"
-          : "border-overlay/[0.08] text-ink-muted hover:text-ink"
+          : "border-control text-ink-muted hover:text-ink"
       )}
     >
       <Icon className="w-3.5 h-3.5 shrink-0" />

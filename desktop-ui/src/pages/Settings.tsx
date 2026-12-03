@@ -185,7 +185,7 @@ export function SettingsPage() {
                 </p>
                 <button
                   onClick={() => setQuery("")}
-                  className="mt-2 px-3 py-1.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+                  className="mt-2 px-3 py-1.5 rounded-lg bg-overlay/[0.06] border border-control text-xs text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
                 >
                   Очистить поиск
                 </button>
@@ -203,11 +203,11 @@ export function SettingsPage() {
             <input
               value={form.downloadDir}
               onChange={(e) => update({ downloadDir: e.target.value })}
-              className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+              className="flex-1 bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
             />
             <button
               onClick={browse}
-              className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+              className="px-3 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
             >
               Обзор…
             </button>
@@ -281,7 +281,7 @@ export function SettingsPage() {
                   onChange={(e) =>
                     update({ offpeakStartMin: fromHHMM(e.target.value) })
                   }
-                  className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                  className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                 />
               </div>
               <div>
@@ -294,7 +294,7 @@ export function SettingsPage() {
                   onChange={(e) =>
                     update({ offpeakEndMin: fromHHMM(e.target.value) })
                   }
-                  className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                  className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                 />
               </div>
               <div>
@@ -322,7 +322,7 @@ export function SettingsPage() {
             onChange={(e) => update({ proxyUrl: e.target.value })}
             placeholder="Прямое соединение без прокси"
             spellCheck={false}
-            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint placeholder:font-sans px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+            className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint placeholder:font-sans px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
           />
         </Field>
         </>)}
@@ -487,7 +487,7 @@ export function SettingsPage() {
             onChange={(e) =>
               update({ queueDoneAction: e.target.value as QueueDoneAction })
             }
-            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+            className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
           >
             <option value="none" className="bg-raised text-ink">Ничего не делать</option>
             <option value="sleep" className="bg-raised text-ink">Спящий режим</option>
@@ -565,7 +565,7 @@ export function SettingsPage() {
               {form.captureAllowedHosts.map((h) => (
                 <span
                   key={h}
-                  className="flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink-mid"
+                  className="flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-overlay/[0.06] border border-control text-xs text-ink-mid"
                 >
                   {h}
                   <button
@@ -593,7 +593,7 @@ export function SettingsPage() {
           hint="Расширение использует этот токен для подключения. Замените его, если он стал известен посторонним"
         >
           <div className="flex gap-2">
-            <code className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-xs text-ink font-mono px-3 py-2.5 truncate select-text">
+            <code className="flex-1 bg-overlay/[0.04] border border-control rounded-lg text-xs text-ink font-mono px-3 py-2.5 truncate select-text">
               {form.captureToken || "-"}
             </code>
             <button
@@ -605,7 +605,7 @@ export function SettingsPage() {
                 setTokenCopied(true);
                 setTimeout(() => setTokenCopied(false), 1500);
               }}
-              className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+              className="px-3 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
               title="Копировать токен"
             >
               {tokenCopied ? (
@@ -629,7 +629,7 @@ export function SettingsPage() {
               className={
                 confirmRegen
                   ? "px-3 rounded-lg bg-warning/15 border border-warning/40 text-warning transition-colors"
-                  : "px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+                  : "px-3 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
               }
               title={
                 confirmRegen
@@ -670,7 +670,7 @@ export function SettingsPage() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ type: "spring", bounce: 0, duration: 0.3 }}
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100%-2rem)] rounded-xl bg-raised/80 border border-overlay/[0.08] backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100%-2rem)] rounded-xl bg-raised/80 border border-control backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
           >
             <div className="pl-1.5 @md/settings:pl-4 pr-1.5 py-1.5 flex items-center gap-3 whitespace-nowrap">
               {saved ? (
@@ -786,7 +786,7 @@ function AppUpdatesSection() {
         <button
           onClick={available ? installNow : checkNow}
           disabled={state === "checking" || state === "installing"}
-          className="px-4 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+          className="px-4 py-2 rounded-lg bg-overlay/[0.06] border border-control text-xs font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
         >
           {(state === "checking" || state === "installing") && (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -823,7 +823,7 @@ function AppUpdatesSection() {
       <div className="mt-5 pt-4 border-t border-overlay/[0.04]">
         <button
           onClick={() => void backend.openLogFolder().catch(() => {})}
-          className="px-3 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+          className="px-3 py-2 rounded-lg bg-overlay/[0.06] border border-control text-xs text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
         >
           Открыть папку журналов
         </button>
@@ -886,7 +886,7 @@ function AboutSection() {
         Apex загружает файлы через несколько соединений (до 32) и распределяет между ними работу по ходу загрузки. Загрузки можно продолжить после перезапуска. Расширение передаёт загрузки вместе с файлами cookie, а раздел «Скачать видео» сохраняет ролики с большинства сайтов. Ядро написано на Rust и экономно расходует память.
       </p>
 
-      <div className="rounded-xl bg-overlay/[0.04] border border-overlay/[0.08] overflow-hidden">
+      <div className="rounded-xl bg-overlay/[0.04] border border-control overflow-hidden">
         {links.map(({ icon: Icon, label, hint, url }, i) => (
           <button
             key={label}
@@ -1157,7 +1157,7 @@ function ToolRow({
       <button
         onClick={onInstall}
         disabled={disabled}
-        className="px-3 py-1.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors shrink-0"
+        className="px-3 py-1.5 rounded-lg bg-overlay/[0.06] border border-control text-xs font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors shrink-0"
       >
         {installing ? (
           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1172,7 +1172,7 @@ function ToolRow({
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="px-1.5 py-0.5 rounded bg-overlay/[0.06] border border-overlay/[0.08] font-mono text-[10px] text-ink-mid">
+    <kbd className="px-1.5 py-0.5 rounded bg-overlay/[0.06] border border-control font-mono text-[10px] text-ink-mid">
       {children}
     </kbd>
   );
@@ -1241,12 +1241,12 @@ function CategoryRules({
               placeholder={category}
               onChange={(e) => put(category, { folder: e.target.value })}
               title="Оставьте поле пустым, чтобы создать подпапку в папке загрузок. Полный путь может указывать на другой диск."
-              className="flex-1 min-w-[150px] bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint"
+              className="flex-1 min-w-[150px] bg-overlay/[0.04] border border-control rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint"
             />
             <button
               onClick={() => browseFor(category)}
               title="Обзор…"
-              className="px-2 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+              className="px-2 py-1.5 rounded-md bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
             >
               <FolderOpen className="w-3.5 h-3.5" />
             </button>
@@ -1263,7 +1263,7 @@ function CategoryRules({
                 })
               }
               title="Расширения файлов для этой папки, например heic avif"
-              className="w-28 bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint uppercase placeholder:normal-case"
+              className="w-28 bg-overlay/[0.04] border border-control rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint uppercase placeholder:normal-case"
             />
           </div>
         );
@@ -1329,7 +1329,7 @@ function ThemeField() {
         value={theme}
         disabled={saving}
         onChange={(e) => void change(e.target.value as Theme)}
-        className="w-full max-w-56 bg-raised border border-overlay/15 rounded-lg text-sm text-ink px-3 py-2.5"
+        className="w-full max-w-56 bg-raised border border-control rounded-lg text-sm text-ink px-3 py-2.5"
       >
         {Object.entries(THEME_LABELS).map(([value, label]) => (
           <option value={value} key={value}>{label}</option>
@@ -1360,7 +1360,7 @@ function NumberInput({
         const v = parseInt(e.target.value, 10);
         if (!Number.isNaN(v)) onChange(Math.min(max, Math.max(min, v)));
       }}
-      className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors tabular-nums"
+      className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors tabular-nums"
     />
   );
 }

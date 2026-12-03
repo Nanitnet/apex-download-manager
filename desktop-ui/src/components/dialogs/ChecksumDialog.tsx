@@ -58,7 +58,7 @@ export function ChecksumDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-control shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-1">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
@@ -78,7 +78,7 @@ export function ChecksumDialog() {
                     SHA-256 загруженного файла
                   </span>
                   <div className="flex items-center gap-2">
-                    <code className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-[11px] text-ink font-mono px-3 py-2.5 break-all select-text">
+                    <code className="flex-1 bg-overlay/[0.04] border border-control rounded-lg text-[11px] text-ink font-mono px-3 py-2.5 break-all select-text">
                       {error ? (
                         <span className="text-error-soft">{error}</span>
                       ) : hash ? (
@@ -93,7 +93,7 @@ export function ChecksumDialog() {
                     <button
                       onClick={copy}
                       disabled={!hash}
-                      className="px-3 py-2.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors disabled:opacity-40"
+                      className="px-3 py-2.5 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors disabled:opacity-40"
                       title="Копировать сумму"
                     >
                       {copied ? (
@@ -115,7 +115,7 @@ export function ChecksumDialog() {
                     onChange={(e) => setExpected(e.target.value)}
                     placeholder="e.g. 3f5a09c1…"
                     spellCheck={false}
-                    className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                    className="w-full bg-overlay/[0.04] border border-control rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                   />
                 </div>
 

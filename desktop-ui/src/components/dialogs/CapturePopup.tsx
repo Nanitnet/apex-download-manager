@@ -232,7 +232,7 @@ export function CapturePopup() {
             </div>
 
             {/* The file, then where it comes from: one grouped list. */}
-            <div className="mt-3.5 rounded-xl bg-overlay/[0.04] border border-overlay/[0.08] overflow-hidden">
+            <div className="mt-3.5 rounded-xl bg-overlay/[0.04] border border-control overflow-hidden">
               <div className="flex items-center gap-3 px-3 py-2.5">
                 <CategoryIcon className="w-4 h-4 text-ink-muted shrink-0" />
                 <span className="flex-1 min-w-0">
@@ -296,7 +296,7 @@ export function CapturePopup() {
                 <input
                   value={fileName}
                   onChange={(e) => setFileName(e.target.value)}
-                  className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
+                  className="w-full bg-overlay/[0.04] border border-control rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
                 />
               </label>
 
@@ -308,7 +308,7 @@ export function CapturePopup() {
                   <input
                     value={saveDir}
                     onChange={(e) => setSaveDir(e.target.value)}
-                    className="flex-1 min-w-0 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
+                    className="flex-1 min-w-0 bg-overlay/[0.04] border border-control rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
                   />
                   <button
                     onClick={async () => {
@@ -320,7 +320,7 @@ export function CapturePopup() {
                       });
                       if (typeof dir === "string") setSaveDir(dir);
                     }}
-                    className="px-2.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors shrink-0"
+                    className="px-2.5 rounded-lg bg-overlay/[0.06] border border-control text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors shrink-0"
                     title="Обзор…"
                   >
                     <FolderOpen className="w-4 h-4" />

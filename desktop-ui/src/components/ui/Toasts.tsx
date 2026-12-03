@@ -33,7 +33,7 @@ export function ClipboardToast() {
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.97 }}
-          className="fixed bottom-10 right-4 z-50 w-80 rounded-[10px] bg-raised border border-overlay/[0.08] shadow-2xl shadow-black/50 p-4"
+          className="fixed bottom-10 right-4 z-50 w-80 rounded-[10px] bg-raised border border-control shadow-2xl shadow-black/50 p-4"
         >
           <div className="flex items-start gap-3 mb-3">
             <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center shrink-0">

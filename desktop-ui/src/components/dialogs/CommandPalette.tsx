@@ -224,7 +224,7 @@ export function CommandPalette() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                className="fixed left-1/2 top-[18%] -translate-x-1/2 z-50 w-[min(560px,calc(100vw-2rem))] rounded-xl bg-raised border border-overlay/[0.08] shadow-[0_16px_48px_rgba(0,0,0,0.55)] overflow-hidden"
+                className="fixed left-1/2 top-[18%] -translate-x-1/2 z-50 w-[min(560px,calc(100vw-2rem))] rounded-xl bg-raised border border-control shadow-[0_16px_48px_rgba(0,0,0,0.55)] overflow-hidden"
               >
                 <Dialog.Title className="sr-only">Палитра команд</Dialog.Title>
                 <div className="flex items-center gap-2.5 px-4 border-b border-overlay/[0.06]">
