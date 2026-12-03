@@ -107,7 +107,7 @@ export function ScheduleDialog() {
                   </button>
                   <button
                     onClick={save}
-                    className="px-5 py-2 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-sm font-semibold transition-colors"
+                    className="px-5 py-2 rounded-lg bg-accent-button hover:bg-accent-hover text-on-accent text-sm font-semibold transition-colors"
                   >
                     Запланировать
                   </button>

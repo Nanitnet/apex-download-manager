@@ -360,7 +360,7 @@ export function CapturePopup() {
                     (Enter approves via the window keydown handler anyway). */}
                 <button
                   onClick={() => resolve(true)}
-                  className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-[13px] font-semibold flex items-center gap-2 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-accent-button hover:bg-accent-hover text-on-accent text-[13px] font-semibold flex items-center gap-2 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Скачать

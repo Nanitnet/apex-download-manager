@@ -271,7 +271,7 @@ export default function App() {
             <button
               onClick={installUpdate}
               disabled={updateBusy}
-              className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-xs font-semibold disabled:opacity-60 transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-accent-button hover:bg-accent-hover text-on-accent text-xs font-semibold disabled:opacity-60 transition-colors"
             >
               {updateBusy ? "Установка…" : "Установить и перезапустить"}
             </button>

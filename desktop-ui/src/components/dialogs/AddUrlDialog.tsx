@@ -279,7 +279,7 @@ export function AddUrlDialog() {
                   <button
                     disabled={busy}
                     onClick={submit}
-                    className="px-5 py-2 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-sm font-semibold disabled:opacity-60 flex items-center gap-2 transition-colors"
+                    className="px-5 py-2 rounded-lg bg-accent-button hover:bg-accent-hover text-on-accent text-sm font-semibold disabled:opacity-60 flex items-center gap-2 transition-colors"
                   >
                     {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     {(() => {

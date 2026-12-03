@@ -73,7 +73,7 @@ export function Toolbar() {
         onClick={() => setAddDialogOpen(true)}
         title="Добавить ссылку"
         aria-label="Добавить ссылку"
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-accent hover:bg-accent-hover text-on-accent transition-colors whitespace-nowrap"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-accent-button hover:bg-accent-hover text-on-accent transition-colors whitespace-nowrap"
       >
         <Plus className="w-3.5 h-3.5" />
         <span className="hidden @6xl/toolbar:inline">Добавить ссылку</span>

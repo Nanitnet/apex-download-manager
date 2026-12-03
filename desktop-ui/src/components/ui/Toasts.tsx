@@ -61,7 +61,7 @@ export function ClipboardToast() {
               setClipboardUrl(null);
               setAddDialogOpen(true);
             }}
-            className="w-full py-2 rounded-xl bg-accent hover:bg-accent-hover text-on-accent text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2 rounded-xl bg-accent-button hover:bg-accent-hover text-on-accent text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             Скачать

@@ -691,7 +691,7 @@ export function SettingsPage() {
                   </button>
                   <button
                     onClick={save}
-                    className="px-4 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-sm font-semibold flex items-center gap-2 transition-colors"
+                    className="px-4 py-1.5 rounded-lg bg-accent-button hover:bg-accent-hover text-on-accent text-sm font-semibold flex items-center gap-2 transition-colors"
                   >
                     <Save className="w-3.5 h-3.5" />
                     Сохранить

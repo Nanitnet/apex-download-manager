@@ -19,9 +19,10 @@
   --color-control: color-mix(in srgb, var(--color-overlay) 8%, transparent);
 
   --color-accent: #94724d;
-  --color-accent-hover: #aa855c;
+  --color-accent-button: #8e6d49;
+  --color-accent-hover: #805f3c;
   --color-accent-ink: #c9a580;
-  --color-on-accent: #000000; /* text on accent-filled controls */
+  --color-on-accent: #ffffff; /* text on accent-filled controls */
 
   --color-info: #39bae6; /* live speed, links */
   --color-success: #7fd962;
@@ -47,7 +48,6 @@
   --color-overlay: #333333;
   --color-control: #828282;
 
-  --color-accent-hover: #a37d54;
   --color-accent-ink: #755537;
 
   --color-info: #076f99;
