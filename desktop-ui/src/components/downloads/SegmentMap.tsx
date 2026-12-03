@@ -32,21 +32,21 @@ export function ConnectionList({
           <li
             key={`${s.start}-${s.end}`}
             className="grid grid-cols-[1.5rem_1fr_2.5rem] items-center gap-2 text-[10px] tabular-nums"
-            title={`Bytes ${s.start.toLocaleString()} to ${s.end.toLocaleString()} · ${formatBytes(got)} of ${formatBytes(len)}`}
+            title={`Байты ${s.start.toLocaleString("ru-RU")}–${s.end.toLocaleString("ru-RU")} · ${formatBytes(got)} из ${formatBytes(len)}`}
           >
             <span className="flex items-center gap-1 text-ink-faint">
               <span
                 className={cn(
                   "w-1.5 h-1.5 rounded-full shrink-0",
-                  done ? "bg-success/70" : live ? "bg-accent motion-safe:animate-pulse" : "bg-white/[0.15]"
+                  done ? "bg-success/70" : live ? "bg-accent motion-safe:animate-pulse" : "bg-overlay/[0.15]"
                 )}
               />
               {i + 1}
             </span>
-            <div className="relative h-1.5 rounded-full bg-white/[0.05]">
+            <div className="relative h-1.5 rounded-full bg-overlay/[0.05]">
               {/* The connection's own range on the file-wide track, filled to its progress. */}
               <div
-                className="absolute inset-y-0 rounded-full bg-white/[0.08]"
+                className="absolute inset-y-0 rounded-full bg-overlay/[0.08]"
                 style={{
                   left: `${((s.start - start) / span) * 100}%`,
                   width: `${Math.max((len / span) * 100, 0.6)}%`,
@@ -107,7 +107,7 @@ export function SegmentMap({ segments, className }: Props) {
   return (
     <div
       className={cn(
-        "relative w-full rounded-full bg-white/[0.07] overflow-hidden",
+        "relative w-full rounded-full bg-overlay/[0.07] overflow-hidden",
         className
       )}
     >

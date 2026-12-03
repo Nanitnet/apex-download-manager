@@ -35,13 +35,13 @@ function hostOf(url: string): string {
 
 /** Time left the way a person says it, so it doesn't tick every second. */
 function timeLeft(seconds: number): string {
-  if (seconds <= 0) return "Working it out";
-  if (seconds < 60) return "Under a minute left";
+  if (seconds <= 0) return "Оцениваем время";
+  if (seconds < 60) return "Осталось меньше минуты";
   const min = Math.round(seconds / 60);
-  if (min < 60) return `${min} min left`;
+  if (min < 60) return `Осталось ${min} мин`;
   const h = Math.floor(min / 60);
   const m = min % 60;
-  return m ? `${h} h ${m} min left` : `${h} h left`;
+  return m ? `Осталось ${h} ч ${m} мин` : `Осталось ${h} ч`;
 }
 
 /**
@@ -148,7 +148,7 @@ export function ProgressPopup() {
     >
       <div
         ref={bodyRef}
-        className="relative bg-gradient-to-b from-white/[0.025] to-transparent p-4"
+        className="relative bg-gradient-to-b from-overlay/[0.025] to-transparent p-4"
       >
         {/* Drag by the header strip; the buttons in it still click. */}
         <div data-tauri-drag-region className="absolute inset-x-0 top-0 h-12" />
@@ -167,8 +167,8 @@ function AppLogo() {
   return (
     <button
       onClick={() => backend.openMainWindow().catch(() => {})}
-      title="Open Apex"
-      aria-label="Open Apex"
+      title="Открыть Apex"
+      aria-label="Открыть Apex"
       className="relative shrink-0 rounded-[7px] transition-opacity hover:opacity-80"
     >
       <LogoBadge className="w-[26px] h-[26px]" />
@@ -178,7 +178,7 @@ function AppLogo() {
 
 function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center justify-center gap-1.5 h-6 px-2.5 rounded-full border border-white/[0.09] bg-white/[0.03] text-[11.5px] text-ink-mid tabular-nums">
+    <span className="inline-flex items-center justify-center gap-1.5 h-6 px-2.5 rounded-full border border-overlay/[0.09] bg-overlay/[0.03] text-[11.5px] text-ink-mid tabular-nums">
       {children}
     </span>
   );
@@ -196,7 +196,7 @@ function StatusIcon({ status }: { status: PillStatus }) {
   const props = { strokeWidth: PILL_ICON_STROKE, "aria-hidden": true } as const;
   switch (status) {
     case "downloading":
-      return <ArrowDownToLine className={cn(PILL_ICON, "text-accent")} {...props} />;
+      return <ArrowDownToLine className={cn(PILL_ICON, "text-accent-ink")} {...props} />;
     case "pausing":
       return <Hourglass className={cn(PILL_ICON, "text-warning")} {...props} />;
     case "waiting":
@@ -210,7 +210,7 @@ function StatusIcon({ status }: { status: PillStatus }) {
 
 function Bar({ d }: { d: Download }) {
   return (
-    <div className="h-1 rounded-full bg-white/[0.07] overflow-hidden">
+    <div className="h-1 rounded-full bg-overlay/[0.07] overflow-hidden">
       <div
         className={cn(
           "h-full rounded-full transition-[width] duration-1000 ease-out",
@@ -244,7 +244,7 @@ function IconButton({
       onClick={onClick}
       title={title}
       aria-label={title}
-      className="relative w-[26px] h-[26px] rounded-full border border-white/[0.09] bg-white/[0.03] text-ink hover:bg-white/[0.08] flex items-center justify-center transition-colors"
+      className="relative w-[26px] h-[26px] rounded-full border border-overlay/[0.09] bg-overlay/[0.03] text-ink hover:bg-overlay/[0.08] flex items-center justify-center transition-colors"
     >
       {children}
     </button>
@@ -260,11 +260,11 @@ function Controls({ d }: { d: Download }) {
   return (
     <div className="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
       {d.status === "paused" ? (
-        <IconButton title="Resume" onClick={() => backend.resumeDownload(d.id).catch(() => {})}>
+        <IconButton title="Возобновить" onClick={() => backend.resumeDownload(d.id).catch(() => {})}>
           <Play className="w-3 h-3" />
         </IconButton>
       ) : (
-        <IconButton title="Pause" onClick={() => backend.pauseDownload(d.id).catch(() => {})}>
+        <IconButton title="Приостановить" onClick={() => backend.pauseDownload(d.id).catch(() => {})}>
           <Pause className="w-3 h-3" />
         </IconButton>
       )}
@@ -275,15 +275,15 @@ function Controls({ d }: { d: Download }) {
 /** Right-hand columns of a list row, fixed width so every row's button and
  * status line up whatever the text ("6%", "13%", "Waiting"). */
 const BUTTON_COL = "w-[26px] shrink-0 flex justify-center";
-const STATUS_COL = "w-[52px] shrink-0 text-right tabular-nums";
+const STATUS_COL = "w-[72px] shrink-0 text-right tabular-nums";
 
 function CloseButton({ onClose }: { onClose: () => void }) {
   return (
     <button
       onClick={onClose}
       className="relative text-ink-muted hover:text-ink transition-colors opacity-0 group-hover:opacity-100"
-      title="Close (downloads keep going)"
-      aria-label="Close"
+      title="Закрыть окно, загрузки продолжатся"
+      aria-label="Закрыть"
     >
       <X className="w-3.5 h-3.5" />
     </button>
@@ -325,12 +325,12 @@ function SingleView({
             }
           />
           {paused
-            ? "Paused"
+            ? "На паузе"
             : d.status === "pausing"
-              ? "Pausing"
+              ? "Приостановка"
               : d.status === "queued"
-                ? "Waiting"
-                : "Downloading"}
+                ? "Ожидание"
+                : "Загрузка"}
         </Pill>
         {!paused && (
           <Pill>
@@ -339,14 +339,14 @@ function SingleView({
           </Pill>
         )}
       </div>
-      <div className="h-px bg-white/[0.06] my-3" />
+      <div className="h-px bg-overlay/[0.06] my-3" />
       <p className="text-[12.5px] truncate">
         <span className="font-semibold text-ink tabular-nums">{Math.round(d.progress)}%</span>
         <span className="text-ink-muted tabular-nums">
           {" · "}
           {formatBytes(d.downloadedBytes)}
-          {d.sizeBytes ? ` of ${formatBytes(d.sizeBytes)}` : ""}
-          {host ? ` from ${host}` : ""}
+          {d.sizeBytes ? ` из ${formatBytes(d.sizeBytes)}` : ""}
+          {host ? ` с ${host}` : ""}
         </span>
       </p>
       <div className="mt-2.5">
@@ -354,8 +354,8 @@ function SingleView({
       </div>
       <SpeedChart speeds={speeds} />
       <div className="flex justify-between text-[10.5px] text-ink-muted tabular-nums mt-1">
-        <span>{speeds.length >= SAMPLES ? "1 min ago" : `${Math.max(speeds.length - 1, 0) * (SAMPLE_MS / 1000)}s ago`}</span>
-        <span>{paused ? "Paused" : `${formatSpeed(d.speedBytesPerSec)} now`}</span>
+        <span>{speeds.length >= SAMPLES ? "1 мин назад" : `${Math.max(speeds.length - 1, 0) * (SAMPLE_MS / 1000)} с назад`}</span>
+        <span>{paused ? "На паузе" : `${formatSpeed(d.speedBytesPerSec)} сейчас`}</span>
       </div>
     </div>
   );
@@ -414,7 +414,7 @@ function SpeedChart({ speeds }: { speeds: number[] }) {
             <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <g stroke="rgba(255,255,255,0.06)" strokeDasharray="2 4">
+        <g stroke="var(--color-overlay)" strokeOpacity="0.08" strokeDasharray="2 4">
           <line x1={CHART_W / 3} x2={CHART_W / 3} y1="0" y2={CHART_H} />
           <line x1={(2 * CHART_W) / 3} x2={(2 * CHART_W) / 3} y1="0" y2={CHART_H} />
         </g>
@@ -448,10 +448,10 @@ function SpeedChart({ speeds }: { speeds: number[] }) {
       </svg>
       {hover !== null && (
         <div
-          className="absolute -top-2 pointer-events-none rounded-lg border border-white/10 bg-card px-2 py-1 text-[11px] text-ink whitespace-nowrap tabular-nums"
+          className="absolute -top-2 pointer-events-none rounded-lg border border-overlay/10 bg-card px-2 py-1 text-[11px] text-ink whitespace-nowrap tabular-nums"
           style={{ left: `clamp(0px, calc(${(hx / CHART_W) * 100}% - 50px), calc(100% - 110px))` }}
         >
-          <span className="text-ink-muted">{ago ? `${ago}s ago` : "Now"}</span>{" "}
+          <span className="text-ink-muted">{ago ? `${ago} с назад` : "Сейчас"}</span>{" "}
           {formatSpeed(speeds[hover])}
         </div>
       )}
@@ -467,7 +467,7 @@ function ListView({ rows, onClose }: { rows: Download[]; onClose: () => void }) 
     <div className="group">
       <div className="relative flex items-center gap-2.5">
         <AppLogo />
-        <span className="flex-1 text-sm font-medium text-ink">Downloads</span>
+        <span className="flex-1 text-sm font-medium text-ink">Загрузки</span>
         <CloseButton onClose={onClose} />
       </div>
       <div className="grid grid-cols-2 w-fit gap-1.5 mt-2.5">
@@ -476,10 +476,10 @@ function ListView({ rows, onClose }: { rows: Download[]; onClose: () => void }) 
             status={active.length > 0 ? "downloading" : paused > 0 ? "paused" : "done"}
           />
           {active.length > 0
-            ? `${active.length} downloading`
+            ? `Загружается: ${active.length}`
             : paused > 0
-              ? `${paused} paused`
-              : "All done"}
+              ? `На паузе: ${paused}`
+              : "Всё завершено"}
         </Pill>
         {active.length > 0 && (
           <Pill>
@@ -488,7 +488,7 @@ function ListView({ rows, onClose }: { rows: Download[]; onClose: () => void }) 
           </Pill>
         )}
       </div>
-      <div className="h-px bg-white/[0.06] my-3" />
+      <div className="h-px bg-overlay/[0.06] my-3" />
       <div className="space-y-3 max-h-[300px] overflow-y-auto">
         {rows.map((d) => (
           <ListRow key={d.id} d={d} />
@@ -507,28 +507,28 @@ function ListRow({ d }: { d: Download }) {
           {d.name}
         </span>
         <span className={BUTTON_COL}>
-          <IconButton title="Show in folder" onClick={() => backend.showInFolder(d.id).catch(() => {})}>
+          <IconButton title="Показать в папке" onClick={() => backend.showInFolder(d.id).catch(() => {})}>
             <FolderOpen className="w-3 h-3" />
           </IconButton>
         </span>
         <button
           onClick={() => backend.openDownload(d.id).catch(() => {})}
-          className={cn(STATUS_COL, "text-accent hover:underline")}
+          className={cn(STATUS_COL, "text-accent-ink hover:underline")}
         >
-          Open
+          Открыть
         </button>
       </div>
     );
   }
   const right =
     d.status === "failed"
-      ? "Failed"
+      ? "Ошибка"
       : d.status === "paused"
-        ? "Paused"
+        ? "На паузе"
         : d.status === "pausing"
-          ? "Pausing"
+          ? "Приостановка"
           : d.status === "queued"
-          ? "Waiting"
+          ? "Ожидание"
           : `${Math.round(d.progress)}%`;
   return (
     <div>

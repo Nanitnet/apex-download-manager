@@ -77,6 +77,8 @@ export interface Settings {
   captureAllowedHosts: string[];
   /** Open the small progress window when a browser capture starts. */
   showProgressWindow: boolean;
+  /** Show the floating progress window when the main window is minimized. */
+  showProgressOnMinimize: boolean;
   /** Launch Apex hidden in the tray when the user signs in. */
   launchAtStartup: boolean;
   /** Bandwidth scheduler: full speed in the off-peak window, capped outside. */

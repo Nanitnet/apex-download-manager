@@ -28,12 +28,12 @@ export function Checkbox({ size = "md", tone = "accent", className, ...props }: 
         aria-hidden="true"
         className={cn(
           "pointer-events-none flex items-center justify-center rounded-[4px] border transition-colors",
-          "border-white/25 bg-white/[0.04] peer-hover:border-white/40",
+          "border-overlay/25 bg-overlay/[0.04] peer-hover:border-overlay/40",
           "peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50",
           "peer-disabled:opacity-40",
           tone === "accent"
             ? "peer-checked:bg-accent peer-checked:border-accent text-on-accent"
-            : "peer-checked:bg-error peer-checked:border-error text-white",
+            : "peer-checked:bg-error peer-checked:border-error text-on-error",
           "[&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100",
           box,
         )}

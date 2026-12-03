@@ -45,7 +45,7 @@ export default function App() {
 
   // The window is created hidden (tauri.conf.json visible:false) so
   // WebView2's opaque-white first paint never flashes through the
-  // transparent, rounded-corner window before this dark theme is up.
+  // transparent, rounded-corner window before the app has painted.
   // Two rAFs guarantee the browser has actually painted this frame
   // before we tell Rust to reveal it. WebKitGTK (Linux) runs no rAF
   // callbacks for a window that isn't shown, so there a hidden window
@@ -136,12 +136,12 @@ export default function App() {
       }
       const selected = s.downloads.filter((d) => s.selectedIds.has(d.id));
 
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "n") {
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyN") {
         e.preventDefault();
         s.setAddDialogOpen(true);
       } else if (
         (e.ctrlKey || e.metaKey) &&
-        e.key.toLowerCase() === "f" &&
+        e.code === "KeyF" &&
         s.activeNav !== "downloads"
       ) {
         e.preventDefault();
@@ -158,7 +158,7 @@ export default function App() {
             s.resumeDownload(d.id);
           }
         }
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+      } else if ((e.ctrlKey || e.metaKey) && e.code === "KeyA") {
         e.preventDefault();
         s.selectAll();
       } else if (e.key === "Enter" && selected.length === 1 && selected[0].status === "completed") {
@@ -201,7 +201,7 @@ export default function App() {
       <TopBar />
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar column */}
-        <div className="flex flex-col h-full bg-surface border-r border-white/[0.06] w-56 shrink-0">
+        <div className="flex flex-col h-full bg-surface border-r border-overlay/[0.06] w-56 shrink-0">
           <Sidebar />
         </div>
 
@@ -248,18 +248,18 @@ export default function App() {
           >
             <div className="flex flex-col gap-0.5 min-w-0 max-w-72">
               <p className="text-xs text-ink-mid">
-                Apex v{updateVersion} is available.
+                Доступна версия Apex v{updateVersion}.
                 <button
                   onClick={() =>
                     import("@tauri-apps/plugin-opener").then(({ openUrl }) =>
                       openUrl(
-                        `https://github.com/ThembaTman0/apex-download-manager-releases/releases/tag/v${updateVersion}`,
+                        "https://github.com/Nanitnet/apex-download-manager/releases/latest",
                       ),
                     )
                   }
-                  className="ml-1.5 text-accent hover:underline"
+                  className="ml-1.5 text-accent-ink hover:underline"
                 >
-                  What's new →
+                  Что нового →
                 </button>
               </p>
               {updateNote && (
@@ -273,11 +273,11 @@ export default function App() {
               disabled={updateBusy}
               className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-xs font-semibold disabled:opacity-60 transition-colors"
             >
-              {updateBusy ? "Installing…" : "Install & Restart"}
+              {updateBusy ? "Установка…" : "Установить и перезапустить"}
             </button>
             <button
               onClick={() => setUpdateVersion(null)}
-              aria-label="Dismiss update notification"
+              aria-label="Закрыть уведомление об обновлении"
               className="text-ink-muted hover:text-ink transition-colors"
             >
               <X className="w-3.5 h-3.5" />
@@ -300,7 +300,7 @@ export default function App() {
             <p className="text-xs text-ink-mid break-all flex-1">{lastError}</p>
             <button
               onClick={() => setLastError(null)}
-              aria-label="Dismiss error"
+              aria-label="Закрыть сообщение об ошибке"
               className="text-ink-muted hover:text-ink transition-colors shrink-0"
             >
               <X className="w-3.5 h-3.5" />

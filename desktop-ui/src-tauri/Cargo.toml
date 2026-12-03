@@ -1,6 +1,6 @@
 [package]
 name = "apex-download-manager"
-version = "1.2.3"
+version = "1.2.4"
 description = "Apex Download Manager - Download Faster. Smarter. Better."
 authors = ["Apex"]
 license = "GPL-3.0-or-later"

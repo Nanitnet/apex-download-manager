@@ -58,16 +58,16 @@ export function ChecksumDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-white/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-1">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
                     <span className="w-7 h-7 rounded-lg bg-success/15 flex items-center justify-center">
                       <ShieldCheck className="w-4 h-4 text-success" />
                     </span>
-                    Verify Checksum
+                    Проверка контрольной суммы
                   </Dialog.Title>
-                  <Dialog.Close aria-label="Close" className="text-ink-muted hover:text-ink transition-colors">
+                  <Dialog.Close aria-label="Закрыть" className="text-ink-muted hover:text-ink transition-colors">
                     <X className="w-4 h-4" />
                   </Dialog.Close>
                 </div>
@@ -75,10 +75,10 @@ export function ChecksumDialog() {
 
                 <div className="mb-4">
                   <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                    SHA-256 of downloaded file
+                    SHA-256 загруженного файла
                   </span>
                   <div className="flex items-center gap-2">
-                    <code className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-lg text-[11px] text-ink font-mono px-3 py-2.5 break-all select-text">
+                    <code className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-[11px] text-ink font-mono px-3 py-2.5 break-all select-text">
                       {error ? (
                         <span className="text-error-soft">{error}</span>
                       ) : hash ? (
@@ -86,15 +86,15 @@ export function ChecksumDialog() {
                       ) : (
                         <span className="flex items-center gap-2 text-ink-muted">
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          Computing…
+                          Вычисление…
                         </span>
                       )}
                     </code>
                     <button
                       onClick={copy}
                       disabled={!hash}
-                      className="px-3 py-2.5 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors disabled:opacity-40"
-                      title="Copy hash"
+                      className="px-3 py-2.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors disabled:opacity-40"
+                      title="Копировать сумму"
                     >
                       {copied ? (
                         <CheckCircle2 className="w-4 h-4 text-success" />
@@ -107,15 +107,15 @@ export function ChecksumDialog() {
 
                 <div className="mb-5">
                   <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                    Expected hash{" "}
-                    <span className="opacity-50">(paste from the download page)</span>
+                    Ожидаемая контрольная сумма{" "}
+                    <span className="opacity-50">(вставьте со страницы загрузки)</span>
                   </span>
                   <input
                     value={expected}
                     onChange={(e) => setExpected(e.target.value)}
                     placeholder="e.g. 3f5a09c1…"
                     spellCheck={false}
-                    className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                    className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                   />
                 </div>
 
@@ -130,12 +130,12 @@ export function ChecksumDialog() {
                     {match ? (
                       <>
                         <CheckCircle2 className="w-4 h-4" />
-                        Checksums match: file is authentic
+                        Контрольные суммы совпадают
                       </>
                     ) : (
                       <>
                         <XCircle className="w-4 h-4" />
-                        Mismatch: the file differs from what the site published
+                        Суммы различаются. Файл отличается от опубликованного на сайте
                       </>
                     )}
                   </div>

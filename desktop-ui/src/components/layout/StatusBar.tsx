@@ -45,11 +45,11 @@ export function StatusBar() {
     : [...LIMIT_PRESETS, limit].sort((a, b) => a - b);
 
   return (
-    <footer className="flex items-center gap-4 h-7 px-4 bg-surface/90 backdrop-blur-xl border-t border-white/[0.06] shrink-0 text-[11px] text-ink-muted">
+    <footer className="flex items-center gap-4 h-7 px-4 bg-surface/90 backdrop-blur-xl border-t border-overlay/[0.06] shrink-0 text-[11px] text-ink-muted">
       <div className="flex items-center gap-1.5">
         <Activity className="w-3 h-3" />
         <span>
-          {active.length} active{queued.length > 0 ? ` · ${queued.length} queued` : ""}
+          Активных: {active.length}{queued.length > 0 ? ` · В очереди: ${queued.length}` : ""}
         </span>
       </div>
       {totalSpeed > 0 && (
@@ -61,22 +61,22 @@ export function StatusBar() {
       {failed.length > 0 && (
         <div className="flex items-center gap-1.5 text-error-soft/90">
           <span>
-            {failed.length} failed
+            Ошибок: {failed.length}
           </span>
           <button
             onClick={retryFailed}
             className="flex items-center gap-1 hover:text-error-soft underline underline-offset-2 transition-colors"
-            title="Retry all failed downloads"
+            title="Повторить все загрузки с ошибками"
           >
             <RotateCcw className="w-3 h-3" />
-            Retry
+            Повторить
           </button>
         </div>
       )}
       {missing.length > 0 && (
         <div className="flex items-center gap-1.5 text-warning/90">
           <span>
-            {missing.length} {missing.length === 1 ? "file" : "files"} missing
+            Файлов нет на диске: {missing.length}
           </span>
           <button
             onClick={async () => {
@@ -85,10 +85,10 @@ export function StatusBar() {
               refreshMissing();
             }}
             className="flex items-center gap-1 hover:text-warning underline underline-offset-2 transition-colors"
-            title="Remove finished downloads whose file was moved or deleted from the list"
+            title="Убрать из списка загрузки, файлы которых перемещены или удалены"
           >
             <ListX className="w-3 h-3" />
-            Remove
+            Убрать
           </button>
         </div>
       )}
@@ -96,7 +96,7 @@ export function StatusBar() {
       {settings && (
         <div
           className="flex items-center gap-1.5"
-          title="Global speed limit (all downloads combined)"
+          title="Общее ограничение скорости всех загрузок"
         >
           <Gauge className="w-3 h-3" />
           <select
@@ -104,15 +104,15 @@ export function StatusBar() {
             onChange={(e) =>
               saveSettings({ ...settings, speedLimitKbps: Number(e.target.value) })
             }
-            className="bg-transparent text-[11px] text-ink-muted outline-none cursor-pointer hover:text-ink transition-colors [color-scheme:dark]"
+            className="bg-transparent text-[11px] text-ink-muted outline-none cursor-pointer hover:text-ink transition-colors"
           >
             {limitOptions.map((v) => (
               <option key={v} value={v} className="bg-raised text-ink">
                 {v === 0
-                  ? "No limit"
+                  ? "Без ограничений"
                   : v >= 1024
-                  ? `${(v / 1024).toFixed(v % 1024 === 0 ? 0 : 1)} MB/s`
-                  : `${v} KB/s`}
+                  ? `${(v / 1024).toLocaleString("ru-RU", { maximumFractionDigits: 1 })} МБ/с`
+                  : `${v} КБ/с`}
               </option>
             ))}
           </select>
@@ -121,7 +121,7 @@ export function StatusBar() {
       <div className="flex items-center gap-1.5">
         <Clock className="w-3 h-3" />
         <span>
-          {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+          {now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}
         </span>
       </div>
       {version && <span className="text-ink-faint">v{version}</span>}

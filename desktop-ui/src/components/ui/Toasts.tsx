@@ -33,7 +33,7 @@ export function ClipboardToast() {
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 24, scale: 0.97 }}
-          className="fixed bottom-10 right-4 z-50 w-80 rounded-[10px] bg-raised border border-white/[0.08] shadow-2xl shadow-black/50 p-4"
+          className="fixed bottom-10 right-4 z-50 w-80 rounded-[10px] bg-raised border border-overlay/[0.08] shadow-2xl shadow-black/50 p-4"
         >
           <div className="flex items-start gap-3 mb-3">
             <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center shrink-0">
@@ -41,7 +41,7 @@ export function ClipboardToast() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-ink">
-                Download link copied
+                Ссылка на загрузку скопирована
               </p>
               <p className="text-xs text-ink-muted truncate" title={clipboardUrl}>
                 {fileName}
@@ -49,7 +49,7 @@ export function ClipboardToast() {
             </div>
             <button
               onClick={() => setClipboardUrl(null)}
-              aria-label="Dismiss"
+              aria-label="Закрыть"
               className="text-ink-muted hover:text-ink transition-colors shrink-0"
             >
               <X className="w-3.5 h-3.5" />
@@ -64,7 +64,7 @@ export function ClipboardToast() {
             className="w-full py-2 rounded-xl bg-accent hover:bg-accent-hover text-on-accent text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            Download it
+            Скачать
           </button>
         </motion.div>
       )}
@@ -96,7 +96,7 @@ export function QueueActionToast() {
   const Icon =
     action === "sleep" ? Moon : action === "hibernate" ? Snowflake : Power;
   const label =
-    action === "sleep" ? "Sleep" : action === "hibernate" ? "Hibernate" : "Shut down";
+    action === "sleep" ? "Спящий режим" : action === "hibernate" ? "Гибернация" : "Выключение";
 
   return (
     <motion.div
@@ -108,10 +108,10 @@ export function QueueActionToast() {
       <Icon className="w-5 h-5 text-warning" />
       <div>
         <p className="text-sm font-semibold text-ink">
-          All downloads finished. {label} in {Math.max(0, secondsLeft)}s
+          Все загрузки завершены. {label} через {Math.max(0, secondsLeft)} с.
         </p>
         <p className="text-xs text-ink-muted">
-          Change it in the toolbar or Settings → When queue finishes
+          Настройка доступна на панели инструментов и в разделе «После завершения очереди»
         </p>
       </div>
       <button
@@ -121,13 +121,13 @@ export function QueueActionToast() {
         }}
         className="px-3 py-1.5 rounded-lg bg-warning/15 text-warning text-xs font-semibold hover:bg-warning/25 transition-colors"
       >
-        {label} now
+        {label} сейчас
       </button>
       <button
         onClick={() => setAction(null)}
-        className="px-3 py-1.5 rounded-lg bg-white/[0.06] text-ink-mid text-xs font-semibold hover:bg-white/[0.1] transition-colors"
+        className="px-3 py-1.5 rounded-lg bg-overlay/[0.06] text-ink-mid text-xs font-semibold hover:bg-overlay/[0.1] transition-colors"
       >
-        Cancel
+        Отмена
       </button>
     </motion.div>
   );

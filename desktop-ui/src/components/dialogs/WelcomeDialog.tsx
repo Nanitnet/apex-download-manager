@@ -114,12 +114,12 @@ function PairingStatus() {
   return paired ? (
     <p className="text-xs text-success flex items-center gap-1.5 mb-3">
       <Check className="w-3.5 h-3.5" />
-      Paired with your browser
+      Браузер подключён
     </p>
   ) : (
     <p className="text-xs text-ink-muted flex items-center gap-1.5 mb-3">
       <span className="w-1.5 h-1.5 rounded-full bg-ink-muted/60" />
-      Not paired yet
+      Браузер пока не подключён
     </p>
   );
 }
@@ -196,20 +196,20 @@ export function WelcomeDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-white/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-4">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
                     <span className="w-7 h-7 rounded-lg bg-accent/15 flex items-center justify-center">
                       {mode === "welcome" ? (
-                        <PartyPopper className="w-4 h-4 text-accent" />
+                        <PartyPopper className="w-4 h-4 text-accent-ink" />
                       ) : (
-                        <Sparkles className="w-4 h-4 text-accent" />
+                        <Sparkles className="w-4 h-4 text-accent-ink" />
                       )}
                     </span>
-                    {mode === "welcome" ? "Welcome to Apex" : `What's new in Apex ${version}`}
+                    {mode === "welcome" ? "Добро пожаловать в Apex" : `Что нового в Apex ${version}`}
                   </Dialog.Title>
-                  <Dialog.Close aria-label="Close" className="text-ink-muted hover:text-ink transition-colors">
+                  <Dialog.Close aria-label="Закрыть" className="text-ink-muted hover:text-ink transition-colors">
                     <X className="w-4 h-4" />
                   </Dialog.Close>
                 </div>
@@ -219,18 +219,16 @@ export function WelcomeDialog() {
                 ) : (
                   <div className="space-y-3">
                     <p className="text-sm text-ink-muted">
-                      Three things that are easy to miss:
+                      С чего начать
                     </p>
 
-                    <section className="rounded-lg bg-white/[0.04] border border-white/[0.08] p-4">
+                    <section className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4">
                       <p className="text-sm text-ink font-medium flex items-center gap-2 mb-1">
-                        <Globe className="w-4 h-4 text-accent" />
-                        Catch downloads from your browser
+                        <Globe className="w-4 h-4 text-accent-ink" />
+                        Перехват загрузок из браузера
                       </p>
                       <p className="text-xs text-ink-muted leading-relaxed mb-3">
-                        Add the free extension, click "Pair with Apex app" in it, then
-                        press Allow here. Downloads you start in the browser come
-                        straight to Apex.
+                        Установите расширение, выберите в нём «Pair with Apex app» и подтвердите подключение в Apex. Загрузки из браузера будут передаваться сюда.
                       </p>
                       <PairingStatus />
                       <div className="flex flex-wrap gap-2">
@@ -238,7 +236,7 @@ export function WelcomeDialog() {
                           <button
                             key={s.name}
                             onClick={() => openExternal(s.url)}
-                            className="px-3 py-1.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-xs text-ink hover:bg-white/[0.1] transition-colors"
+                            className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                           >
                             {s.name}
                           </button>
@@ -246,43 +244,41 @@ export function WelcomeDialog() {
                       </div>
                     </section>
 
-                    <section className="rounded-lg bg-white/[0.04] border border-white/[0.08] p-4">
+                    <section className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4">
                       <p className="text-sm text-ink font-medium flex items-center gap-2 mb-1">
-                        <Clapperboard className="w-4 h-4 text-accent" />
-                        Grab videos
+                        <Clapperboard className="w-4 h-4 text-accent-ink" />
+                        Загрузка видео
                       </p>
                       <p className="text-xs text-ink-muted leading-relaxed mb-3">
-                        Paste a video page link and pick the quality. Apex sets up the
-                        tool it needs the first time.
+                        Вставьте ссылку на страницу с видео и выберите качество. Apex предложит установить нужный инструмент при первой загрузке.
                       </p>
                       <button
                         onClick={() => {
                           close();
                           setVideoDialogOpen(true);
                         }}
-                        className="px-3 py-1.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-xs text-ink hover:bg-white/[0.1] transition-colors"
+                        className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                       >
-                        Open Grab Video
+                        Скачать видео
                       </button>
                     </section>
 
-                    <section className="rounded-lg bg-white/[0.04] border border-white/[0.08] p-4">
+                    <section className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4">
                       <p className="text-sm text-ink font-medium flex items-center gap-2 mb-1">
-                        <FolderTree className="w-4 h-4 text-accent" />
-                        Keep downloads tidy
+                        <FolderTree className="w-4 h-4 text-accent-ink" />
+                        Сортировка загрузок
                       </p>
                       <p className="text-xs text-ink-muted leading-relaxed mb-3">
-                        Auto-organize sorts files into Video, Music, Programs and more,
-                        each in a folder you choose.
+                        Apex может автоматически сохранять видео, музыку, программы и другие файлы в выбранные вами папки.
                       </p>
                       <button
                         onClick={() => {
                           close();
                           setActiveNav("settings");
                         }}
-                        className="px-3 py-1.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-xs text-ink hover:bg-white/[0.1] transition-colors"
+                        className="px-3 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                       >
-                        Open Settings
+                        Открыть настройки
                       </button>
                     </section>
                   </div>
@@ -290,15 +286,15 @@ export function WelcomeDialog() {
 
                 {mode === "whatsnew" && (
                   <p className="mt-4 text-xs text-ink-muted flex items-center gap-1.5">
-                    <Star className="w-3.5 h-3.5 text-accent shrink-0" />
-                    Finding Apex useful? A star on{" "}
+                    <Star className="w-3.5 h-3.5 text-accent-ink shrink-0" />
+                    Поставьте звезду на{" "}
                     <button
                       onClick={() => openExternal("https://github.com/ThembaTman0/apex-download-manager")}
-                      className="text-ink underline underline-offset-2 hover:text-accent transition-colors"
+                      className="text-ink underline underline-offset-2 hover:text-accent-ink transition-colors"
                     >
                       GitHub
                     </button>{" "}
-                    helps other people find it.
+                    чтобы другие узнали об Apex.
                   </p>
                 )}
 
@@ -310,7 +306,7 @@ export function WelcomeDialog() {
                         onChange={(e) => setOptOut(e.target.checked)}
                         size="sm"
                       />
-                      Don't show this after future updates
+                      Не показывать после обновлений
                     </label>
                   ) : (
                     <span />
@@ -319,7 +315,7 @@ export function WelcomeDialog() {
                     onClick={close}
                     className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-sm font-semibold transition-colors"
                   >
-                    {mode === "welcome" ? "Get started" : "Got it"}
+                    {mode === "welcome" ? "Начать" : "Понятно"}
                   </button>
                 </div>
               </motion.div>

@@ -206,7 +206,7 @@ export function CapturePopup() {
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.14, ease: "easeOut" }}
-            className="relative bg-gradient-to-b from-white/[0.025] to-transparent p-4"
+            className="relative bg-gradient-to-b from-overlay/[0.025] to-transparent p-4"
           >
             {/* Drag by the header strip (no OS chrome); its buttons still click. */}
             <div data-tauri-drag-region className="absolute inset-x-0 top-0 h-12" />
@@ -214,39 +214,39 @@ export function CapturePopup() {
             <div className="relative flex items-center gap-2.5">
               <LogoBadge className="w-[26px] h-[26px] shrink-0 pointer-events-none" />
               <h1 className="flex-1 text-sm font-medium text-ink pointer-events-none">
-                Approve download?
+                Разрешить загрузку?
               </h1>
               {queue.length > 1 && (
                 <span className="text-[11.5px] text-ink-muted tabular-nums pointer-events-none">
-                  1 of {queue.length}
+                  1 из {queue.length}
                 </span>
               )}
               <button
                 onClick={() => resolve(false)}
                 className="text-ink-muted hover:text-ink transition-colors"
-                title="Block"
-                aria-label="Block"
+                title="Заблокировать"
+                aria-label="Заблокировать"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* The file, then where it comes from: one grouped list. */}
-            <div className="mt-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] overflow-hidden">
+            <div className="mt-3.5 rounded-xl bg-overlay/[0.04] border border-overlay/[0.08] overflow-hidden">
               <div className="flex items-center gap-3 px-3 py-2.5">
                 <CategoryIcon className="w-4 h-4 text-ink-muted shrink-0" />
                 <span className="flex-1 min-w-0">
                   <span className="block text-[13px] text-ink font-medium truncate" title={fileName}>
-                    {fileName || "Unnamed file"}
+                    {fileName || "Файл без имени"}
                   </span>
                   <span className="block text-[11px] text-ink-muted tabular-nums mt-0.5">
                     {ext ? `${ext} · ` : ""}
-                    {current.sizeBytes > 0 ? formatBytes(current.sizeBytes) : "Size unknown"}
+                    {current.sizeBytes > 0 ? formatBytes(current.sizeBytes) : "Размер неизвестен"}
                   </span>
                 </span>
               </div>
               <div className="relative flex items-center gap-3 px-3 py-2.5">
-                <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-white/[0.07]" />
+                <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-overlay/[0.07]" />
                 <Globe className="w-4 h-4 text-ink-muted shrink-0" />
                 <span className="flex-1 min-w-0">
                   <span className="block text-[13px] text-ink truncate" title={host}>
@@ -257,17 +257,17 @@ export function CapturePopup() {
                   </span>
                   {current.url.startsWith("http://") && (
                     <span className="block text-[11px] text-warning mt-0.5">
-                      Not encrypted: plain HTTP
+                      Соединение без шифрования (HTTP)
                     </span>
                   )}
                 </span>
               </div>
               {showPage && (
                 <div className="relative flex items-center gap-3 px-3 py-2.5">
-                  <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-white/[0.07]" />
+                  <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-overlay/[0.07]" />
                   <Link2 className="w-4 h-4 text-ink-muted shrink-0" />
                   <span className="flex-1 min-w-0 text-[11px] text-ink-muted truncate" title={current.referrer}>
-                    Linked from <span className="text-ink-mid">{hostOf(current.referrer!)}</span>
+                    Со страницы <span className="text-ink-mid">{hostOf(current.referrer!)}</span>
                   </span>
                 </div>
               )}
@@ -284,32 +284,31 @@ export function CapturePopup() {
                 <p className="flex items-start gap-1.5 text-[11px] text-error-soft mb-3">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-px" />
                   <span>
-                    Not enough space: only {formatBytes(freeBytes)} free at this
-                    location
+                    Недостаточно места. Доступно {formatBytes(freeBytes)}.
                   </span>
                 </p>
               )}
 
               <label className="block mb-2.5">
                 <span className="text-[11px] font-medium text-ink-muted mb-1 block">
-                  File name
+                  Имя файла
                 </span>
                 <input
                   value={fileName}
                   onChange={(e) => setFileName(e.target.value)}
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
+                  className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
                 />
               </label>
 
               <label className="block mb-4">
                 <span className="text-[11px] font-medium text-ink-muted mb-1 block">
-                  Save to
+                  Сохранить в
                 </span>
                 <div className="flex gap-1.5">
                   <input
                     value={saveDir}
                     onChange={(e) => setSaveDir(e.target.value)}
-                    className="flex-1 min-w-0 bg-white/[0.04] border border-white/[0.08] rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
+                    className="flex-1 min-w-0 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-[13px] text-ink px-2.5 py-2 outline-none focus:border-accent/50 transition-colors"
                   />
                   <button
                     onClick={async () => {
@@ -317,12 +316,12 @@ export function CapturePopup() {
                       const dir = await open({
                         directory: true,
                         defaultPath: saveDir || undefined,
-                        title: "Choose download folder",
+                        title: "Выберите папку для загрузки",
                       });
                       if (typeof dir === "string") setSaveDir(dir);
                     }}
-                    className="px-2.5 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors shrink-0"
-                    title="Browse…"
+                    className="px-2.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors shrink-0"
+                    title="Обзор…"
                   >
                     <FolderOpen className="w-4 h-4" />
                   </button>
@@ -336,7 +335,7 @@ export function CapturePopup() {
                   size="sm"
                 />
                 <span className="text-[11px] text-ink-mid truncate" title={host}>
-                  Always allow downloads from {host}
+                  Всегда разрешать загрузки с {host}
                 </span>
               </label>
 
@@ -346,7 +345,7 @@ export function CapturePopup() {
                     onClick={blockAll}
                     className="mr-auto px-3 py-2 rounded-lg text-[12px] font-medium text-ink-muted hover:text-error-soft hover:bg-error-soft/10 transition-colors"
                   >
-                    Block all {queue.length}
+                    Заблокировать все {queue.length}
                   </button>
                 )}
                 <button
@@ -354,7 +353,7 @@ export function CapturePopup() {
                   className="px-3.5 py-2 rounded-lg text-[13px] font-medium text-error-soft hover:bg-error-soft/10 transition-colors flex items-center gap-1.5"
                 >
                   <Ban className="w-3.5 h-3.5" />
-                  Block
+                  Заблокировать
                 </button>
                 {/* No autoFocus: focusing the bottom button scroll-clips the
                     header whenever content momentarily overflows the window
@@ -364,7 +363,7 @@ export function CapturePopup() {
                   className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-[13px] font-semibold flex items-center gap-2 transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  Download
+                  Скачать
                 </button>
               </div>
             </div>

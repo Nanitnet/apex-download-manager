@@ -32,6 +32,8 @@ import {
   ListOrdered,
   Loader2,
   Moon,
+  PanelsTopLeft,
+  Palette,
   Network,
   Power,
   RefreshCw,
@@ -43,7 +45,8 @@ import {
 import { backend } from "@/services/backend";
 import { getShowWhatsNew, setShowWhatsNew } from "@/lib/whatsNew";
 import { useDownloadsStore } from "@/stores/downloadsStore";
-import { formatBytes } from "@/lib/utils";
+import { saveTheme, THEME_LABELS, useThemeStore, type Theme } from "@/stores/themeStore";
+import { CATEGORY_LABELS, formatBytes } from "@/lib/utils";
 import type {
   Category,
   CategoryRule,
@@ -99,7 +102,7 @@ export function SettingsPage() {
   if (!form) {
     return (
       <div className="flex-1 flex items-center justify-center text-sm text-ink-muted">
-        Loading settings…
+        Загрузка настроек…
       </div>
     );
   }
@@ -114,7 +117,7 @@ export function SettingsPage() {
     const dir = await open({
       directory: true,
       defaultPath: form.downloadDir || undefined,
-      title: "Choose default download folder",
+      title: "Выберите папку для загрузок по умолчанию",
     });
     if (typeof dir === "string") update({ downloadDir: dir });
   };
@@ -163,28 +166,28 @@ export function SettingsPage() {
         {/* Same panel as the Dashboard's: one per Settings page, full width,
             p-4 around it. pb leaves room for the floating save pill. */}
         <div className="p-4 pb-24">
-          <div className="rounded-[10px] bg-card border border-white/[0.06] overflow-hidden">
-            <div className="px-5 py-4 border-b border-white/[0.06]">
+          <div className="rounded-[10px] bg-card border border-overlay/[0.06] overflow-hidden">
+            <div className="px-5 py-4 border-b border-overlay/[0.06]">
               <h1 className="text-sm font-semibold text-ink mb-1">
-                {q ? `Results for "${query.trim()}"` : current.label}
+                {q ? `Результаты по запросу «${query.trim()}»` : current.label}
               </h1>
               <p className="text-[11px] text-ink-muted">
-                {q ? "Matching settings from every page" : current.blurb}
+                {q ? "Совпадения во всех разделах" : current.blurb}
               </p>
             </div>
             <div className="px-5" ref={bodyRef}>
             {noMatches && (
               <div className="py-12 flex flex-col items-center gap-2 text-center">
                 <SearchX className="w-6 h-6 text-ink-faint" />
-                <p className="text-sm text-ink">No settings match "{query.trim()}"</p>
+                <p className="text-sm text-ink">Настройки по запросу «{query.trim()}» не найдены</p>
                 <p className="text-[11px] text-ink-muted">
-                  Try another word, like "speed", "folder" or "proxy".
+                  Попробуйте другое слово, например «скорость», «папка» или «прокси».
                 </p>
                 <button
                   onClick={() => setQuery("")}
-                  className="mt-2 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/[0.08] text-xs text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
+                  className="mt-2 px-3 py-1.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
                 >
-                  Clear search
+                  Очистить поиск
                 </button>
               </div>
             )}
@@ -193,20 +196,20 @@ export function SettingsPage() {
         {show("downloads") && (<>
         <Field
           icon={FolderOpen}
-          label="Default download folder"
-          hint="New downloads are saved here unless you choose another folder"
+          label="Папка загрузок по умолчанию"
+          hint="Сюда сохраняются файлы, если не выбрана другая папка"
         >
           <div className="flex gap-2">
             <input
               value={form.downloadDir}
               onChange={(e) => update({ downloadDir: e.target.value })}
-              className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+              className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
             />
             <button
               onClick={browse}
-              className="px-3 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
+              className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
             >
-              Browse…
+              Обзор…
             </button>
           </div>
         </Field>
@@ -214,8 +217,8 @@ export function SettingsPage() {
         <>
           <Field
             icon={ListOrdered}
-            label="Max concurrent downloads"
-            hint="Others wait in the queue (1–10)"
+            label="Одновременные загрузки"
+            hint="Остальные ждут в очереди. От 1 до 10 загрузок одновременно"
           >
             <NumberInput
               value={form.maxConcurrent}
@@ -227,8 +230,8 @@ export function SettingsPage() {
 
           <Field
             icon={Layers}
-            label="Connections per download"
-            hint="Segments downloaded in parallel (1–32)"
+            label="Соединений на загрузку"
+            hint="Количество частей файла, загружаемых параллельно, от 1 до 32"
           >
             <NumberInput
               value={form.segmentsPerDownload}
@@ -241,8 +244,8 @@ export function SettingsPage() {
 
         <Field
           icon={Gauge}
-          label="Speed limit (KB/s)"
-          hint="0 = unlimited. Applies to all downloads combined"
+          label="Ограничение скорости (КБ/с)"
+          hint="0 снимает ограничение. Лимит общий для всех загрузок"
         >
           <NumberInput
             value={form.speedLimitKbps}
@@ -254,8 +257,8 @@ export function SettingsPage() {
 
         <Field
           icon={Moon}
-          label="Bandwidth scheduler"
-          hint="Full speed inside the off-peak window; outside it a lower cap applies automatically"
+          label="Расписание ограничения скорости"
+          hint="В указанные часы загрузки идут на полной скорости. В остальное время действует заданный лимит"
         >
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
@@ -263,14 +266,14 @@ export function SettingsPage() {
               onChange={(e) => update({ schedulerEnabled: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Limit speed outside off-peak hours
+              Ограничивать скорость в часы пик
             </span>
           </label>
           {form.schedulerEnabled && (
             <div className="grid grid-cols-3 gap-4 mt-3">
               <div>
                 <span className="text-[11px] text-ink-muted block mb-1.5">
-                  Off-peak from
+                  Полная скорость с
                 </span>
                 <input
                   type="time"
@@ -278,12 +281,12 @@ export function SettingsPage() {
                   onChange={(e) =>
                     update({ offpeakStartMin: fromHHMM(e.target.value) })
                   }
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors [color-scheme:dark]"
+                  className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                 />
               </div>
               <div>
                 <span className="text-[11px] text-ink-muted block mb-1.5">
-                  Until
+                  До
                 </span>
                 <input
                   type="time"
@@ -291,12 +294,12 @@ export function SettingsPage() {
                   onChange={(e) =>
                     update({ offpeakEndMin: fromHHMM(e.target.value) })
                   }
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors [color-scheme:dark]"
+                  className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                 />
               </div>
               <div>
                 <span className="text-[11px] text-ink-muted block mb-1.5">
-                  Peak cap (KB/s)
+                  Лимит в часы пик (КБ/с)
                 </span>
                 <NumberInput
                   value={form.peakLimitKbps}
@@ -311,28 +314,42 @@ export function SettingsPage() {
 
         <Field
           icon={Network}
-          label="Proxy"
+          label="Прокси"
           hint="http://host:port or socks5://host:port, with optional user:pass@. Applies to all downloads including video grabbing. Leave empty for a direct connection"
         >
           <input
             value={form.proxyUrl}
             onChange={(e) => update({ proxyUrl: e.target.value })}
-            placeholder="Direct connection (no proxy)"
+            placeholder="Прямое соединение без прокси"
             spellCheck={false}
-            className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint placeholder:font-sans px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink font-mono placeholder:text-ink-faint placeholder:font-sans px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
           />
         </Field>
         </>)}
 
         {show("general") && (<>
-        <Field icon={Bell} label="Notifications" hint="">
+        <ThemeField />
+        <Field
+          icon={PanelsTopLeft}
+          label="Окно прогресса"
+          hint="Показывает текущие загрузки справа внизу, пока главное окно свёрнуто"
+        >
+          <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
+            <Checkbox
+              checked={form.showProgressOnMinimize}
+              onChange={(e) => update({ showProgressOnMinimize: e.target.checked })}
+            />
+            <span className="text-[13px] text-ink-mid">Показывать при сворачивании</span>
+          </label>
+        </Field>
+        <Field icon={Bell} label="Уведомления" hint="">
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
               checked={form.notifyOnComplete}
               onChange={(e) => update({ notifyOnComplete: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Notify when a download completes
+              Сообщать о завершении загрузки
             </span>
           </label>
           <label
@@ -346,39 +363,39 @@ export function SettingsPage() {
               onChange={(e) => update({ soundOnComplete: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Play your system's notification sound
+              Воспроизводить системный звук уведомления
             </span>
           </label>
         </Field>
 
         <Field
           icon={Keyboard}
-          label="Keyboard shortcuts"
-          hint="Work from any app, even while Apex is in the tray. Off by default because other apps can't use these keys while they're on."
+          label="Сочетания клавиш"
+          hint="Действуют в любом приложении, даже когда Apex свёрнут в трей. Пока они включены, другие приложения не смогут использовать эти сочетания"
         >
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
               checked={form.globalHotkeys}
               onChange={(e) => update({ globalHotkeys: e.target.checked })}
             />
-            <span className="text-sm text-ink-mid">Turn on global shortcuts</span>
+            <span className="text-sm text-ink-mid">Включить глобальные сочетания клавиш</span>
           </label>
           <div className="mt-1.5 space-y-1 text-[11px] text-ink-muted">
             <p>
               <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>P</Kbd>{" "}
-              Pause everything, or resume if all is paused
+              Приостановить все загрузки или возобновить их, если все на паузе
             </p>
             <p>
               <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>A</Kbd>{" "}
-              Open Add URL with a copied link filled in
+              Открыть окно добавления загрузки со скопированной ссылкой
             </p>
           </div>
         </Field>
 
         <Field
           icon={ListX}
-          label="Finished downloads"
-          hint="Only the list entry is removed, never the file. Removed downloads no longer trigger the warning when you download the same file again."
+          label="Завершённые загрузки"
+          hint="Файл остаётся на диске. При повторном скачивании предупреждение о дубликате не появится"
         >
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
@@ -386,15 +403,15 @@ export function SettingsPage() {
               onChange={(e) => update({ removeCompleted: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Remove downloads from the list when they finish
+              Убирать загрузки из списка после завершения
             </span>
           </label>
         </Field>
 
         <Field
           icon={ClipboardCopy}
-          label="Clipboard watcher"
-          hint="Offers to grab download links the moment you copy them"
+          label="Буфер обмена"
+          hint="Предлагает скачать файл, когда вы копируете ссылку"
         >
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
@@ -402,7 +419,7 @@ export function SettingsPage() {
               onChange={(e) => update({ watchClipboard: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Watch clipboard for download URLs
+              Искать ссылки на загрузки в буфере обмена
             </span>
           </label>
         </Field>
@@ -411,8 +428,8 @@ export function SettingsPage() {
         {show("folders") && (<>
         <Field
           icon={FolderTree}
-          label="Auto-organize"
-          hint="Saves into Video, Music, Programs… subfolders. Each category can have its own folder, even on another drive, and take extra file types."
+          label="Сортировка по папкам"
+          hint="Размещает файлы по категориям «Видео», «Музыка», «Программы» и другим. Для каждой можно указать папку, в том числе на другом диске, и добавить расширения"
         >
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
@@ -420,14 +437,14 @@ export function SettingsPage() {
               onChange={(e) => update({ autoOrganize: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Sort downloads into category folders
+              Раскладывать загрузки по папкам категорий
             </span>
           </label>
           {/* Always visible so people can see per-category folders exist (#29);
               dimmed and inert until sorting is switched on. */}
           {!form.autoOrganize && (
             <p className="text-xs text-ink-faint mt-2">
-              Tick the box above to use these folders.
+              Включите сортировку, чтобы использовать эти папки.
             </p>
           )}
           <div
@@ -446,8 +463,8 @@ export function SettingsPage() {
         {show("general") && (<>
         <Field
           icon={Rocket}
-          label="Start with Windows"
-          hint="Starts hidden in the tray at sign-in, so browser downloads are captured even before you open Apex"
+          label="Запуск с Windows"
+          hint="При входе в систему Apex запускается в трее и сразу принимает загрузки из браузера"
         >
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
@@ -455,67 +472,65 @@ export function SettingsPage() {
               onChange={(e) => update({ launchAtStartup: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Launch Apex when I sign in
+              Запускать Apex при входе в систему
             </span>
           </label>
         </Field>
 
         <Field
           icon={Power}
-          label="When queue finishes"
-          hint="Runs once nothing is downloading or waiting in the queue (scheduled downloads count, paused ones don't), with a 30s cancellable countdown"
+          label="После завершения очереди"
+          hint="Действие выполняется через 30 секунд после окончания загрузок. Его можно отменить. Запланированные загрузки учитываются, приостановленные пропускаются"
         >
           <select
             value={form.queueDoneAction}
             onChange={(e) =>
               update({ queueDoneAction: e.target.value as QueueDoneAction })
             }
-            className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors [color-scheme:dark]"
+            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
           >
-            <option value="none" className="bg-raised text-ink">Do nothing</option>
-            <option value="sleep" className="bg-raised text-ink">Sleep</option>
-            <option value="hibernate" className="bg-raised text-ink">Hibernate</option>
-            <option value="shutdown" className="bg-raised text-ink">Shut down</option>
+            <option value="none" className="bg-raised text-ink">Ничего не делать</option>
+            <option value="sleep" className="bg-raised text-ink">Спящий режим</option>
+            <option value="hibernate" className="bg-raised text-ink">Гибернация</option>
+            <option value="shutdown" className="bg-raised text-ink">Выключить компьютер</option>
           </select>
         </Field>
         </>)}
 
         {showPanel("updates") && (
-          <div data-panel className="py-5 border-b border-white/[0.04] last:border-b-0">
+          <div data-panel className="py-5 border-b border-overlay/[0.04] last:border-b-0">
             <AppUpdatesSection />
           </div>
         )}
 
         {showPanel("about") && (
-          <div data-panel className="py-5 border-b border-white/[0.04] last:border-b-0">
+          <div data-panel className="py-5 border-b border-overlay/[0.04] last:border-b-0">
             <AboutSection />
           </div>
         )}
 
         {showPanel("video") && (
-          <div data-panel className="py-5 border-b border-white/[0.04] last:border-b-0">
+          <div data-panel className="py-5 border-b border-overlay/[0.04] last:border-b-0">
             <VideoGrabberSection />
           </div>
         )}
 
         {show("browser") && (<>
         <p hidden={!!q} className="text-[11px] text-ink-muted mb-4 leading-relaxed">
-          Install the extension from the{" "}
-          <code className="text-ink-mid">browser-extension</code> folder
-          (Chrome/Edge: chrome://extensions → Load unpacked · Firefox:
-          about:debugging → Load Temporary Add-on), then paste this token into
-          its popup. Downloads you start in the browser are then captured by
-          Apex.
+          Установите расширение из папки{" "}
+          <code className="text-ink-mid">browser-extension</code> и вставьте токен в его окно.
+          В Chrome и Edge откройте <code>chrome://extensions</code> и выберите «Загрузить распакованное расширение».
+          В Firefox используйте «Загрузить временное дополнение» на странице <code>about:debugging</code>.
         </p>
 
-        <Field icon={ClipboardCopy} label="Capture" hint="">
+        <Field icon={ClipboardCopy} label="Перехват загрузок" hint="">
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
             <Checkbox
               checked={form.captureEnabled}
               onChange={(e) => update({ captureEnabled: e.target.checked })}
             />
             <span className="text-sm text-ink-mid">
-              Accept downloads from the browser extension
+              Принимать загрузки из расширения браузера
             </span>
           </label>
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
@@ -525,7 +540,7 @@ export function SettingsPage() {
               onChange={(e) => update({ captureConfirm: e.target.checked })}
             />
             <span className="text-sm text-ink-mid disabled:opacity-40">
-              Ask me to approve each capture before it downloads
+              Запрашивать подтверждение перед каждой загрузкой
             </span>
           </label>
           <label className="flex items-center gap-2.5 cursor-pointer select-none py-1">
@@ -535,7 +550,7 @@ export function SettingsPage() {
               onChange={(e) => update({ showProgressWindow: e.target.checked })}
             />
             <span className="text-sm text-ink-mid disabled:opacity-40">
-              Show a progress window when a captured download or video starts
+              Показывать окно прогресса при загрузке из браузера или скачивании видео
             </span>
           </label>
         </Field>
@@ -543,14 +558,14 @@ export function SettingsPage() {
         {form.captureAllowedHosts.length > 0 && (
           <Field
             icon={Globe}
-            label="Always-allowed sites"
-            hint="Downloads from these sites start without an approval prompt. Click × to remove"
+            label="Разрешённые сайты"
+            hint="Загрузки с этих сайтов начинаются без подтверждения. Нажмите ×, чтобы убрать сайт"
           >
             <div className="flex flex-wrap gap-1.5">
               {form.captureAllowedHosts.map((h) => (
                 <span
                   key={h}
-                  className="flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-xs text-ink-mid"
+                  className="flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink-mid"
                 >
                   {h}
                   <button
@@ -562,7 +577,7 @@ export function SettingsPage() {
                       })
                     }
                     className="text-ink-muted hover:text-error-soft transition-colors"
-                    title={`Remove ${h}`}
+                    title={`Убрать ${h}`}
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -574,11 +589,11 @@ export function SettingsPage() {
 
         <Field
           icon={Copy}
-          label="Pairing token"
-          hint="The extension must present this token; regenerate if it ever leaks"
+          label="Токен подключения"
+          hint="Расширение использует этот токен для подключения. Замените его, если он стал известен посторонним"
         >
           <div className="flex gap-2">
-            <code className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-lg text-xs text-ink font-mono px-3 py-2.5 truncate select-text">
+            <code className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-xs text-ink font-mono px-3 py-2.5 truncate select-text">
               {form.captureToken || "-"}
             </code>
             <button
@@ -590,8 +605,8 @@ export function SettingsPage() {
                 setTokenCopied(true);
                 setTimeout(() => setTokenCopied(false), 1500);
               }}
-              className="px-3 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
-              title="Copy token"
+              className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+              title="Копировать токен"
             >
               {tokenCopied ? (
                 <Check className="w-4 h-4 text-success" />
@@ -614,12 +629,12 @@ export function SettingsPage() {
               className={
                 confirmRegen
                   ? "px-3 rounded-lg bg-warning/15 border border-warning/40 text-warning transition-colors"
-                  : "px-3 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
+                  : "px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
               }
               title={
                 confirmRegen
-                  ? "Every paired browser stops capturing until it re-pairs. Click again to regenerate"
-                  : "Regenerate token"
+                  ? "Потребуется заново подключить каждый браузер. Нажмите ещё раз, чтобы заменить токен"
+                  : "Заменить токен"
               }
             >
               <RefreshCw className="w-4 h-4" />
@@ -629,8 +644,8 @@ export function SettingsPage() {
 
         <Field
           icon={Layers}
-          label="Capture port"
-          hint="Must match the port in the extension popup. Takes effect after restarting Apex"
+          label="Порт перехвата"
+          hint="Укажите тот же порт в расширении. Изменение вступит в силу после перезапуска Apex"
         >
           <NumberInput
             value={form.capturePort}
@@ -655,14 +670,14 @@ export function SettingsPage() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 24, opacity: 0 }}
             transition={{ type: "spring", bounce: 0, duration: 0.3 }}
-            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100%-2rem)] rounded-xl bg-raised/80 border border-white/[0.08] backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100%-2rem)] rounded-xl bg-raised/80 border border-overlay/[0.08] backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
           >
             <div className="pl-1.5 @md/settings:pl-4 pr-1.5 py-1.5 flex items-center gap-3 whitespace-nowrap">
               {saved ? (
-                <span className="text-xs text-success font-medium">Saved ✓</span>
+                <span className="text-xs text-success font-medium">Сохранено ✓</span>
               ) : (
                 <span className="hidden @md/settings:inline text-xs text-ink-mid">
-                  Unsaved changes
+                  Несохранённые изменения
                 </span>
               )}
               {error && <p className="text-xs text-error-soft max-w-xs truncate">{error}</p>}
@@ -670,16 +685,16 @@ export function SettingsPage() {
                 <>
                   <button
                     onClick={() => setForm(settings)}
-                    className="px-3 py-1.5 rounded-lg text-sm text-ink-muted hover:text-ink hover:bg-white/[0.05] transition-colors"
+                    className="px-3 py-1.5 rounded-lg text-sm text-ink-muted hover:text-ink hover:bg-overlay/[0.05] transition-colors"
                   >
-                    Discard
+                    Отменить
                   </button>
                   <button
                     onClick={save}
                     className="px-4 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-on-accent text-sm font-semibold flex items-center gap-2 transition-colors"
                   >
                     <Save className="w-3.5 h-3.5" />
-                    Save
+                    Сохранить
                   </button>
                 </>
               )}
@@ -764,33 +779,33 @@ function AppUpdatesSection() {
       <p className="text-[11px] text-ink-muted mb-4 leading-relaxed">
         Apex {version ? `v${version}` : ""}.{" "}
         {selfUpdates
-          ? "Updates are downloaded from GitHub Releases and verified before installing."
-          : "This copy is updated by your package manager."}
+          ? "Обновления скачиваются с GitHub и проверяются перед установкой."
+          : "Эта сборка обновляется вручную."}
       </p>
       <div className={selfUpdates ? "flex items-center gap-3 mb-5" : "hidden"}>
         <button
           onClick={available ? installNow : checkNow}
           disabled={state === "checking" || state === "installing"}
-          className="px-4 py-2 rounded-lg bg-white/[0.06] border border-white/[0.08] text-xs font-medium text-ink-muted hover:text-ink hover:bg-white/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+          className="px-4 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors"
         >
           {(state === "checking" || state === "installing") && (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
           )}
           {state === "installing"
             ? progress?.total
-              ? `Installing… ${Math.round((progress.done / progress.total) * 100)}%`
-              : "Installing…"
+              ? `Установка… ${Math.round((progress.done / progress.total) * 100)}%`
+              : "Установка…"
             : available
-            ? `Install v${available} & Restart`
+            ? `Установить v${available} и перезапустить`
             : state === "checking"
-            ? "Checking…"
-            : "Check for Updates"}
+            ? "Проверка…"
+            : "Проверить обновления"}
         </button>
         {state === "none" && (
-          <span className="text-xs text-success">You're up to date ✓</span>
+          <span className="text-xs text-success">Установлена последняя версия ✓</span>
         )}
         {available && state !== "installing" && (
-          <span className="text-xs text-warning">Update v{available} available</span>
+          <span className="text-xs text-warning">Доступно обновление v{available}</span>
         )}
       </div>
       <label className="flex items-center gap-2.5 cursor-pointer select-none mb-5">
@@ -801,29 +816,26 @@ function AppUpdatesSection() {
             setShowWhatsNewState(e.target.checked);
           }}
         />
-        <span className="text-sm text-ink-mid">Show what's new after updates</span>
+        <span className="text-sm text-ink-mid">Показывать список изменений после обновлений</span>
       </label>
       {error && <p className="text-xs text-error-soft mb-4 break-all">{error}</p>}
 
-      <div className="mt-5 pt-4 border-t border-white/[0.04]">
+      <div className="mt-5 pt-4 border-t border-overlay/[0.04]">
         <button
           onClick={() => void backend.openLogFolder().catch(() => {})}
-          className="px-3 py-2 rounded-lg bg-white/[0.06] border border-white/[0.08] text-xs text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
+          className="px-3 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
         >
-          Open log folder
+          Открыть папку журналов
         </button>
         <p className="text-[11px] text-ink-faint mt-2 leading-relaxed">
-          apex.log records retries and why a download had to start over. It stays
-          on this PC; attach it to a bug report if a download misbehaves. Download
-          links are saved without their query string, so access tokens aren't
-          kept.
+          В apex.log записываются повторные попытки и причины перезапуска загрузок. Журнал хранится на этом компьютере, и его можно приложить к отчёту об ошибке. Параметры ссылок и токены доступа в журнал не попадают.
         </p>
       </div>
     </>
   );
 }
 
-const REPO = "https://github.com/ThembaTman0/apex-download-manager";
+const REPO = "https://github.com/Nanitnet/apex-download-manager";
 
 function openExternal(url: string) {
   import("@tauri-apps/plugin-opener")
@@ -844,10 +856,10 @@ function AboutSection() {
   // One grouped list, macOS Settings style: a tinted icon tile per row,
   // hairline dividers inset past the tile, an arrow saying "opens outside".
   const links: { icon: React.ElementType; label: string; hint: string; url: string }[] = [
-    { icon: Star, label: "Star on GitHub", hint: "Helps other people find Apex", url: REPO },
-    { icon: Bug, label: "Report a bug", hint: "Attach apex.log from Updates if a download misbehaves", url: `${REPO}/issues/new/choose` },
-    { icon: Globe, label: "Website", hint: "apexdownloadmanager.com", url: "https://apexdownloadmanager.com/" },
-    { icon: Heart, label: "Support on Ko-fi", hint: "Goes towards a code-signing certificate", url: "https://ko-fi.com/thembatman0" },
+    { icon: Star, label: "Поставить звезду на GitHub", hint: "Помогите другим узнать об Apex", url: REPO },
+    { icon: Bug, label: "Сообщить об ошибке", hint: "При проблемах с загрузкой приложите apex.log из раздела «Обновления»", url: `${REPO}/issues/new/choose` },
+    { icon: Globe, label: "Сайт", hint: "apexdownloadmanager.com", url: "https://apexdownloadmanager.com/" },
+    { icon: Heart, label: "Поддержать на Ko-fi", hint: "На сертификат подписи кода", url: "https://ko-fi.com/thembatman0" },
   ];
 
   return (
@@ -863,29 +875,25 @@ function AboutSection() {
           Apex Download Manager
         </p>
         <p className="mt-1 text-xs text-ink-muted tabular-nums">
-          {version ? `Version ${version}` : " "}
+          {version ? `Версия ${version}` : " "}
         </p>
         <p className="mt-2 text-xs text-ink-muted">
-          Free and open source. Made by Themba Ngobeni in South Africa.
+          Свободная программа с открытым исходным кодом. Автор — Темба Нгобени, ЮАР.
         </p>
       </div>
 
       <p className="mb-6 text-xs text-ink-muted leading-relaxed text-center text-balance">
-        Apex splits each download into up to 32 connections and keeps adjusting
-        them as it goes, so files arrive faster. Pause and resume survive
-        restarts, the browser extension hands downloads over with their cookies,
-        and Grab Video saves videos from most sites. A native Rust engine keeps
-        it small and light on memory.
+        Apex загружает файлы через несколько соединений (до 32) и распределяет между ними работу по ходу загрузки. Загрузки можно продолжить после перезапуска. Расширение передаёт загрузки вместе с файлами cookie, а раздел «Скачать видео» сохраняет ролики с большинства сайтов. Ядро написано на Rust и экономно расходует память.
       </p>
 
-      <div className="rounded-xl bg-white/[0.04] border border-white/[0.08] overflow-hidden">
+      <div className="rounded-xl bg-overlay/[0.04] border border-overlay/[0.08] overflow-hidden">
         {links.map(({ icon: Icon, label, hint, url }, i) => (
           <button
             key={label}
             onClick={() => openExternal(url)}
-            className="group relative w-full flex items-center gap-3 text-left pl-3 pr-3.5 py-2.5 hover:bg-white/[0.04] active:bg-white/[0.07] transition-colors duration-100 focus-visible:outline-none focus-visible:bg-white/[0.06]"
+            className="group relative w-full flex items-center gap-3 text-left pl-3 pr-3.5 py-2.5 hover:bg-overlay/[0.04] active:bg-overlay/[0.07] transition-colors duration-100 focus-visible:outline-none focus-visible:bg-overlay/[0.06]"
           >
-            {i > 0 && <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-white/[0.07]" />}
+            {i > 0 && <span aria-hidden className="absolute top-0 left-[40px] right-0 h-px bg-overlay/[0.07]" />}
             <Icon className="w-4 h-4 text-ink-muted shrink-0" />
             <span className="flex-1 min-w-0">
               <span className="block text-[13px] text-ink leading-tight">{label}</span>
@@ -897,16 +905,15 @@ function AboutSection() {
       </div>
 
       <p className="mt-5 text-[11px] text-ink-faint leading-relaxed text-center text-balance">
-        No accounts, no ads, no telemetry. Apex never sends anything about you
-        or your downloads anywhere.
+        Apex работает без аккаунта, рекламы и телеметрии. Программа не отправляет сведения о вас и ваших загрузках.
       </p>
       <p className="mt-1.5 text-[11px] text-center">
         <button onClick={() => openExternal("https://apexdownloadmanager.com/privacy.html")} className="text-ink-muted hover:text-ink transition-colors">
-          Privacy
+          Конфиденциальность
         </button>
         <span className="text-ink-faint mx-2">·</span>
         <button onClick={() => openExternal(`${REPO}/blob/main/LICENSE`)} className="text-ink-muted hover:text-ink transition-colors">
-          GPL-3.0 licence
+          Лицензия GPL-3.0
         </button>
       </p>
     </div>
@@ -1013,8 +1020,7 @@ function VideoGrabberSection() {
   return (
     <>
       <p className="text-[11px] text-ink-muted mb-4 leading-relaxed">
-        “Grab Video” downloads video/audio from YouTube and 1000+ other sites
-        using <code className="text-ink-mid">yt-dlp</code>. FFmpeg is optional;
+        «Скачать видео» сохраняет видео и аудио с YouTube и более тысячи других сайтов с помощью <code className="text-ink-mid">yt-dlp</code>. FFmpeg is optional;
         it unlocks the highest resolutions by merging separate video and audio
         streams. Deno lets yt-dlp see YouTube's full list of qualities.
       </p>
@@ -1024,16 +1030,16 @@ function VideoGrabberSection() {
         required
         status={
           tools?.ytdlpPath
-            ? `Installed${tools.ytdlpVersion ? ` · v${tools.ytdlpVersion}` : ""}${
-                updateAvailable ? ` · update available (v${updateAvailable})` : ""
+            ? `Установлен${tools.ytdlpVersion ? ` · v${tools.ytdlpVersion}` : ""}${
+                updateAvailable ? ` · доступно обновление (v${updateAvailable})` : ""
               }`
-            : "Not installed"
+            : "Не установлен"
         }
         ok={!!tools?.ytdlpPath && !updateAvailable}
         installing={installing === "yt-dlp"}
         progress={installing === "yt-dlp" ? progress : null}
         onInstall={() => install("yt-dlp")}
-        installLabel={tools?.ytdlpPath ? "Update" : "Install"}
+        installLabel={tools?.ytdlpPath ? "Обновить" : "Установить"}
         disabled={installing !== null}
         loading={!statusKnown}
       />
@@ -1042,14 +1048,14 @@ function VideoGrabberSection() {
         status={
           tools?.ffmpegPath
             ? `Installed${tools.ffmpegVersion ? ` · ${/^\d/.test(tools.ffmpegVersion) ? "v" : ""}${tools.ffmpegVersion}` : ""}`
-            : "Not installed · best quality limited"
+            : "Не установлен · доступны не все варианты качества"
         }
         ok={!!tools?.ffmpegPath}
         installing={IS_LINUX ? checking : installing === "ffmpeg"}
         progress={installing === "ffmpeg" ? progress : null}
         onInstall={IS_LINUX ? recheck : () => install("ffmpeg")}
-        installLabel={IS_LINUX ? "Check again" : tools?.ffmpegPath ? "Reinstall" : "Install (~180 MB)"}
-        busyLabel={IS_LINUX ? "Checking…" : undefined}
+        installLabel={IS_LINUX ? "Проверить снова" : tools?.ffmpegPath ? "Переустановить" : "Установить (~180 МБ)"}
+        busyLabel={IS_LINUX ? "Проверка…" : undefined}
         icon={IS_LINUX ? <RefreshCw className="w-3.5 h-3.5" /> : undefined}
         disabled={installing !== null || checking}
         loading={!statusKnown}
@@ -1059,20 +1065,20 @@ function VideoGrabberSection() {
         status={
           tools?.denoPath
             ? `Installed${tools.denoVersion ? ` · v${tools.denoVersion}` : ""}`
-            : "Not installed · YouTube may offer fewer qualities"
+            : "Не установлен · на YouTube может быть меньше вариантов качества"
         }
         ok={!!tools?.denoPath}
         installing={installing === "deno"}
         progress={installing === "deno" ? progress : null}
         onInstall={() => install("deno")}
-        installLabel={tools?.denoPath ? "Reinstall" : "Install (~45 MB)"}
+        installLabel={tools?.denoPath ? "Переустановить" : "Установить (~45 МБ)"}
         disabled={installing !== null || checking}
         loading={!statusKnown}
       />
       {IS_LINUX && tools && !tools.ffmpegPath && (
-        <div className="-mt-1 mb-3 rounded-lg bg-white/[0.03] border border-white/[0.06] px-3.5 py-3">
+        <div className="-mt-1 mb-3 rounded-lg bg-overlay/[0.03] border border-overlay/[0.06] px-3.5 py-3">
           <p className="text-[11px] text-ink-muted mb-2">
-            Install FFmpeg with your package manager, then press Check again:
+            Установите FFmpeg через менеджер пакетов, затем нажмите «Проверить снова»:
           </p>
           {FFMPEG_PACKAGE_COMMANDS.map(({ distro, cmd }) => (
             <div key={cmd} className="flex items-center gap-2 py-0.5">
@@ -1080,7 +1086,7 @@ function VideoGrabberSection() {
               <code className="flex-1 min-w-0 truncate text-[11px] text-ink-mid">{cmd}</code>
               <button
                 onClick={() => copyCmd(cmd)}
-                aria-label={`Copy ${cmd}`}
+                aria-label={`Копировать ${cmd}`}
                 className="text-ink-muted hover:text-ink transition-colors shrink-0"
               >
                 {copiedCmd === cmd ? (
@@ -1107,7 +1113,7 @@ function ToolRow({
   progress,
   onInstall,
   installLabel,
-  busyLabel = "Installing…",
+  busyLabel = "Установка…",
   icon,
   disabled,
   loading,
@@ -1127,11 +1133,11 @@ function ToolRow({
   loading?: boolean;
 }) {
   if (loading) {
-    status = "Checking…";
+    status = "Проверка…";
     disabled = true;
   }
   return (
-    <div className="flex items-center gap-3 mb-3 rounded-lg bg-white/[0.03] border border-white/[0.06] px-3.5 py-3">
+    <div className="flex items-center gap-3 mb-3 rounded-lg bg-overlay/[0.03] border border-overlay/[0.06] px-3.5 py-3">
       <span
         className={`w-2 h-2 rounded-full shrink-0 ${
           loading ? "bg-ink-faint" : ok ? "bg-success" : "bg-warning"
@@ -1140,18 +1146,18 @@ function ToolRow({
       <div className="flex-1 min-w-0">
         <p className="text-sm text-ink font-medium">
           {name}
-          {required && <span className="text-[10px] text-ink-muted ml-1.5">required</span>}
+          {required && <span className="text-[10px] text-ink-muted ml-1.5">обязательно</span>}
         </p>
         <p className="text-[11px] text-ink-muted truncate">
           {installing && progress
-            ? `Downloading… ${formatBytes(progress.downloaded)}${progress.total ? ` / ${formatBytes(progress.total)}` : ""}`
+            ? `Загрузка… ${formatBytes(progress.downloaded)}${progress.total ? ` / ${formatBytes(progress.total)}` : ""}`
             : status}
         </p>
       </div>
       <button
         onClick={onInstall}
         disabled={disabled}
-        className="px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/[0.08] text-xs font-medium text-ink-muted hover:text-ink hover:bg-white/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors shrink-0"
+        className="px-3 py-1.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 flex items-center gap-1.5 transition-colors shrink-0"
       >
         {installing ? (
           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1166,7 +1172,7 @@ function ToolRow({
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] font-mono text-[10px] text-ink-mid">
+    <kbd className="px-1.5 py-0.5 rounded bg-overlay/[0.06] border border-overlay/[0.08] font-mono text-[10px] text-ink-mid">
       {children}
     </kbd>
   );
@@ -1215,13 +1221,13 @@ function CategoryRules({
     const dir = await open({
       directory: true,
       defaultPath: downloadDir || undefined,
-      title: `Choose the ${category} folder`,
+      title: `Выберите папку для категории «${CATEGORY_LABELS[category]}»`,
     });
     if (typeof dir === "string") put(category, { folder: dir });
   };
 
   return (
-    <div className="mt-3 rounded-lg border border-white/[0.06] divide-y divide-white/[0.06]">
+    <div className="mt-3 rounded-lg border border-overlay/[0.06] divide-y divide-overlay/[0.06]">
       {CATEGORIES.map((category) => {
         const rule = ruleFor(category);
         return (
@@ -1229,24 +1235,24 @@ function CategoryRules({
             key={category}
             className="flex items-center gap-2 px-2.5 py-2 flex-wrap"
           >
-            <span className="text-xs text-ink-mid w-20 shrink-0">{category}</span>
+            <span className="text-xs text-ink-mid w-20 shrink-0">{CATEGORY_LABELS[category]}</span>
             <input
               value={rule.folder}
               placeholder={category}
               onChange={(e) => put(category, { folder: e.target.value })}
-              title="Leave empty for a subfolder of the download folder. A full path can point at another drive."
-              className="flex-1 min-w-[150px] bg-white/[0.04] border border-white/[0.08] rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint"
+              title="Оставьте поле пустым, чтобы создать подпапку в папке загрузок. Полный путь может указывать на другой диск."
+              className="flex-1 min-w-[150px] bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint"
             />
             <button
               onClick={() => browseFor(category)}
-              title="Browse…"
-              className="px-2 py-1.5 rounded-md bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
+              title="Обзор…"
+              className="px-2 py-1.5 rounded-md bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
             >
               <FolderOpen className="w-3.5 h-3.5" />
             </button>
             <input
               value={rule.extensions.join(" ")}
-              placeholder="extra types"
+              placeholder="доп. расширения"
               onChange={(e) =>
                 put(category, {
                   // Accept "heic, .avif" and store HEIC AVIF.
@@ -1256,8 +1262,8 @@ function CategoryRules({
                     .filter(Boolean),
                 })
               }
-              title="File types to file here instead of where they would normally go, e.g. heic avif"
-              className="w-28 bg-white/[0.04] border border-white/[0.08] rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint uppercase placeholder:normal-case"
+              title="Расширения файлов для этой папки, например heic avif"
+              className="w-28 bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-xs text-ink px-2 py-1.5 outline-none focus:border-accent/50 transition-colors placeholder:text-ink-faint uppercase placeholder:normal-case"
             />
           </div>
         );
@@ -1285,7 +1291,7 @@ function Field({
     // Narrow content area (a tiled or small window): stack instead, so
     // neither column gets crushed. Keyed to the page container, not the
     // viewport, because the sidebar takes a fixed share of the width.
-    <section className="grid grid-cols-1 @2xl/settings:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-10 gap-y-3 py-5 border-b border-white/[0.04] last:border-b-0">
+    <section className="grid grid-cols-1 @2xl/settings:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-10 gap-y-3 py-5 border-b border-overlay/[0.04] last:border-b-0">
       <div>
         <div className="flex items-center gap-2">
           <Icon className="w-3.5 h-3.5 text-ink-muted" />
@@ -1297,6 +1303,39 @@ function Field({
       </div>
       <div className="min-w-0">{children}</div>
     </section>
+  );
+}
+
+function ThemeField() {
+  const theme = useThemeStore((s) => s.theme);
+  const setLastError = useDownloadsStore((s) => s.setLastError);
+  const [saving, setSaving] = useState(false);
+
+  const change = async (value: Theme) => {
+    setSaving(true);
+    try {
+      await saveTheme(value);
+    } catch (error) {
+      setLastError(`Не удалось сохранить тему. ${String(error)}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Field icon={Palette} label="Тема оформления" hint="Автоматическая тема следует настройкам системы">
+      <select
+        aria-label="Тема оформления"
+        value={theme}
+        disabled={saving}
+        onChange={(e) => void change(e.target.value as Theme)}
+        className="w-full max-w-56 bg-raised border border-overlay/15 rounded-lg text-sm text-ink px-3 py-2.5"
+      >
+        {Object.entries(THEME_LABELS).map(([value, label]) => (
+          <option value={value} key={value}>{label}</option>
+        ))}
+      </select>
+    </Field>
   );
 }
 
@@ -1321,7 +1360,7 @@ function NumberInput({
         const v = parseInt(e.target.value, 10);
         if (!Number.isNaN(v)) onChange(Math.min(max, Math.max(min, v)));
       }}
-      className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors tabular-nums"
+      className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors tabular-nums"
     />
   );
 }

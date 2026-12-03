@@ -13,10 +13,10 @@ export function StatsCards() {
   const totalDownloaded = downloads.reduce((a, d) => a + d.downloadedBytes, 0);
 
   const cards = [
-    { label: "Active", value: active.length.toString(), sub: "Downloading", icon: Download },
-    { label: "Completed", value: completed.length.toString(), sub: "Total files", icon: CheckCircle },
-    { label: "Total Speed", value: totalSpeed > 0 ? formatSpeed(totalSpeed) : "Idle", sub: "Combined", icon: TrendingUp },
-    { label: "Downloaded", value: formatBytes(totalDownloaded), sub: "All time", icon: Clock },
+    { label: "Активные", value: active.length.toString(), sub: "Загружаются", icon: Download },
+    { label: "Завершено", value: completed.length.toString(), sub: "Всего файлов", icon: CheckCircle },
+    { label: "Общая скорость", value: totalSpeed > 0 ? formatSpeed(totalSpeed) : "Нет загрузок", sub: "Все загрузки", icon: TrendingUp },
+    { label: "Загружено", value: formatBytes(totalDownloaded), sub: "За всё время", icon: Clock },
   ];
 
   return (
@@ -29,7 +29,7 @@ export function StatsCards() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.15 }}
-            className="p-4 rounded-[10px] bg-card border border-white/[0.06]"
+            className="p-4 rounded-[10px] bg-card border border-overlay/[0.06]"
           >
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs text-ink-muted font-medium">{card.label}</span>

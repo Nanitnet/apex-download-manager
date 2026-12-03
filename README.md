@@ -1,5 +1,9 @@
 # Apex Download Manager
 
+Русскоязычный форк Apex Download Manager на базе v1.2.3. [Скачать сборку для Windows и посмотреть журнал изменений](https://github.com/Nanitnet/apex-download-manager/releases/latest).
+
+Тема и окно прогресса при сворачивании настраиваются в разделе **Настройки → Общие**. Установленная сборка получает подписанные обновления из этого репозитория. [Оригинальный проект ThembaTman0](https://github.com/ThembaTman0/apex-download-manager).
+
 <h3 align="center">A free, open source alternative to IDM. No trial, no ads, no account.</h3>
 
 <p align="center">

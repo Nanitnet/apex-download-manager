@@ -177,6 +177,8 @@ pub struct Settings {
     /// Open the small always-on-top progress window when a browser capture
     /// starts downloading, so there is a sign it began before it finishes.
     pub show_progress_window: bool,
+    /// Show active downloads in the floating window when the main window is minimized.
+    pub show_progress_on_minimize: bool,
     /// Launch Apex (hidden, in the tray) when the user signs in, so the
     /// browser extension can reach it before any download is clicked.
     /// Off for new installs: registering a startup entry is a system change
@@ -220,6 +222,7 @@ impl Default for Settings {
             capture_token: String::new(),
             capture_allowed_hosts: Vec::new(),
             show_progress_window: true,
+            show_progress_on_minimize: true,
             launch_at_startup: false,
             scheduler_enabled: false,
             offpeak_start_min: 23 * 60,

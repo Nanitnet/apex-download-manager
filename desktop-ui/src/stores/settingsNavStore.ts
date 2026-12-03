@@ -25,19 +25,19 @@ export const SETTINGS_TABS: {
   icon: React.ElementType;
   blurb: string;
 }[] = [
-  { id: "general", label: "General", icon: Rocket, blurb: "Startup, notifications, shortcuts and what happens when the queue is done" },
-  { id: "downloads", label: "Downloads", icon: Gauge, blurb: "Where files go, how many run at once, speed limits and proxy" },
-  { id: "folders", label: "Folders", icon: FolderTree, blurb: "Sort downloads into category folders" },
-  { id: "browser", label: "Browser", icon: Globe, blurb: "Capture downloads from the browser extension" },
-  { id: "video", label: "Video", icon: Clapperboard, blurb: "yt-dlp, FFmpeg and Deno for grabbing video" },
-  { id: "updates", label: "Updates", icon: RefreshCw, blurb: "Version and app updates" },
-  { id: "about", label: "About", icon: Info, blurb: "Version, GitHub, report a bug, licence, privacy and support" },
+  { id: "general", label: "Общие", icon: Rocket, blurb: "Тема, запуск, уведомления, сочетания клавиш и действия после загрузки" },
+  { id: "downloads", label: "Загрузки", icon: Gauge, blurb: "Папка загрузок, очередь, скорость и прокси" },
+  { id: "folders", label: "Папки", icon: FolderTree, blurb: "Сортировка загрузок по папкам" },
+  { id: "browser", label: "Браузер", icon: Globe, blurb: "Перехват загрузок через расширение браузера" },
+  { id: "video", label: "Видео", icon: Clapperboard, blurb: "yt-dlp, FFmpeg и Deno для скачивания видео" },
+  { id: "updates", label: "Обновления", icon: RefreshCw, blurb: "Версия и обновления программы" },
+  { id: "about", label: "О программе", icon: Info, blurb: "Версия, GitHub, отчёты об ошибках, лицензия и поддержка" },
 ];
 
 export const SETTINGS_GROUPS: { label: string; tabs: SettingsTab[] }[] = [
-  { label: "Preferences", tabs: ["general", "downloads", "folders"] },
-  { label: "Integrations", tabs: ["browser", "video"] },
-  { label: "App", tabs: ["updates", "about"] },
+  { label: "Настройки", tabs: ["general", "downloads", "folders"] },
+  { label: "Интеграции", tabs: ["browser", "video"] },
+  { label: "Программа", tabs: ["updates", "about"] },
 ];
 
 interface SettingsNavState {

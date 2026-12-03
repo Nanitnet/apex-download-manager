@@ -88,7 +88,7 @@ export function DownloadsTable() {
           <Checkbox
             checked={allSelected}
             onChange={allSelected ? clearSelection : selectAll}
-            aria-label={allSelected ? "Deselect all downloads" : "Select all downloads"}
+            aria-label={allSelected ? "Снять выделение со всех загрузок" : "Выбрать все загрузки"}
             size="sm"
           />
         ),
@@ -97,7 +97,7 @@ export function DownloadsTable() {
             checked={selectedIds.has(row.original.id)}
             onChange={() => toggleSelect(row.original.id)}
             onClick={(e) => e.stopPropagation()}
-            aria-label={`Select ${row.original.name}`}
+            aria-label={`Выбрать ${row.original.name}`}
             size="sm"
           />
         ),
@@ -109,14 +109,14 @@ export function DownloadsTable() {
         cell: ({ row }) => typeIcon(row.original.type),
       }),
       helper.accessor("name", {
-        header: "Name",
+        header: "Имя",
         size: 280,
         cell: (info) => (
           <span className="flex items-center gap-1.5 max-w-[260px]">
             {info.row.original.url.startsWith("http://") && (
               <ShieldAlert
                 className="w-3.5 h-3.5 text-warning/80 shrink-0"
-                aria-label="Insecure connection (HTTP)"
+                aria-label="Соединение без шифрования (HTTP)"
               />
             )}
             <span
@@ -129,14 +129,14 @@ export function DownloadsTable() {
         ),
       }),
       helper.accessor("type", {
-        header: "Type",
+        header: "Тип",
         size: 80, // fits APPIMAGE
         cell: (info) => (
           <span className="text-xs text-ink-muted font-mono">{info.getValue()}</span>
         ),
       }),
       helper.accessor("sizeBytes", {
-        header: "Size",
+        header: "Размер",
         size: 80,
         cell: (info) => (
           <span className="text-xs text-ink-muted tabular-nums">
@@ -146,7 +146,7 @@ export function DownloadsTable() {
       }),
       helper.display({
         id: "progress",
-        header: "Progress",
+        header: "Прогресс",
         size: 160,
         cell: ({ row }) => (
           <ProgressCell
@@ -157,7 +157,7 @@ export function DownloadsTable() {
         ),
       }),
       helper.accessor("speedBytesPerSec", {
-        header: "Speed",
+        header: "Скорость",
         size: 90,
         cell: (info) => (
           <span className="text-xs tabular-nums text-info">
@@ -166,14 +166,14 @@ export function DownloadsTable() {
         ),
       }),
       helper.accessor("etaSeconds", {
-        header: "ETA",
+        header: "Осталось",
         size: 70,
         cell: (info) => (
           <span className="text-xs tabular-nums text-ink-muted">{formatETA(info.getValue())}</span>
         ),
       }),
       helper.accessor("status", {
-        header: "Status",
+        header: "Статус",
         size: 110,
         cell: (info) => {
           const d = info.row.original;
@@ -181,10 +181,10 @@ export function DownloadsTable() {
             return (
               <span
                 className="inline-flex items-center gap-1.5 text-[11px] text-ink-mid"
-                title={new Date(d.startAt).toLocaleString()}
+                title={new Date(d.startAt).toLocaleString("ru-RU")}
               >
                 <CalendarClock className="w-3 h-3 text-ink-muted" />
-                Scheduled
+                Запланирована
               </span>
             );
           }
@@ -193,10 +193,10 @@ export function DownloadsTable() {
             return (
               <span
                 className="inline-flex items-center gap-1.5 text-[11px] text-ink-mid"
-                title={`Position ${pos + 1} of ${queueLength} in the queue`}
+                title={`Позиция в очереди: ${pos + 1} из ${queueLength}`}
               >
                 <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-ink-dim" />
-                Queued
+                В очереди
                 <span className="text-ink-faint tabular-nums">#{pos + 1}</span>
               </span>
             );
@@ -205,11 +205,11 @@ export function DownloadsTable() {
         },
       }),
       helper.accessor("modifiedAt", {
-        header: "Modified",
+        header: "Изменено",
         size: 90,
         cell: (info) => (
           <span className="text-xs tabular-nums text-ink-muted">
-            {info.getValue().toLocaleDateString()}
+            {info.getValue().toLocaleDateString("ru-RU")}
           </span>
         ),
       }),
@@ -336,7 +336,7 @@ export function DownloadsTable() {
     <div ref={scrollRef} className="flex-1 overflow-auto">
       <table className="w-full border-collapse table-fixed">
         <thead className="sticky top-0 z-10">
-          <tr className="bg-surface/95 backdrop-blur-sm border-b border-white/[0.06]">
+          <tr className="bg-surface/95 backdrop-blur-sm border-b border-overlay/[0.06]">
             {table.getFlatHeaders().map((header) => (
               <th
                 key={header.id}
@@ -400,8 +400,8 @@ export function DownloadsTable() {
       {filtered.length === 0 && (
         <div className="flex flex-col items-center justify-center h-48 text-ink-muted">
           <FileDown className="w-10 h-10 mb-3 opacity-20" />
-          <p className="text-sm font-medium">No downloads yet</p>
-          <p className="text-xs text-ink-faint mt-1">Click “Add URL” to start one</p>
+          <p className="text-sm font-medium">Загрузок пока нет</p>
+          <p className="text-xs text-ink-faint mt-1">Нажмите «Добавить ссылку», чтобы начать</p>
         </div>
       )}
     </div>
@@ -466,8 +466,8 @@ function TableRow({
             else setDetailsId(d.id);
           }}
           className={cn(
-            "border-b border-white/[0.04] cursor-pointer transition-colors group",
-            selected ? "bg-white/[0.05]" : "hover:bg-white/[0.025]"
+            "border-b border-overlay/[0.04] cursor-pointer transition-colors group",
+            selected ? "bg-overlay/[0.05]" : "hover:bg-overlay/[0.025]"
           )}
         >
           {row.getVisibleCells().map((cell: any) => (
@@ -486,31 +486,31 @@ function TableRow({
           // Leave focus where the chosen action put it (e.g. the address
           // field Refresh Address opens) instead of returning it to the row.
           onCloseAutoFocus={(e) => e.preventDefault()}
-          className="z-50 min-w-[190px] rounded-xl bg-raised border border-white/[0.08] shadow-2xl shadow-black/50 p-1.5 text-sm">
+          className="z-50 min-w-[190px] rounded-xl bg-raised border border-overlay/[0.08] shadow-2xl shadow-black/50 p-1.5 text-sm">
           <MenuItem
             icon={ExternalLink}
-            label="Open"
+            label="Открыть"
             disabled={d.status !== "completed"}
             onSelect={() => openFile(d.id)}
           />
           <MenuItem
             icon={FolderOpen}
-            label="Show in Folder"
+            label="Показать в папке"
             onSelect={() => showInFolder(d.id)}
           />
-          <MenuItem icon={Copy} label="Copy URL" onSelect={() => copyUrls([d.id])} />
-          <MenuItem icon={Info} label="Properties" onSelect={() => setDetailsId(d.id)} />
+          <MenuItem icon={Copy} label="Копировать ссылку" onSelect={() => copyUrls([d.id])} />
+          <MenuItem icon={Info} label="Свойства" onSelect={() => setDetailsId(d.id)} />
           {canRefreshUrl && (
             <MenuItem
               icon={Link2}
-              label="Refresh Address…"
+              label="Заменить ссылку…"
               onSelect={() => editDownloadUrl(d.id)}
             />
           )}
           {d.status === "completed" && (
             <MenuItem
               icon={ShieldCheck}
-              label="Verify Checksum…"
+              label="Проверить контрольную сумму…"
               onSelect={() => setChecksumTarget(d)}
             />
           )}
@@ -519,25 +519,25 @@ function TableRow({
             <>
               <MenuItem
                 icon={ChevronsUp}
-                label="Move to Top"
+                label="В начало очереди"
                 disabled={queuePos === 0}
                 onSelect={() => moveInQueue(d.id, "top")}
               />
               <MenuItem
                 icon={ChevronUp}
-                label="Move Up"
+                label="Переместить выше"
                 disabled={queuePos === 0}
                 onSelect={() => moveInQueue(d.id, "up")}
               />
               <MenuItem
                 icon={ChevronDown}
-                label="Move Down"
+                label="Переместить ниже"
                 disabled={queuePos === queueLength - 1}
                 onSelect={() => moveInQueue(d.id, "down")}
               />
               <MenuItem
                 icon={ChevronsDown}
-                label="Move to Bottom"
+                label="В конец очереди"
                 disabled={queuePos === queueLength - 1}
                 onSelect={() => moveInQueue(d.id, "bottom")}
               />
@@ -547,19 +547,19 @@ function TableRow({
           {canSchedule && (
             <MenuItem
               icon={CalendarClock}
-              label="Schedule…"
+              label="Запланировать…"
               onSelect={() => setScheduleTarget(d)}
             />
           )}
           {canPause && (
-            <MenuItem icon={Pause} label="Pause" onSelect={() => pauseDownload(d.id)} />
+            <MenuItem icon={Pause} label="Приостановить" onSelect={() => pauseDownload(d.id)} />
           )}
           {canResume && (
-            <MenuItem icon={Play} label="Resume" onSelect={() => resumeDownload(d.id)} />
+            <MenuItem icon={Play} label="Возобновить" onSelect={() => resumeDownload(d.id)} />
           )}
           <MenuItem
             icon={RotateCcw}
-            label="Restart"
+            label="Начать заново"
             onSelect={async () => {
               // Restart throws the downloaded data away: easy to hit by
               // accident in this menu, so ask when there's something to lose.
@@ -573,13 +573,13 @@ function TableRow({
           <Separator />
           <MenuItem
             icon={Trash2}
-            label="Remove"
+            label="Убрать"
             danger
             onSelect={() => removeDownloads([d.id], false)}
           />
           <MenuItem
             icon={Trash2}
-            label="Remove + Delete File"
+            label="Убрать и удалить файл"
             danger
             onSelect={() => removeDownloads([d.id], true)}
           />
@@ -590,7 +590,7 @@ function TableRow({
 }
 
 function Separator() {
-  return <ContextMenu.Separator className="h-px bg-white/[0.06] my-1" />;
+  return <ContextMenu.Separator className="h-px bg-overlay/[0.06] my-1" />;
 }
 
 function MenuItem({
@@ -616,7 +616,7 @@ function MenuItem({
           ? "opacity-30 cursor-not-allowed"
           : danger
           ? "text-error-soft data-[highlighted]:bg-error/10"
-          : "text-ink-mid data-[highlighted]:bg-white/[0.06] data-[highlighted]:text-ink"
+          : "text-ink-mid data-[highlighted]:bg-overlay/[0.06] data-[highlighted]:text-ink"
       )}
     >
       <Icon className="w-3.5 h-3.5" />
@@ -628,14 +628,14 @@ function MenuItem({
 /** Ask before Restart discards a partial download. Native dialog in the app;
  *  the browser's confirm box in the demo build if the dialog plugin is absent. */
 async function confirmRestart(name: string, bytes: number): Promise<boolean> {
-  const message = `Restart "${name}"? The ${formatBytes(bytes)} already downloaded will be discarded and it will start again from the beginning.`;
+  const message = `Начать загрузку «${name}» заново? Уже скачанные данные (${formatBytes(bytes)}) будут удалены.`;
   try {
     const { ask } = await import("@tauri-apps/plugin-dialog");
     return await ask(message, {
-      title: "Restart download",
+      title: "Начать загрузку заново",
       kind: "warning",
-      okLabel: "Restart",
-      cancelLabel: "Keep progress",
+      okLabel: "Начать заново",
+      cancelLabel: "Сохранить прогресс",
     });
   } catch {
     return window.confirm(message);

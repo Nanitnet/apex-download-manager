@@ -1,7 +1,9 @@
-# Tauri + React + Typescript
+# Настольное приложение Apex
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+`npm ci` устанавливает зависимости. `npm run dev` запускает интерфейс с макетом загрузок, а `npm run tauri dev` запускает приложение с движком Rust.
 
-## Recommended IDE Setup
+## Выпуск обновления для Windows
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+1. Повышайте версию в `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` и `src-tauri/Cargo.lock`. Обновите `RELEASE_NOTES.md` в корне репозитория.
+2. Укажите путь к существующему закрытому ключу выпуска в переменной `TAURI_SIGNING_PRIVATE_KEY_PATH`. Соберите установщик командой `npm run tauri build -- --bundles nsis`. В каталоге `src-tauri/target/release/bundle/nsis` появятся установщик и файл подписи `.sig`.
+3. Опубликуйте установщик и `latest.json` в [GitHub Releases форка](https://github.com/Nanitnet/apex-download-manager/releases). Используйте тег `ru-v<версия>` для выпусков форка. В `latest.json` укажите номер версии без префикса, ссылку на установщик в `platforms.windows-x86_64.url` и содержимое `.sig` в `platforms.windows-x86_64.signature`. Сделайте выпуск последним, чтобы приложение получило новый манифест.

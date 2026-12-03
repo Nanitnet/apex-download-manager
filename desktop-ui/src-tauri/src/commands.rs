@@ -1,6 +1,6 @@
 use crate::engine::{CaptureView, DownloadManager};
 use crate::models::{DiskUsage, Download, Settings};
-use tauri::State;
+use tauri::{Emitter, State};
 
 #[tauri::command]
 pub async fn list_downloads(mgr: State<'_, DownloadManager>) -> Result<Vec<Download>, String> {
@@ -393,7 +393,7 @@ pub async fn update_settings(
 }
 
 /// UI flags the frontend may read and write; anything else is refused.
-const UI_KEYS: [&str; 2] = ["lastSeenVersion", "showWhatsNew"];
+const UI_KEYS: [&str; 3] = ["lastSeenVersion", "showWhatsNew", "theme"];
 
 fn check_ui_key(key: &str) -> Result<(), String> {
     if UI_KEYS.contains(&key) {
@@ -414,12 +414,20 @@ pub async fn get_ui_value(
 
 #[tauri::command]
 pub async fn set_ui_value(
+    app: tauri::AppHandle,
     mgr: State<'_, DownloadManager>,
     key: String,
     value: Option<String>,
 ) -> Result<(), String> {
     check_ui_key(&key)?;
-    mgr.set_ui_value(&key, value.as_deref())
+    if key == "theme" && !matches!(value.as_deref(), None | Some("automatic" | "dark" | "light")) {
+        return Err("Неизвестная тема оформления".into());
+    }
+    mgr.set_ui_value(&key, value.as_deref())?;
+    if key == "theme" {
+        let _ = app.emit("theme:changed", value);
+    }
+    Ok(())
 }
 
 #[tauri::command]

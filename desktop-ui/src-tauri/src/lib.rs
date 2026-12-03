@@ -170,8 +170,8 @@ impl QueueSummary {
     fn tooltip(&self) -> String {
         match (self.active, self.queued) {
             (0, 0) => "Apex Download Manager".to_string(),
-            (a, 0) => format!("Apex: {a} downloading"),
-            (a, q) => format!("Apex: {a} downloading, {q} queued"),
+            (a, 0) => format!("Apex · загружается: {a}"),
+            (a, q) => format!("Apex · загружается: {a}, в очереди: {q}"),
         }
     }
 
@@ -459,12 +459,12 @@ pub fn run() {
             ytdlp::sweep_stale_cookie_files();
 
             // --- System tray: keep downloads alive with the window closed ---
-            let show = MenuItem::with_id(app, "show", "Open Apex", true, None::<&str>)?;
-            let pause_all = MenuItem::with_id(app, "pause_all", "Pause All", true, None::<&str>)?;
+            let show = MenuItem::with_id(app, "show", "Открыть Apex", true, None::<&str>)?;
+            let pause_all = MenuItem::with_id(app, "pause_all", "Приостановить все", true, None::<&str>)?;
             let resume_all =
-                MenuItem::with_id(app, "resume_all", "Resume All", true, None::<&str>)?;
+                MenuItem::with_id(app, "resume_all", "Возобновить все", true, None::<&str>)?;
             let sep = PredefinedMenuItem::separator(app)?;
-            let quit = MenuItem::with_id(app, "quit", "Quit Apex", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Выйти из Apex", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&show, &pause_all, &resume_all, &sep, &quit])?;
             TrayIconBuilder::with_id("main-tray")
                 .icon(app.default_window_icon().unwrap().clone())
@@ -592,6 +592,9 @@ pub fn run() {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close();
                 let _ = window.hide();
+                if window.label() == "main" {
+                    window.state::<DownloadManager>().show_progress_for_active();
+                }
             }
             // Minimizing the main window (title bar, taskbar, Win+D) swaps in
             // the progress window; bringing it back swaps it out again.
@@ -748,7 +751,7 @@ mod tests {
             dl(DownloadStatus::Downloading, 300, 75),
         ];
         assert_eq!(bar(&list), ("normal", Some(25)));
-        assert_eq!(QueueSummary::of(&list).tooltip(), "Apex: 2 downloading");
+        assert_eq!(QueueSummary::of(&list).tooltip(), "Apex · загружается: 2");
     }
 
     #[test]
@@ -760,7 +763,7 @@ mod tests {
         assert_eq!(bar(&list), ("normal", Some(50)));
         assert_eq!(
             QueueSummary::of(&list).tooltip(),
-            "Apex: 1 downloading, 1 queued"
+            "Apex · загружается: 1, в очереди: 1"
         );
     }
 

@@ -85,19 +85,19 @@ export function AddUrlDialog() {
     const dir = await openDialog({
       directory: true,
       defaultPath: saveDir || undefined,
-      title: "Choose download folder",
+      title: "Выберите папку для загрузки",
     });
     if (typeof dir === "string") setSaveDir(dir);
   };
 
   const submit = async () => {
     if (urls.length === 0) {
-      setError("Enter one or more valid http(s) URLs");
+      setError("Введите одну или несколько корректных ссылок HTTP(S)");
       return;
     }
     const toAdd = skipDuplicates ? freshUrls : urls;
     if (toAdd.length === 0) {
-      setError("All of these URLs are already in your list");
+      setError("Все эти ссылки уже есть в списке");
       return;
     }
     setBusy(true);
@@ -125,7 +125,7 @@ export function AddUrlDialog() {
       .map((u) => u.trim())
       .filter((u) => /^https?:\/\/\S+$/i.test(u));
     if (found.length === 0) {
-      setError("No http(s) URLs found in that file");
+      setError("В файле нет ссылок HTTP(S)");
       return;
     }
     setError(null);
@@ -151,7 +151,7 @@ export function AddUrlDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[480px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-white/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[480px] max-w-[calc(100vw-32px)] rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
                 onKeyDown={(e) => {
                   const inTextarea = e.target instanceof HTMLTextAreaElement;
                   if (e.key === "Enter" && !busy && (!inTextarea || e.ctrlKey)) {
@@ -164,9 +164,9 @@ export function AddUrlDialog() {
                     <span className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center">
                       <Plus className="w-4 h-4 text-on-accent" />
                     </span>
-                    New Download
+                    Новая загрузка
                   </Dialog.Title>
-                  <Dialog.Close aria-label="Close" className="text-ink-muted hover:text-ink transition-colors">
+                  <Dialog.Close aria-label="Закрыть" className="text-ink-muted hover:text-ink transition-colors">
                     <X className="w-4 h-4" />
                   </Dialog.Close>
                 </div>
@@ -174,19 +174,19 @@ export function AddUrlDialog() {
                 <label className="block mb-4">
                   <span className="text-xs font-medium text-ink-muted mb-1.5 flex items-center">
                     <span>
-                      URL{urls.length > 1 ? `s (${urls.length})` : ""}{" "}
+                      {urls.length > 1 ? `Ссылки (${urls.length})` : "Ссылка"}{" "}
                       <span className="opacity-50">
-                        (paste several, or use file[1-20].zip patterns)
+                        (можно вставить несколько ссылок или использовать шаблон file[1-20].zip)
                       </span>
                     </span>
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      title="Append URLs from a .txt file (one per line)"
+                      title="Добавить ссылки из файла .txt, по одной на строку"
                       className="ml-auto flex items-center gap-1 text-[11px] text-ink-muted hover:text-ink transition-colors"
                     >
                       <FileUp className="w-3 h-3" />
-                      Import .txt
+                      Импорт .txt
                     </button>
                     <input
                       ref={fileInputRef}
@@ -208,7 +208,7 @@ export function AddUrlDialog() {
                       onChange={(e) => setUrl(e.target.value)}
                       rows={urls.length > 1 ? 4 : 1}
                       placeholder="https://example.com/file.zip"
-                      className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
+                      className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
                     />
                   </div>
                   {/* While adding, the new entries already match themselves. */}
@@ -216,10 +216,8 @@ export function AddUrlDialog() {
                     <div className="mt-1.5">
                       <p className="text-[11px] text-warning">
                         {urls.length === 1
-                          ? "This URL is already in your list."
-                          : `${duplicates.length} of these URLs ${
-                              duplicates.length === 1 ? "is" : "are"
-                            } already in your list.`}
+                          ? "Эта ссылка уже есть в списке."
+                          : `Ссылок, которые уже есть в списке: ${duplicates.length}.`}
                       </p>
                       <label className="flex items-center gap-2 mt-1 cursor-pointer select-none">
                         <Checkbox
@@ -228,8 +226,7 @@ export function AddUrlDialog() {
                           size="sm"
                         />
                         <span className="text-[11px] text-ink-mid">
-                          Skip duplicate{duplicates.length !== 1 ? "s" : ""} (uncheck to
-                          download again)
+                          Пропустить совпадения (снимите флажок, чтобы скачать заново)
                         </span>
                       </label>
                     </div>
@@ -238,18 +235,18 @@ export function AddUrlDialog() {
 
                 <label className="block mb-4">
                   <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                    Save to
+                    Сохранить в
                   </span>
                   <div className="flex gap-2">
                     <input
                       value={saveDir}
                       onChange={(e) => setSaveDir(e.target.value)}
-                      className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                      className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                     />
                     <button
                       onClick={browse}
-                      className="px-3 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
-                      title="Browse…"
+                      className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+                      title="Обзор…"
                     >
                       <FolderOpen className="w-4 h-4" />
                     </button>
@@ -258,14 +255,14 @@ export function AddUrlDialog() {
 
                 <label className="block mb-5">
                   <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                    File name{" "}
-                    <span className="opacity-50">(optional, auto-detected)</span>
+                    Имя файла{" "}
+                    <span className="opacity-50">(необязательно, определяется автоматически)</span>
                   </span>
                   <input
                     value={fileName}
                     onChange={(e) => setFileName(e.target.value)}
-                    placeholder="Leave empty to detect from URL"
-                    className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                    placeholder="Оставьте пустым, чтобы определить имя по ссылке"
+                    className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                   />
                 </label>
 
@@ -275,8 +272,8 @@ export function AddUrlDialog() {
 
                 <div className="flex justify-end gap-2">
                   <Dialog.Close asChild>
-                    <button className="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-ink hover:bg-white/[0.06] transition-colors">
-                      Cancel
+                    <button className="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.06] transition-colors">
+                      Отмена
                     </button>
                   </Dialog.Close>
                   <button
@@ -286,9 +283,9 @@ export function AddUrlDialog() {
                   >
                     {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     {(() => {
-                      if (busy) return "Starting…";
+                      if (busy) return "Запуск…";
                       const n = skipDuplicates ? freshUrls.length : urls.length;
-                      return n > 1 ? `Start ${n} Downloads` : "Start Download";
+                      return n > 1 ? `Начать загрузку (${n})` : "Начать загрузку";
                     })()}
                   </button>
                 </div>

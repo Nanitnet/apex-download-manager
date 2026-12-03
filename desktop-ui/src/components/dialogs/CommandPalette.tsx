@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 
 interface Command {
   id: string;
-  group: "Actions" | "Go to" | "Downloads" | "Settings";
+  group: "Действия" | "Переход" | "Загрузки" | "Настройки";
   label: string;
   /** Extra words that should match (not shown). */
   keywords?: string;
@@ -30,10 +30,10 @@ interface Command {
 }
 
 const GROUP_ORDER: Record<Command["group"], number> = {
-  Actions: 0,
-  "Go to": 1,
-  Downloads: 2,
-  Settings: 3,
+  Действия: 0,
+  Переход: 1,
+  Загрузки: 2,
+  Настройки: 3,
 };
 
 /**
@@ -65,7 +65,7 @@ export function CommandPalette() {
   // Ctrl+K toggles, even while typing in a field (the usual palette rule).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === "KeyK") {
         e.preventDefault();
         setOpen((o) => !o);
       }
@@ -95,23 +95,23 @@ export function CommandPalette() {
     const hasFailed = downloads.some((d) => d.status === "failed");
 
     const list: Command[] = [
-      { id: "add", group: "Actions", label: "Add URL", keywords: "new download link", hint: "Ctrl N", icon: Plus, run: () => s.setAddDialogOpen(true) },
-      { id: "video", group: "Actions", label: "Grab Video", keywords: "youtube yt-dlp audio", icon: Clapperboard, run: () => s.setVideoDialogOpen(true) },
+      { id: "add", group: "Действия", label: "Добавить ссылку", keywords: "новая загрузка адрес URL", hint: "Ctrl N", icon: Plus, run: () => s.setAddDialogOpen(true) },
+      { id: "video", group: "Действия", label: "Скачать видео", keywords: "youtube yt-dlp аудио", icon: Clapperboard, run: () => s.setVideoDialogOpen(true) },
     ];
     // Only offer what can apply right now.
-    if (hasActive) list.push({ id: "pause-all", group: "Actions", label: "Pause all", keywords: "stop", icon: PauseCircle, run: () => void s.pauseAll() });
-    if (hasPaused) list.push({ id: "resume-all", group: "Actions", label: "Resume all", keywords: "start continue", icon: PlayCircle, run: () => void s.resumeAll() });
-    if (hasFailed) list.push({ id: "retry", group: "Actions", label: "Retry failed", keywords: "error again", icon: RotateCcw, run: () => void s.retryFailed() });
+    if (hasActive) list.push({ id: "pause-all", group: "Действия", label: "Приостановить все", keywords: "стоп пауза", icon: PauseCircle, run: () => void s.pauseAll() });
+    if (hasPaused) list.push({ id: "resume-all", group: "Действия", label: "Возобновить все", keywords: "запустить продолжить", icon: PlayCircle, run: () => void s.resumeAll() });
+    if (hasFailed) list.push({ id: "retry", group: "Действия", label: "Повторить загрузки с ошибками", keywords: "сбой заново", icon: RotateCcw, run: () => void s.retryFailed() });
 
     list.push(
-      { id: "go-dashboard", group: "Go to", label: "Dashboard", icon: LayoutDashboard, run: () => s.setActiveNav("dashboard") },
-      { id: "go-downloads", group: "Go to", label: "Downloads", icon: Download, run: () => s.setActiveNav("downloads") },
+      { id: "go-dashboard", group: "Переход", label: "Обзор", icon: LayoutDashboard, run: () => s.setActiveNav("dashboard") },
+      { id: "go-downloads", group: "Переход", label: "Загрузки", icon: Download, run: () => s.setActiveNav("downloads") },
     );
     for (const t of SETTINGS_TABS) {
       list.push({
         id: `go-settings-${t.id}`,
-        group: "Go to",
-        label: `Settings: ${t.label}`,
+        group: "Переход",
+        label: `Настройки → ${t.label}`,
         keywords: t.blurb,
         icon: t.icon,
         run: () => {
@@ -123,7 +123,7 @@ export function CommandPalette() {
     for (const d of downloads) {
       list.push({
         id: `dl-${d.id}`,
-        group: "Downloads",
+        group: "Загрузки",
         label: d.name,
         icon: FileDown,
         run: () => {
@@ -144,7 +144,7 @@ export function CommandPalette() {
       .map((c) => ({ c, s: score(c, q) }))
       .filter((x) => x.s >= 0)
       // Downloads only appear once you type, or the list floods with files.
-      .filter((x) => q || x.c.group !== "Downloads")
+      .filter((x) => q || x.c.group !== "Загрузки")
       // Groups stay in a fixed order (so each header shows once); the best
       // match leads within each group.
       .sort((a, b) => GROUP_ORDER[a.c.group] - GROUP_ORDER[b.c.group] || a.s - b.s)
@@ -155,8 +155,8 @@ export function CommandPalette() {
     if (q) {
       matched.push({
         id: "search-settings",
-        group: "Settings",
-        label: `Search settings for "${query.trim()}"`,
+        group: "Настройки",
+        label: `Искать «${query.trim()}» в настройках`,
         icon: Search,
         run: () => {
           useSettingsNav.getState().setQuery(query.trim());
@@ -224,17 +224,17 @@ export function CommandPalette() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                className="fixed left-1/2 top-[18%] -translate-x-1/2 z-50 w-[min(560px,calc(100vw-2rem))] rounded-xl bg-raised border border-white/[0.08] shadow-[0_16px_48px_rgba(0,0,0,0.55)] overflow-hidden"
+                className="fixed left-1/2 top-[18%] -translate-x-1/2 z-50 w-[min(560px,calc(100vw-2rem))] rounded-xl bg-raised border border-overlay/[0.08] shadow-[0_16px_48px_rgba(0,0,0,0.55)] overflow-hidden"
               >
-                <Dialog.Title className="sr-only">Command palette</Dialog.Title>
-                <div className="flex items-center gap-2.5 px-4 border-b border-white/[0.06]">
+                <Dialog.Title className="sr-only">Палитра команд</Dialog.Title>
+                <div className="flex items-center gap-2.5 px-4 border-b border-overlay/[0.06]">
                   <Search className="w-4 h-4 text-ink-muted shrink-0" />
                   <input
                     autoFocus
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     onKeyDown={onKeyDown}
-                    placeholder="Type a command, a download or a setting"
+                    placeholder="Введите команду, имя файла или название настройки"
                     spellCheck={false}
                     role="combobox"
                     aria-expanded="true"
@@ -242,7 +242,7 @@ export function CommandPalette() {
                     aria-activedescendant={results[active] ? `cmd-${results[active].id}` : undefined}
                     className="flex-1 bg-transparent py-3.5 text-sm text-ink placeholder:text-ink-faint outline-none"
                   />
-                  <kbd className="px-1.5 rounded border border-white/[0.1] text-[10px] text-ink-faint font-sans">
+                  <kbd className="px-1.5 rounded border border-overlay/[0.1] text-[10px] text-ink-faint font-sans">
                     Esc
                   </kbd>
                 </div>
@@ -254,7 +254,7 @@ export function CommandPalette() {
                   className="max-h-[min(380px,55vh)] overflow-y-auto p-1.5"
                 >
                   {results.length === 0 && (
-                    <p className="py-8 text-center text-xs text-ink-muted">Nothing matches</p>
+                    <p className="py-8 text-center text-xs text-ink-muted">Ничего не найдено</p>
                   )}
                   {results.map((cmd, i) => {
                     const header = cmd.group !== lastGroup ? cmd.group : null;
@@ -277,13 +277,13 @@ export function CommandPalette() {
                           onClick={() => runAt(i)}
                           className={cn(
                             "flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm cursor-pointer",
-                            isActive ? "bg-white/[0.07] text-ink" : "text-ink-mid"
+                            isActive ? "bg-overlay/[0.07] text-ink" : "text-ink-mid"
                           )}
                         >
-                          <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-accent" : "text-ink-muted")} />
+                          <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-accent-ink" : "text-ink-muted")} />
                           <span className="flex-1 min-w-0 truncate">{cmd.label}</span>
                           {cmd.hint && (
-                            <kbd className="px-1.5 rounded border border-white/[0.1] text-[10px] text-ink-faint font-sans">
+                            <kbd className="px-1.5 rounded border border-overlay/[0.1] text-[10px] text-ink-faint font-sans">
                               {cmd.hint}
                             </kbd>
                           )}
@@ -294,12 +294,12 @@ export function CommandPalette() {
                   })}
                 </div>
 
-                <div className="flex items-center gap-3 px-4 py-2 border-t border-white/[0.06] text-[10px] text-ink-faint">
-                  <span>↑ ↓ to move</span>
-                  <span>Enter to run</span>
+                <div className="flex items-center gap-3 px-4 py-2 border-t border-overlay/[0.06] text-[10px] text-ink-faint">
+                  <span>↑ ↓ выбор</span>
+                  <span>Enter выполнить</span>
                   <span className="flex-1" />
                   <SettingsIcon className="w-3 h-3" />
-                  <span>Type part of a setting to search Settings</span>
+                  <span>Введите часть названия настройки, чтобы найти её</span>
                 </div>
               </motion.div>
             </Dialog.Content>

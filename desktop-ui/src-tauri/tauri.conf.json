@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Apex Download Manager",
-  "version": "1.2.3",
-  "identifier": "com.apex.download-manager",
+  "productName": "Apex Download Manager RU",
+  "version": "1.2.4",
+  "identifier": "io.github.nanitnet.apex-download-manager",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -30,9 +30,10 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdGNEY1MjFCM0EyRUVCMEYKUldRUDZ5NDZHMUpQZitSby90OVBIMkNQRVd0UmpnNVhKRWkvdWZKOTlzY2t1TitWdytRU2wvcTEK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUyRUQ0NTAxODg3MEFDRTIKUldUaXJIQ0lBVVh0NG9HTlJLY3cvVUt0MHQya3pINGVGSkk1Zy9sZ3F1ZkdWbW9XdVI0TTVUd2oK",
+      "requireSignedVersion": true,
       "endpoints": [
-        "https://github.com/ThembaTman0/apex-download-manager-releases/releases/latest/download/latest.json"
+        "https://github.com/Nanitnet/apex-download-manager/releases/latest/download/latest.json"
       ]
     }
   },
@@ -43,7 +44,8 @@
     "createUpdaterArtifacts": true,
     "windows": {
       "nsis": {
-        "installerIcon": "icons/icon.ico"
+        "installerIcon": "icons/icon.ico",
+        "languages": ["Russian"]
       },
       "wix": {
         "template": "windows/main.wxs"

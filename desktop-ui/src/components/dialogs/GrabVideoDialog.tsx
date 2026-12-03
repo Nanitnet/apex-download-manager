@@ -132,7 +132,7 @@ export function GrabVideoDialog() {
   const analyze = async (target?: string, withCookies = false) => {
     const u = (target ?? url).trim();
     if (!/^https?:\/\/\S+$/i.test(u)) {
-      setError("Enter a valid http(s) video page URL");
+      setError("Введите корректную ссылку HTTP(S) на страницу с видео");
       return;
     }
     setProbing(true);
@@ -228,7 +228,7 @@ export function GrabVideoDialog() {
     const dir = await openDialog({
       directory: true,
       defaultPath: saveDir || undefined,
-      title: "Choose download folder",
+      title: "Выберите папку для загрузки",
     });
     if (typeof dir === "string") setSaveDir(dir);
   };
@@ -260,34 +260,31 @@ export function GrabVideoDialog() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-white/[0.08] shadow-2xl shadow-black/40 p-6"
+                className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] overflow-y-auto rounded-xl bg-card border border-overlay/[0.08] shadow-2xl shadow-black/40 p-6"
               >
                 <div className="flex items-center justify-between mb-5">
                   <Dialog.Title className="text-base font-semibold text-ink flex items-center gap-2">
                     <span className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center">
                       <Clapperboard className="w-4 h-4 text-on-accent" />
                     </span>
-                    Grab Video
+                    Скачать видео
                   </Dialog.Title>
-                  <Dialog.Close aria-label="Close" className="text-ink-muted hover:text-ink transition-colors">
+                  <Dialog.Close aria-label="Закрыть" className="text-ink-muted hover:text-ink transition-colors">
                     <X className="w-4 h-4" />
                   </Dialog.Close>
                 </div>
 
                 {ytdlpMissing ? (
-                  <div className="rounded-lg bg-white/[0.04] border border-white/[0.08] p-4 mb-5">
+                  <div className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4 mb-5">
                     <p className="text-sm text-ink mb-1.5 font-medium">
-                      yt-dlp is not installed
+                      yt-dlp не установлен
                     </p>
                     <p className="text-xs text-ink-muted leading-relaxed mb-1.5">
-                      The video grabber uses yt-dlp, a free tool, to fetch video and
-                      audio from YouTube and a thousand other sites. It's a{" "}
-                      {navigator.userAgent.includes("Linux") ? "41" : "18"} MB download and
-                      only needs installing once.
+                      Для загрузки видео и аудио с YouTube и более тысячи других сайтов используется бесплатная программа yt-dlp. Размер:{" "}
+                      {navigator.userAgent.includes("Linux") ? "41" : "18"} МБ. Установить её нужно один раз.
                     </p>
                     <p className="text-xs text-ink-muted leading-relaxed mb-3">
-                      Some antivirus products flag yt-dlp. If the install fails, wait
-                      a minute and try again, or check the antivirus quarantine.
+                      Некоторые антивирусы блокируют yt-dlp. Если установка не удалась, подождите минуту и попробуйте снова или проверьте карантин антивируса.
                     </p>
                     <div className="flex items-center gap-3">
                       <button
@@ -302,11 +299,11 @@ export function GrabVideoDialog() {
                         )}
                         {installing
                           ? installProgress?.total
-                            ? `Installing… ${Math.round((installProgress.downloaded / installProgress.total) * 100)}%`
+                            ? `Установка… ${Math.round((installProgress.downloaded / installProgress.total) * 100)}%`
                             : installProgress
-                              ? `Installing… ${formatBytes(installProgress.downloaded)}`
-                              : "Installing…"
-                          : "Install yt-dlp"}
+                              ? `Установка… ${formatBytes(installProgress.downloaded)}`
+                              : "Установка…"
+                          : "Установить yt-dlp"}
                       </button>
                       <button
                         onClick={() => {
@@ -317,7 +314,7 @@ export function GrabVideoDialog() {
                         className="text-xs text-ink-muted hover:text-ink flex items-center gap-1 transition-colors disabled:opacity-50"
                       >
                         <SettingsIcon className="w-3.5 h-3.5" />
-                        Settings
+                        Настройки
                       </button>
                     </div>
                     {installError && (
@@ -328,7 +325,7 @@ export function GrabVideoDialog() {
                   <>
                     <label className="block mb-4">
                       <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                        Video page URL
+                        Ссылка на страницу с видео
                       </span>
                       <div className="flex gap-2">
                         <div className="relative flex-1">
@@ -341,20 +338,20 @@ export function GrabVideoDialog() {
                               if (e.key === "Enter" && !probing) analyze();
                             }}
                             placeholder="https://www.youtube.com/watch?v=…"
-                            className="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink placeholder:text-ink-faint pl-9 pr-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                           />
                         </div>
                         <button
                           onClick={() => analyze()}
                           disabled={probing}
-                          className="px-3.5 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3.5 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
                         >
                           {probing ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
                           ) : (
                             <Search className="w-3.5 h-3.5" />
                           )}
-                          Analyze
+                          Проверить
                         </button>
                       </div>
                     </label>
@@ -362,13 +359,13 @@ export function GrabVideoDialog() {
                     {probing && (
                       <p className="text-xs text-ink-muted mb-4 flex items-center gap-2">
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        Fetching available formats…
+                        Получение списка форматов…
                       </p>
                     )}
 
                     {probe && (
                       <>
-                        <div className="flex gap-3 mb-4 rounded-lg bg-white/[0.04] border border-white/[0.08] p-3">
+                        <div className="flex gap-3 mb-4 rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-3">
                           {probe.thumbnail && (
                             <img
                               src={probe.thumbnail}
@@ -387,9 +384,7 @@ export function GrabVideoDialog() {
                               {probe.playlist && <ListVideo className="w-3 h-3" />}
                               {[
                                 probe.playlist
-                                  ? `Playlist · ${probe.playlist.length} video${
-                                      probe.playlist.length !== 1 ? "s" : ""
-                                    }`
+                                  ? `Плейлист · видео: ${probe.playlist.length}`
                                   : null,
                                 probe.uploader,
                                 probe.durationSeconds
@@ -405,7 +400,7 @@ export function GrabVideoDialog() {
                         {probe.playlist && (
                           <div className="mb-4">
                             <span className="text-xs font-medium text-ink-muted mb-1.5 flex items-center">
-                              Videos ({pickedCount} of {probe.playlist.length} selected)
+                              Видео (выбрано {pickedCount} из {probe.playlist.length})
                               <button
                                 type="button"
                                 onClick={() =>
@@ -417,14 +412,14 @@ export function GrabVideoDialog() {
                                 }
                                 className="ml-auto text-[11px] text-ink-muted hover:text-ink transition-colors"
                               >
-                                {excluded.size > 0 ? "Select all" : "Select none"}
+                                {excluded.size > 0 ? "Выбрать все" : "Снять выделение"}
                               </button>
                             </span>
-                            <div className="rounded-lg border border-white/[0.08] divide-y divide-white/[0.04] overflow-y-auto max-h-44">
+                            <div className="rounded-lg border border-overlay/[0.08] divide-y divide-overlay/[0.04] overflow-y-auto max-h-44">
                               {probe.playlist.map((entry, i) => (
                                 <label
                                   key={i}
-                                  className="flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-white/[0.03] transition-colors"
+                                  className="flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-overlay/[0.03] transition-colors"
                                 >
                                   <Checkbox
                                     checked={!excluded.has(i)}
@@ -452,9 +447,9 @@ export function GrabVideoDialog() {
 
                         <div className="mb-4">
                           <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                            Quality
+                            Качество
                           </span>
-                          <div className="rounded-lg border border-white/[0.08] divide-y divide-white/[0.06] overflow-hidden">
+                          <div className="rounded-lg border border-overlay/[0.08] divide-y divide-overlay/[0.06] overflow-hidden">
                             {probe.options.map((opt, i) => (
                               <button
                                 key={opt.selector + opt.label}
@@ -463,7 +458,7 @@ export function GrabVideoDialog() {
                                   "w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-colors",
                                   i === selected
                                     ? "bg-accent/10"
-                                    : "hover:bg-white/[0.03]"
+                                    : "hover:bg-overlay/[0.03]"
                                 )}
                               >
                                 <span
@@ -482,7 +477,7 @@ export function GrabVideoDialog() {
                                 <span className="text-sm text-ink font-medium">
                                   {opt.label}
                                 </span>
-                                <span className="text-[10px] text-ink-muted uppercase border border-white/[0.1] rounded px-1 py-px">
+                                <span className="text-[10px] text-ink-muted uppercase border border-overlay/[0.1] rounded px-1 py-px">
                                   {opt.ext}
                                 </span>
                                 <span className="text-xs text-ink-muted ml-auto tabular-nums">
@@ -493,15 +488,12 @@ export function GrabVideoDialog() {
                           </div>
                           {!probe.hasFfmpeg && (
                             <p className="text-[10px] text-warning/90 mt-1.5 leading-relaxed">
-                              FFmpeg is not installed, so only qualities that come as a
-                              single file are offered. Install it under Settings → Video
-                              Grabber to unlock the highest resolutions.
+                              Без FFmpeg доступны только форматы, в которых звук и видео уже объединены. Установите FFmpeg в разделе «Настройки → Видео», чтобы скачать видео в более высоком разрешении.
                             </p>
                           )}
                           {tools && !tools.denoPath && /youtube\.com|youtu\.be/i.test(url) && (
                             <p className="text-[10px] text-warning/90 mt-1.5 leading-relaxed">
-                              Deno is not installed, so YouTube may offer fewer
-                              qualities. Install it under Settings → Video Grabber.
+                              Без Deno на YouTube может быть меньше вариантов качества. Установите его в разделе «Настройки → Видео».
                             </p>
                           )}
                         </div>
@@ -510,15 +502,15 @@ export function GrabVideoDialog() {
                           !probe.options[selected]?.audioOnly && (
                             <label className="block mb-4">
                               <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                                Subtitles
+                                Субтитры
                               </span>
                               <select
                                 value={subtitleLang}
                                 onChange={(e) => setSubtitleLang(e.target.value)}
-                                className="w-full bg-raised text-ink border border-white/[0.08] rounded-lg text-sm px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                                className="w-full bg-raised text-ink border border-overlay/[0.08] rounded-lg text-sm px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                               >
                                 <option value="" className="bg-raised text-ink">
-                                  None
+                                  Без субтитров
                                 </option>
                                 {probe.subtitles.map((t) => (
                                   <option
@@ -527,15 +519,15 @@ export function GrabVideoDialog() {
                                     className="bg-raised text-ink"
                                   >
                                     {t.label}
-                                    {t.auto ? " (auto-generated)" : ""}
+                                    {t.auto ? " (автоматические)" : ""}
                                   </option>
                                 ))}
                               </select>
                               {subtitleLang !== "" && (
                                 <p className="text-[10px] text-ink-faint mt-1.5 leading-relaxed">
                                   {probe.hasFfmpeg
-                                    ? "Saved as an .srt file next to the video, and embedded in it."
-                                    : "Saved as a subtitle file next to the video. Install FFmpeg under Settings → Video Grabber to embed it instead."}
+                                    ? "Сохраняются в файле .srt рядом с видео и встраиваются в видео."
+                                    : "Сохраняются в отдельном файле рядом с видео. Для встраивания в видео установите FFmpeg в разделе «Настройки → Видео»."}
                                 </p>
                               )}
                             </label>
@@ -543,18 +535,18 @@ export function GrabVideoDialog() {
 
                         <label className="block mb-5">
                           <span className="text-xs font-medium text-ink-muted mb-1.5 block">
-                            Save to
+                            Сохранить в
                           </span>
                           <div className="flex gap-2">
                             <input
                               value={saveDir}
                               onChange={(e) => setSaveDir(e.target.value)}
-                              className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
+                              className="flex-1 bg-overlay/[0.04] border border-overlay/[0.08] rounded-lg text-sm text-ink px-3 py-2.5 outline-none focus:border-accent/50 transition-colors"
                             />
                             <button
                               onClick={browse}
-                              className="px-3 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink-muted hover:text-ink hover:bg-white/[0.1] transition-colors"
-                              title="Browse…"
+                              className="px-3 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink-muted hover:text-ink hover:bg-overlay/[0.1] transition-colors"
+                              title="Обзор…"
                             >
                               <FolderOpen className="w-4 h-4" />
                             </button>
@@ -569,46 +561,42 @@ export function GrabVideoDialog() {
                   <p className="text-xs text-error-soft mb-4 break-all">{error}</p>
                 )}
                 {signInGated && pendingVideoHasCookies && (
-                  <div className="rounded-lg bg-white/[0.04] border border-white/[0.08] p-3 mb-4">
+                  <div className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-3 mb-4">
                     <button
                       onClick={() => analyze(undefined, true)}
                       disabled={probing}
-                      className="px-3.5 py-2 rounded-lg bg-white/[0.06] border border-white/[0.08] text-ink hover:bg-white/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                      className="px-3.5 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-ink hover:bg-overlay/[0.1] disabled:opacity-50 text-xs font-medium flex items-center gap-1.5 transition-colors"
                     >
                       <KeyRound className="w-3.5 h-3.5" />
-                      Retry using your browser sign-in
+                      Повторить с авторизацией из браузера
                     </button>
                     <p className="text-[10px] text-ink-muted mt-2 leading-relaxed">
-                      Sends this site's cookies from your browser along with the
-                      request. They stay on this PC and are used only for this
-                      grab. On YouTube this can occasionally sign you out in the
-                      browser.
+                      В запрос будут добавлены файлы cookie этого сайта из браузера. Они хранятся на вашем компьютере и используются только для этой загрузки. Иногда после этого приходится снова входить в YouTube.
                     </p>
                   </div>
                 )}
                 {updateHint && (
                   <p className="text-[11px] text-warning mb-4">
-                    A yt-dlp update is available. Sites change often, and updating
-                    usually fixes this. Settings → Video Grabber → Update.
+                    Доступно обновление yt-dlp. Оно помогает при изменениях на сайтах. Откройте «Настройки → Видео → Обновить».
                   </p>
                 )}
 
                 {stopped && (
-                  <div className="rounded-lg bg-white/[0.04] border border-white/[0.08] p-4 mb-4">
+                  <div className="rounded-lg bg-overlay/[0.04] border border-overlay/[0.08] p-4 mb-4">
                     <p className="text-sm text-ink mb-1">
-                      Stopped after {stopped.ids.length} of {stopped.total} videos.
+                      Добавлено {stopped.ids.length} из {stopped.total}. Добавление остановлено.
                     </p>
                     <p className="text-xs text-ink-muted leading-relaxed mb-3">
                       {stopped.ids.length === 0
-                        ? "None were added."
-                        : `The ${stopped.ids.length} already added stay in your downloads list. Remove them (and anything they already downloaded) if you didn't want any.`}
+                        ? "Видео не добавлены."
+                        : "Добавленные видео останутся в списке. Их можно удалить вместе со скачанными файлами."}
                     </p>
                     <div className="flex gap-2">
                       <button
                         onClick={() => setOpen(false)}
-                        className="px-3.5 py-2 rounded-lg bg-white/[0.06] border border-white/[0.08] text-xs text-ink hover:bg-white/[0.1] transition-colors"
+                        className="px-3.5 py-2 rounded-lg bg-overlay/[0.06] border border-overlay/[0.08] text-xs text-ink hover:bg-overlay/[0.1] transition-colors"
                       >
-                        {stopped.ids.length === 0 ? "Close" : "Keep them"}
+                        {stopped.ids.length === 0 ? "Закрыть" : "Оставить"}
                       </button>
                       {stopped.ids.length > 0 && (
                         <button
@@ -618,9 +606,9 @@ export function GrabVideoDialog() {
                             await removeDownloads(stopped.ids, true);
                             setOpen(false);
                           }}
-                          className="px-3.5 py-2 rounded-lg text-xs text-error-soft hover:bg-white/[0.06] transition-colors"
+                          className="px-3.5 py-2 rounded-lg text-xs text-error-soft hover:bg-overlay/[0.06] transition-colors"
                         >
-                          Remove them
+                          Удалить добавленные
                         </button>
                       )}
                     </div>
@@ -633,14 +621,14 @@ export function GrabVideoDialog() {
                       onClick={() => {
                         stopRef.current = true;
                       }}
-                      className="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-ink hover:bg-white/[0.06] transition-colors"
+                      className="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.06] transition-colors"
                     >
-                      Stop
+                      Остановить
                     </button>
                   ) : (
                     <Dialog.Close asChild>
-                      <button className="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-ink hover:bg-white/[0.06] transition-colors">
-                        Cancel
+                      <button className="px-4 py-2 rounded-lg text-sm font-medium text-ink-muted hover:text-ink hover:bg-overlay/[0.06] transition-colors">
+                        Отмена
                       </button>
                     </Dialog.Close>
                   )}
@@ -657,11 +645,11 @@ export function GrabVideoDialog() {
                       )}
                       {busy
                         ? probe.playlist
-                          ? `Queueing ${queued}/${pickedCount}…`
-                          : "Starting…"
+                          ? `Добавление в очередь ${queued}/${pickedCount}…`
+                          : "Запуск…"
                         : probe.playlist && pickedCount > 1
-                        ? `Download ${pickedCount} Videos`
-                        : "Download"}
+                        ? `Скачать выбранное (${pickedCount})`
+                        : "Скачать"}
                     </button>
                   )}
                 </div>

@@ -7,20 +7,20 @@ export function TopBar() {
   return (
     <header
       data-tauri-drag-region
-      className="flex items-center h-9 bg-surface border-b border-white/[0.06] shrink-0"
+      className="flex items-center h-9 bg-surface border-b border-overlay/[0.06] shrink-0"
     >
       <div data-tauri-drag-region className="flex-1 h-full" />
       <div className="flex items-stretch self-stretch">
-        <WinButton onClick={() => getCurrentWindow().minimize()} label="Minimize">
+        <WinButton onClick={() => getCurrentWindow().minimize()} label="Свернуть">
           <Minus className="w-3.5 h-3.5" />
         </WinButton>
         <WinButton
           onClick={() => getCurrentWindow().toggleMaximize()}
-          label="Maximize"
+          label="Развернуть или восстановить"
         >
           <Square className="w-3 h-3" />
         </WinButton>
-        <WinButton onClick={() => getCurrentWindow().close()} label="Close" danger>
+        <WinButton onClick={() => getCurrentWindow().close()} label="Закрыть" danger>
           <CloseIcon className="w-3.5 h-3.5" />
         </WinButton>
       </div>
@@ -46,8 +46,8 @@ function WinButton({
       className={cn(
         "w-11 flex items-center justify-center text-ink-muted transition-colors",
         danger
-          ? "hover:bg-error-hover hover:text-ink"
-          : "hover:bg-white/[0.06] hover:text-ink"
+          ? "hover:bg-error-hover hover:text-on-error"
+          : "hover:bg-overlay/[0.06] hover:text-ink"
       )}
     >
       {children}

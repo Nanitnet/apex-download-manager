@@ -2,12 +2,14 @@
 // after updates at all. Kept in the backend DB: up to 1.1.0 they lived in
 // the webview's localStorage, which a corrupted WebView2 log could reset on
 // every launch, re-showing the notes each time Apex started.
-import { backend, type UiKey } from "@/services/backend";
+import { backend } from "@/services/backend";
 
-const LEGACY_KEYS: Record<UiKey, string> = {
+const LEGACY_KEYS = {
   lastSeenVersion: "apex.lastSeenVersion",
   showWhatsNew: "apex.showWhatsNew",
 };
+
+type UiKey = keyof typeof LEGACY_KEYS;
 
 function readLegacy(key: UiKey): string | null {
   try {

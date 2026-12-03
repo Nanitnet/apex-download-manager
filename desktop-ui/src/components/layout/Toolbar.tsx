@@ -50,7 +50,7 @@ export function Toolbar() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+      if ((e.ctrlKey || e.metaKey) && e.code === "KeyF") {
         e.preventDefault();
         inputRef.current?.focus();
         inputRef.current?.select();
@@ -68,57 +68,57 @@ export function Toolbar() {
   }, []);
 
   return (
-    <div className="@container/toolbar flex items-center gap-1 px-3 py-1.5 bg-surface border-b border-white/[0.06] shrink-0">
+    <div className="@container/toolbar flex items-center gap-1 px-3 py-1.5 bg-surface border-b border-overlay/[0.06] shrink-0">
       <button
         onClick={() => setAddDialogOpen(true)}
-        title="Add URL"
-        aria-label="Add URL"
+        title="Добавить ссылку"
+        aria-label="Добавить ссылку"
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-accent hover:bg-accent-hover text-on-accent transition-colors whitespace-nowrap"
       >
         <Plus className="w-3.5 h-3.5" />
-        <span className="hidden @6xl/toolbar:inline">Add URL</span>
+        <span className="hidden @6xl/toolbar:inline">Добавить ссылку</span>
       </button>
 
       <button
         onClick={() => setVideoDialogOpen(true)}
-        title="Download video/audio from YouTube and other sites"
-        aria-label="Grab Video"
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white/[0.06] border border-white/[0.08] hover:bg-white/[0.1] text-ink transition-colors ml-1 whitespace-nowrap"
+        title="Скачать видео или аудио с YouTube и других сайтов"
+        aria-label="Скачать видео"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-overlay/[0.06] border border-overlay/[0.08] hover:bg-overlay/[0.1] text-ink transition-colors ml-1 whitespace-nowrap"
       >
         <Clapperboard className="w-3.5 h-3.5" />
-        <span className="hidden @6xl/toolbar:inline">Grab Video</span>
+        <span className="hidden @6xl/toolbar:inline">Скачать видео</span>
       </button>
 
-      <div className="w-px h-4 bg-white/[0.08] mx-1.5" />
+      <div className="w-px h-4 bg-overlay/[0.08] mx-1.5" />
 
       <GhostButton
         icon={Play}
-        label="Resume"
+        label="Возобновить"
         disabled={!hasSelection}
         onClick={() => selected.forEach(resumeDownload)}
       />
       <GhostButton
         icon={Pause}
-        label="Pause"
+        label="Приостановить"
         disabled={!hasSelection}
         onClick={() => selected.forEach(pauseDownload)}
       />
       <GhostButton
         icon={Trash2}
-        label="Delete"
+        label="Удалить"
         danger
         disabled={!hasSelection}
         onClick={() => setDeleteDialogOpen(true)}
       />
 
-      <div className="w-px h-4 bg-white/[0.08] mx-1.5" />
+      <div className="w-px h-4 bg-overlay/[0.08] mx-1.5" />
 
       {anyRunning ? (
-        <GhostButton icon={PauseCircle} label="Pause All" onClick={pauseAll} />
+        <GhostButton icon={PauseCircle} label="Приостановить все" onClick={pauseAll} />
       ) : (
         <GhostButton
           icon={PlayCircle}
-          label="Resume All"
+          label="Возобновить все"
           disabled={!anyResumable}
           onClick={resumeAll}
         />
@@ -126,12 +126,12 @@ export function Toolbar() {
 
       {settings && (
         <>
-          <div className="w-px h-4 bg-white/[0.08] mx-1.5" />
+          <div className="w-px h-4 bg-overlay/[0.08] mx-1.5" />
 
           {/* Queue: how many run at once; the rest wait their turn */}
           <QueueSelect
             icon={ListOrdered}
-            title="How many downloads run at once; the rest wait in the queue"
+            title="Количество одновременных загрузок. Остальные ждут в очереди"
             value={String(settings.maxConcurrent)}
             onChange={(v) =>
               saveSettings({ ...settings, maxConcurrent: Number(v) }).catch((e) =>
@@ -140,14 +140,14 @@ export function Toolbar() {
             }
             options={Array.from({ length: 10 }, (_, i) => ({
               value: String(i + 1),
-              label: i === 0 ? "1 at a time" : `${i + 1} at once`,
+              label: i === 0 ? "По одной" : `Одновременно: ${i + 1}`,
             }))}
           />
 
           {/* Post-queue power action, with a cancellable countdown */}
           <QueueSelect
             icon={Power}
-            title="Run when the last download finishes (30s cancellable countdown)"
+            title="Действие после последней загрузки. Можно отменить в течение 30 секунд"
             active={settings.queueDoneAction !== "none"}
             value={settings.queueDoneAction}
             onChange={(v) =>
@@ -157,10 +157,10 @@ export function Toolbar() {
               }).catch((e) => setLastError(String(e)))
             }
             options={[
-              { value: "none", label: "When done: nothing" },
-              { value: "sleep", label: "When done: sleep" },
-              { value: "hibernate", label: "When done: hibernate" },
-              { value: "shutdown", label: "When done: shut down" },
+              { value: "none", label: "После загрузки: ничего" },
+              { value: "sleep", label: "После загрузки: спящий режим" },
+              { value: "hibernate", label: "После загрузки: гибернация" },
+              { value: "shutdown", label: "После загрузки: выключить компьютер" },
             ]}
           />
         </>
@@ -171,13 +171,13 @@ export function Toolbar() {
       {/* Where Ctrl+K is discovered: a click opens the palette too. */}
       <button
         onClick={() => window.dispatchEvent(new Event("apex:open-palette"))}
-        title="Command palette: run actions, open downloads and settings (Ctrl+K)"
-        aria-label="Open command palette"
-        className="flex items-center gap-1.5 mr-2 px-2 py-1.5 rounded-md text-[11px] text-ink-muted hover:text-ink hover:bg-white/[0.05] transition-colors shrink-0"
+        title="Палитра для поиска команд, загрузок и настроек (Ctrl+K)"
+        aria-label="Открыть палитру команд"
+        className="flex items-center gap-1.5 mr-2 px-2 py-1.5 rounded-md text-[11px] text-ink-muted hover:text-ink hover:bg-overlay/[0.05] transition-colors shrink-0"
       >
         <Command className="w-3.5 h-3.5" />
-        <span className="hidden @6xl/toolbar:inline">Commands</span>
-        <kbd className="text-[10px] text-ink-faint border border-white/[0.08] rounded px-1 font-sans">
+        <span className="hidden @6xl/toolbar:inline">Команды</span>
+        <kbd className="text-[10px] text-ink-faint border border-overlay/[0.08] rounded px-1 font-sans">
           Ctrl K
         </kbd>
       </button>
@@ -185,8 +185,8 @@ export function Toolbar() {
       {/* Search - scoped to this list */}
       <div
         className={cn(
-          "relative flex items-center w-52 rounded-md border bg-white/[0.04] transition-colors",
-          focused ? "border-accent/50" : "border-white/[0.08]"
+          "relative flex items-center w-52 rounded-md border bg-overlay/[0.04] transition-colors",
+          focused ? "border-accent/50" : "border-overlay/[0.08]"
         )}
       >
         <Search className="absolute left-2.5 w-3.5 h-3.5 text-ink-muted" />
@@ -196,20 +196,20 @@ export function Toolbar() {
           onChange={(e) => setSearchQuery(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder="Search downloads"
-          aria-label="Search downloads"
+          placeholder="Поиск загрузок"
+          aria-label="Поиск загрузок"
           className="w-full bg-transparent text-xs text-ink placeholder:text-ink-faint pl-8 pr-12 py-1.5 outline-none"
         />
         {searchQuery ? (
           <button
             onClick={() => setSearchQuery("")}
-            aria-label="Clear search"
+            aria-label="Очистить поиск"
             className="absolute right-2.5 text-ink-muted hover:text-ink transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         ) : (
-          <kbd className="absolute right-2 text-[10px] text-ink-faint border border-white/[0.08] rounded px-1 select-none">
+          <kbd className="absolute right-2 text-[10px] text-ink-faint border border-overlay/[0.08] rounded px-1 select-none">
             Ctrl F
           </kbd>
         )}
@@ -217,8 +217,8 @@ export function Toolbar() {
 
       <span className="text-[11px] text-ink-faint tabular-nums ml-2 shrink-0">
         {hasSelection
-          ? `${selected.length} of ${downloads.length} selected`
-          : `${downloads.length} item${downloads.length !== 1 ? "s" : ""}`}
+          ? `Выбрано ${selected.length} из ${downloads.length}`
+          : `В списке: ${downloads.length}`}
       </span>
     </div>
   );
@@ -243,10 +243,10 @@ function QueueSelect({
     <label
       title={title}
       className={cn(
-        "relative flex items-center gap-1.5 pl-2 @max-6xl/toolbar:pr-2 @max-6xl/toolbar:py-1.5 rounded-md border bg-white/[0.04] cursor-pointer transition-colors",
+        "relative flex items-center gap-1.5 pl-2 @max-6xl/toolbar:pr-2 @max-6xl/toolbar:py-1.5 rounded-md border bg-overlay/[0.04] cursor-pointer transition-colors",
         active
           ? "border-warning/40 text-warning"
-          : "border-white/[0.08] text-ink-muted hover:text-ink"
+          : "border-overlay/[0.08] text-ink-muted hover:text-ink"
       )}
     >
       <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -258,7 +258,7 @@ function QueueSelect({
         onChange={(e) => onChange(e.target.value)}
         aria-label={title}
         className={cn(
-          "bg-transparent text-xs font-medium outline-none cursor-pointer [color-scheme:dark] @6xl/toolbar:py-1.5 @6xl/toolbar:pr-1.5 @max-6xl/toolbar:absolute @max-6xl/toolbar:inset-0 @max-6xl/toolbar:w-full @max-6xl/toolbar:opacity-0",
+          "bg-transparent text-xs font-medium outline-none cursor-pointer @6xl/toolbar:py-1.5 @6xl/toolbar:pr-1.5 @max-6xl/toolbar:absolute @max-6xl/toolbar:inset-0 @max-6xl/toolbar:w-full @max-6xl/toolbar:opacity-0",
           active ? "text-warning" : "text-inherit"
         )}
       >
@@ -297,7 +297,7 @@ function GhostButton({
           ? "opacity-30 cursor-not-allowed text-ink-muted"
           : danger
           ? "text-ink-muted hover:bg-error/10 hover:text-error-soft"
-          : "text-ink-muted hover:bg-white/[0.06] hover:text-ink"
+          : "text-ink-muted hover:bg-overlay/[0.06] hover:text-ink"
       )}
     >
       <Icon className="w-3.5 h-3.5" />

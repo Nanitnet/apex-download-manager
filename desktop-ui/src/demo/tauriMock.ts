@@ -196,6 +196,7 @@ const demoSettings = {
   captureToken: "demo",
   captureAllowedHosts: [],
   showProgressWindow: true,
+  showProgressOnMinimize: true,
   launchAtStartup: false,
   schedulerEnabled: false,
   offpeakStartMin: 23 * 60,
@@ -331,9 +332,10 @@ if (!("__TAURI_INTERNALS__" in window)) {
     list_downloads: () => [...state.values()],
     get_settings: () => demoSettings,
     update_settings: (a) => Object.assign(demoSettings, a?.settings),
-    get_ui_value: (a) => uiValues.get(a?.key) ?? null,
+    get_ui_value: (a) => a?.key === "theme" ? localStorage.getItem("apex.theme") : uiValues.get(a?.key) ?? null,
     set_ui_value: (a) => {
-      if (a?.value == null) uiValues.delete(a?.key);
+      if (a?.key === "theme") localStorage.setItem("apex.theme", a.value);
+      else if (a?.value == null) uiValues.delete(a?.key);
       else uiValues.set(a.key, a.value);
     },
     get_disk_usage: () => ({

@@ -28,7 +28,7 @@ function toDownload(raw: RawDownload): Download {
 }
 
 /** UI flags kept in the backend DB (see get_ui_value in commands.rs). */
-export type UiKey = "lastSeenVersion" | "showWhatsNew";
+export type UiKey = "lastSeenVersion" | "showWhatsNew" | "theme";
 
 export const backend = {
   async listDownloads(): Promise<Download[]> {
@@ -136,6 +136,10 @@ export const backend = {
   getUiValue: (key: UiKey) => invoke<string | null>("get_ui_value", { key }),
   setUiValue: (key: UiKey, value: string | null) =>
     invoke<void>("set_ui_value", { key, value }),
+
+  onThemeChanged(cb: (value: string | null) => void): Promise<UnlistenFn> {
+    return listen<string | null>("theme:changed", (e) => cb(e.payload));
+  },
 
   onDownloadChanged(cb: (d: Download) => void): Promise<UnlistenFn> {
     return listen<RawDownload>("download:changed", (e) => cb(toDownload(e.payload)));

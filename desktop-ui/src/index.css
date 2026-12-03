@@ -2,6 +2,10 @@
 @import "@fontsource/inter/latin-500.css";
 @import "@fontsource/inter/latin-600.css";
 @import "@fontsource/inter/latin-700.css";
+@import "@fontsource/inter/cyrillic-400.css";
+@import "@fontsource/inter/cyrillic-500.css";
+@import "@fontsource/inter/cyrillic-600.css";
+@import "@fontsource/inter/cyrillic-700.css";
 @import "tailwindcss";
 
 /* Semantic palette (Ayu-dark derived). Components must use these tokens -
@@ -11,10 +15,12 @@
   --color-surface: #0d1017; /* sidebar / bars */
   --color-card: #0f131a; /* cards, dialogs */
   --color-raised: #161b24; /* popovers, toasts, menus */
+  --color-overlay: #ffffff; /* translucent borders and control backgrounds */
 
-  --color-accent: #e6b450;
-  --color-accent-hover: #f0c266;
-  --color-on-accent: #0b0e14; /* text on accent-filled controls */
+  --color-accent: #94724d;
+  --color-accent-hover: #aa855c;
+  --color-accent-ink: #c9a580;
+  --color-on-accent: #000000; /* text on accent-filled controls */
 
   --color-info: #39bae6; /* live speed, links */
   --color-success: #7fd962;
@@ -22,12 +28,39 @@
   --color-error: #d95757;
   --color-error-hover: #c24747;
   --color-error-soft: #f07178; /* error text on dark */
+  --color-on-error: #0b0e14;
 
   --color-ink: #e6e1cf; /* primary text */
   --color-ink-mid: #bfbdb6; /* secondary text */
   --color-ink-muted: #8a9199; /* labels, captions (4.5:1+ on bg) */
   --color-ink-faint: #7a828e; /* dimmest text allowed for readable copy */
   --color-ink-dim: #565b66; /* non-text only: idle dots, decorations */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f3f5f8;
+  --color-surface: #edf0f5;
+  --color-card: #ffffff;
+  --color-raised: #ffffff;
+  --color-overlay: #1b2942;
+
+  --color-accent-hover: #a37d54;
+  --color-accent-ink: #755537;
+
+  --color-info: #076f99;
+  --color-success: #32713d;
+  --color-warning: #97460c;
+  --color-error: #b83c46;
+  --color-error-hover: #a52e38;
+  --color-error-soft: #a52e38;
+  --color-on-error: #ffffff;
+
+  --color-ink: #1c2636;
+  --color-ink-mid: #3e4b60;
+  --color-ink-muted: #526078;
+  --color-ink-faint: #5d6a80;
+  --color-ink-dim: #78859b;
 }
 
 @layer base {
@@ -70,11 +103,11 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--color-overlay) 12%, transparent);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--color-overlay) 20%, transparent);
   }
 
   /* Framer-motion honors this via MotionConfig; this covers CSS

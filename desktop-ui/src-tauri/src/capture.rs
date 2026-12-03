@@ -221,13 +221,13 @@ async fn handle_conn(mut stream: TcpStream, app: AppHandle) -> std::io::Result<(
                 dialog_app
                     .dialog()
                     .message(
-                        "A browser extension is asking to connect to Apex Download Manager.\n\n\
-                         Allow it to send downloads to this app?",
+                        "Расширение браузера запрашивает подключение к Apex Download Manager.\n\n\
+                         Разрешить расширению передавать загрузки в Apex?",
                     )
-                    .title("Pair browser extension")
+                    .title("Подключение расширения браузера")
                     .buttons(MessageDialogButtons::OkCancelCustom(
-                        "Allow".to_string(),
-                        "Deny".to_string(),
+                        "Разрешить".to_string(),
+                        "Запретить".to_string(),
                     ))
                     .blocking_show()
             })
@@ -312,7 +312,7 @@ async fn handle_conn(mut stream: TcpStream, app: AppHandle) -> std::io::Result<(
                         let _ = app
                             .notification()
                             .builder()
-                            .title("Already downloading")
+                            .title("Файл уже загружается")
                             .body(&name)
                             .show();
                     }
@@ -363,7 +363,7 @@ async fn handle_conn(mut stream: TcpStream, app: AppHandle) -> std::io::Result<(
                     let _ = app
                         .notification()
                         .builder()
-                        .title("Captured from browser")
+                        .title("Загрузка из браузера")
                         .body(&d.name)
                         .show();
                     let reply = format!(

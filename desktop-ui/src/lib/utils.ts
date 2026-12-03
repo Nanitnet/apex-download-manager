@@ -5,19 +5,29 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const byteUnits = ["Б", "КБ", "МБ", "ГБ", "ТБ", "ПБ"];
+const byteNumber = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+
 export function formatBytes(bytes: number): string {
-  if (bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB", "TB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+  const index = Math.min(byteUnits.length - 1, bytes > 1 ? Math.floor(Math.log2(bytes) / 10) : 0);
+  return `${byteNumber.format(bytes / 1024 ** index)} ${byteUnits[index]}`;
 }
 
 export function formatSpeed(bytesPerSec: number): string {
-  return `${formatBytes(bytesPerSec)}/s`;
+  return `${formatBytes(bytesPerSec)}/с`;
 }
 
 import type { Category, CategoryRule } from "@/types";
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  Video: "Видео",
+  Music: "Музыка",
+  Programs: "Программы",
+  Archives: "Архивы",
+  Documents: "Документы",
+  Images: "Изображения",
+  Other: "Другое",
+};
 
 // Mirrors category_for_type in src-tauri/src/models.rs.
 export function categoryForType(
@@ -49,7 +59,7 @@ export function looksLikeExpiredLink(error: string | null | undefined): boolean 
 
 export function formatETA(seconds: number): string {
   if (seconds <= 0) return "--";
-  if (seconds < 60) return `${seconds}s`;
-  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
-  return `${Math.floor(seconds / 3600)}h ${Math.floor((seconds % 3600) / 60)}m`;
+  if (seconds < 60) return `${seconds} с`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} мин ${seconds % 60} с`;
+  return `${Math.floor(seconds / 3600)} ч ${Math.floor((seconds % 3600) / 60)} мин`;
 }

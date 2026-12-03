@@ -473,7 +473,7 @@ impl DownloadManager {
         // alongside the old one, never overwriting it).
         let warning = match self.duplicate_status(&url, Some(&preview_name)) {
             DupStatus::Done => {
-                "you've already downloaded this file; Download saves a new copy".to_string()
+                "Этот файл уже скачан. При загрузке будет сохранена новая копия.".to_string()
             }
             _ => String::new(),
         };
@@ -648,7 +648,7 @@ impl DownloadManager {
                 "capture",
                 tauri::WebviewUrl::App("index.html".into()),
             )
-            .title("Apex: Approve download")
+            .title("Apex — подтверждение загрузки")
             .inner_size(440.0, 516.0)
             .resizable(false)
             .decorations(false)
@@ -672,6 +672,7 @@ impl DownloadManager {
         }
         {
             let mut list = self.progress_tracked.lock().unwrap();
+            self.progress_from_minimize.store(false, Ordering::SeqCst);
             if !list.contains(&d.id) {
                 list.push(d.id.clone());
             }
@@ -682,12 +683,21 @@ impl DownloadManager {
 
     /// The main window was minimized: show every running download in the
     /// progress window, so they can still be watched. Nothing running,
-    /// nothing shown. An explicit action, so it ignores the capture setting.
+    /// nothing shown. This has its own setting, separate from captures.
     pub fn show_progress_for_active(&self) {
+        if !self.get_settings().show_progress_on_minimize {
+            return;
+        }
         let Ok(all) = self.list() else { return };
         let ids: Vec<String> = all
             .iter()
-            .filter(|d| matches!(d.status, DownloadStatus::Downloading | DownloadStatus::Queued))
+            .filter(|d| matches!(
+                d.status,
+                DownloadStatus::Downloading
+                    | DownloadStatus::Pausing
+                    | DownloadStatus::Merging
+                    | DownloadStatus::Queued
+            ))
             .map(|d| d.id.clone())
             .collect();
         if ids.is_empty() {
@@ -695,13 +705,15 @@ impl DownloadManager {
         }
         {
             let mut list = self.progress_tracked.lock().unwrap();
+            if list.is_empty() {
+                self.progress_from_minimize.store(true, Ordering::SeqCst);
+            }
             for id in &ids {
                 if !list.contains(id) {
                     list.push(id.clone());
                 }
             }
         }
-        self.progress_from_minimize.store(true, Ordering::SeqCst);
         self.ensure_progress_window();
         for id in ids {
             let _ = self.app.emit("progress:track", id);
@@ -725,6 +737,7 @@ impl DownloadManager {
     /// The window was closed (by the user or after everything finished):
     /// forget its rows so the next capture starts a fresh list.
     pub fn dismiss_progress(&self) {
+        self.progress_from_minimize.store(false, Ordering::SeqCst);
         self.progress_tracked.lock().unwrap().clear();
         if let Some(win) = self.app.get_webview_window("progress") {
             let _ = win.hide();
@@ -796,7 +809,7 @@ impl DownloadManager {
                 "progress",
                 tauri::WebviewUrl::App("index.html".into()),
             )
-            .title("Apex: Download progress")
+            .title("Apex — ход загрузки")
             .inner_size(W, H)
             .resizable(false)
             .decorations(false)
@@ -1343,7 +1356,7 @@ async fn run_download(ctx: TaskCtx, mgr: DownloadManager, mut d: Download) {
                         .app
                         .notification()
                         .builder()
-                        .title("Download complete")
+                        .title("Загрузка завершена")
                         .body(&d.name);
                     if sound {
                         toast = toast.sound(COMPLETE_SOUND);
@@ -1451,8 +1464,8 @@ fn notify_restart(ctx: &TaskCtx, name: &str, reason: &str) {
         .app
         .notification()
         .builder()
-        .title("Download started over")
-        .body(format!("{name}: {reason}, so Apex is downloading it again."))
+        .title("Загрузка начата заново")
+        .body(format!("{name}\nПричина: {reason}"))
         .show();
 }
 

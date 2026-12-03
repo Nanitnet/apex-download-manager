@@ -2,15 +2,15 @@ import { motion } from "framer-motion";
 import { DownloadsTable } from "@/components/downloads/DownloadsTable";
 import { DetailsPanel } from "@/components/downloads/DetailsPanel";
 import { useDownloadsStore } from "@/stores/downloadsStore";
-import { cn } from "@/lib/utils";
+import { CATEGORY_LABELS, cn } from "@/lib/utils";
 import type { Category } from "@/types";
 
 const STATUS_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "active", label: "Active" },
-  { id: "scheduled", label: "Scheduled" },
-  { id: "completed", label: "Completed" },
-  { id: "failed", label: "Failed" },
+  { id: "all", label: "Все" },
+  { id: "active", label: "Активные" },
+  { id: "scheduled", label: "Запланированные" },
+  { id: "completed", label: "Завершённые" },
+  { id: "failed", label: "С ошибками" },
 ] as const;
 
 const CATEGORIES: ("all" | Category)[] = [
@@ -37,8 +37,8 @@ export function DownloadsPage() {
       <div className="flex items-center gap-3 px-4 py-3">
         <div
           role="group"
-          aria-label="Filter by status"
-          className="flex items-center p-0.5 rounded-lg bg-white/[0.03] border border-white/[0.06]"
+          aria-label="Фильтр по статусу"
+          className="flex items-center p-0.5 rounded-lg bg-overlay/[0.03] border border-overlay/[0.06]"
         >
           {STATUS_FILTERS.map((f) => (
             <Chip
@@ -51,26 +51,26 @@ export function DownloadsPage() {
         </div>
         <div className="flex-1" />
         <label className="flex items-center gap-2 text-[11px] text-ink-muted">
-          Type
+          Тип
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as "all" | Category)}
             className={cn(
-              "rounded-lg border px-2.5 py-1.5 text-[11px] font-medium outline-none transition-colors [color-scheme:dark] focus:border-accent/50",
+              "rounded-lg border px-2.5 py-1.5 text-[11px] font-medium outline-none transition-colors focus:border-accent/50",
               categoryFilter === "all"
-                ? "bg-white/[0.03] border-white/[0.06] text-ink-mid"
-                : "bg-accent/[0.12] border-accent/30 text-accent"
+                ? "bg-overlay/[0.03] border-overlay/[0.06] text-ink-mid"
+                : "bg-accent/[0.12] border-accent/30 text-accent-ink"
             )}
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c} className="bg-raised text-ink">
-                {c === "all" ? "Any type" : c}
+                {c === "all" ? "Все типы" : CATEGORY_LABELS[c]}
               </option>
             ))}
           </select>
         </label>
       </div>
-      <div className="flex-1 overflow-hidden mx-4 mb-4 rounded-[10px] bg-card border border-white/[0.06] flex">
+      <div className="flex-1 overflow-hidden mx-4 mb-4 rounded-[10px] bg-card border border-overlay/[0.06] flex">
         <DownloadsTable />
         <DetailsPanel />
       </div>
@@ -100,7 +100,7 @@ function Chip({
       {active && (
         <motion.span
           layoutId="status-filter-active"
-          className="absolute inset-0 rounded-md bg-white/[0.08] border border-white/[0.08]"
+          className="absolute inset-0 rounded-md bg-overlay/[0.08] border border-overlay/[0.08]"
           transition={{ type: "spring", bounce: 0, duration: 0.3 }}
         />
       )}

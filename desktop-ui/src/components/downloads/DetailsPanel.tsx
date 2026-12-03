@@ -49,10 +49,10 @@ export function DetailsPanel() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 16 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
-          className="w-80 shrink-0 border-l border-white/[0.06] bg-surface flex flex-col overflow-hidden"
+          className="w-80 shrink-0 border-l border-overlay/[0.06] bg-surface flex flex-col overflow-hidden"
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] shrink-0">
-            <h2 className="text-sm font-semibold text-ink">Properties</h2>
+          <div className="flex items-center justify-between px-4 py-3 border-b border-overlay/[0.06] shrink-0">
+            <h2 className="text-sm font-semibold text-ink">Свойства</h2>
             <button
               onClick={() => setDetailsId(null)}
               className="text-ink-muted hover:text-ink transition-colors"
@@ -74,10 +74,10 @@ export function DetailsPanel() {
                 looksLikeExpiredLink(download.error) && (
                 <button
                   onClick={() => refreshExpired(download.id, download.status)}
-                  className="mt-2 text-[11px] px-2 py-1 rounded-md bg-accent/15 text-accent hover:bg-accent/25 transition-colors flex items-center gap-1.5"
+                  className="mt-2 text-[11px] px-2 py-1 rounded-md bg-accent/15 text-accent-ink hover:bg-accent/25 transition-colors flex items-center gap-1.5"
                 >
                   <Link2 className="w-3 h-3" />
-                  Link expired? Paste a new address
+                  Срок действия ссылки истёк? Вставьте новую
                 </button>
               )}
             </div>
@@ -85,15 +85,15 @@ export function DetailsPanel() {
             {/* The engine at work, near the top where it's seen: the whole
                 file as one track, then each connection's own range. */}
             {segments.length > 1 && (
-              <section className="rounded-lg bg-white/[0.02] border border-white/[0.05] p-3">
+              <section className="rounded-lg bg-overlay/[0.02] border border-overlay/[0.05] p-3">
                 <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-[11px] font-medium text-ink">Connections</span>
+                  <span className="text-[11px] font-medium text-ink">Соединения</span>
                   <span className="text-[10px] text-ink-faint tabular-nums">
                     {
                       segments.filter((s) => s.downloaded < s.end - s.start + 1)
                         .length
                     }{" "}
-                    of {segments.length} still working
+                    из {segments.length} активны
                   </span>
                 </div>
                 <SegmentMap segments={segments} className="h-3 mb-3" />
@@ -110,30 +110,29 @@ export function DetailsPanel() {
                   </span>
                 </div>
                 <p className="text-[10px] text-ink-faint mt-1.5 leading-relaxed">
-                  When a connection finishes, it takes over half of the largest
-                  piece still left, so the end of the file doesn't crawl.
+                  Освободившееся соединение берёт половину самой большой оставшейся части, ускоряя завершение загрузки.
                 </p>
               </section>
             )}
 
-            <Row label="Size">
-              {download.sizeBytes > 0 ? formatBytes(download.sizeBytes) : "Unknown"}
+            <Row label="Размер">
+              {download.sizeBytes > 0 ? formatBytes(download.sizeBytes) : "Неизвестен"}
             </Row>
-            <Row label="Downloaded">
+            <Row label="Загружено">
               {formatBytes(download.downloadedBytes)}
               {download.sizeBytes > 0 && ` (${Math.round(download.progress)}%)`}
             </Row>
             {download.status === "downloading" && (
               <>
-                <Row label="Speed">{formatSpeed(download.speedBytesPerSec)}</Row>
-                <Row label="ETA">{formatETA(download.etaSeconds)}</Row>
+                <Row label="Скорость">{formatSpeed(download.speedBytesPerSec)}</Row>
+                <Row label="Осталось">{formatETA(download.etaSeconds)}</Row>
               </>
             )}
-            <Row label="Connections">
-              {download.segments} {download.supportsRanges ? "(resumable)" : "(no resume support)"}
+            <Row label="Соединения">
+              {download.segments} {download.supportsRanges ? "(можно возобновить)" : "(без возобновления)"}
             </Row>
             <SpeedLimitRow id={download.id} limit={download.speedLimitKbps} />
-            <Row label="Added">{download.createdAt.toLocaleString()}</Row>
+            <Row label="Добавлено">{download.createdAt.toLocaleString("ru-RU")}</Row>
 
             <UrlBlock
               id={download.id}
@@ -144,11 +143,11 @@ export function DetailsPanel() {
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] text-ink-muted">Folder</span>
+                <span className="text-[11px] text-ink-muted">Папка</span>
                 <button
                   onClick={() => showInFolder(download.id)}
                   className="text-ink-muted hover:text-ink transition-colors"
-                  title="Show in folder"
+                  title="Показать в папке"
                 >
                   <FolderOpen className="w-3 h-3" />
                 </button>
@@ -242,7 +241,7 @@ function UrlBlock({
             <button
               onClick={() => setEditing(true)}
               className="text-ink-muted hover:text-ink transition-colors"
-              title="Replace the address (for expired links)"
+              title="Заменить ссылку с истёкшим сроком действия"
             >
               <Link2 className="w-3 h-3" />
             </button>
@@ -250,7 +249,7 @@ function UrlBlock({
           <button
             onClick={onCopy}
             className="text-ink-muted hover:text-ink transition-colors"
-            title="Copy URL"
+            title="Копировать ссылку"
           >
             <Copy className="w-3 h-3" />
           </button>
@@ -277,11 +276,10 @@ function UrlBlock({
                 setError(null);
               }
             }}
-            className="w-full bg-white/[0.04] border border-white/[0.08] rounded-md text-[11px] text-ink font-mono break-all px-2 py-1.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
+            className="w-full bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-[11px] text-ink font-mono break-all px-2 py-1.5 outline-none focus:border-accent/50 transition-colors resize-none leading-relaxed"
           />
           <p className="text-[10px] text-ink-faint mt-1 leading-relaxed">
-            Downloading continues from what is already on disk. If the new
-            address serves a different file, it starts over.
+            Загрузка продолжится с сохранённого места. Если по новой ссылке доступен другой файл, он начнёт загружаться с нуля.
           </p>
           {error && (
             <p className="text-[11px] text-error-soft mt-1 break-all">{error}</p>
@@ -290,9 +288,9 @@ function UrlBlock({
             <button
               onClick={submit}
               disabled={busy || !value.trim() || value.trim() === url}
-              className="text-[11px] px-2 py-1 rounded-md bg-accent/15 text-accent hover:bg-accent/25 disabled:opacity-40 disabled:hover:bg-accent/15 transition-colors"
+              className="text-[11px] px-2 py-1 rounded-md bg-accent/15 text-accent-ink hover:bg-accent/25 disabled:opacity-40 disabled:hover:bg-accent/15 transition-colors"
             >
-              {busy ? "Updating…" : "Update and resume"}
+              {busy ? "Обновление…" : "Обновить и продолжить"}
             </button>
             <button
               onClick={() => {
@@ -302,7 +300,7 @@ function UrlBlock({
               }}
               className="text-[11px] px-2 py-1 rounded-md text-ink-muted hover:text-ink transition-colors"
             >
-              Cancel
+              Отмена
             </button>
           </div>
         </>
@@ -315,7 +313,7 @@ function UrlBlock({
       {url.startsWith("http://") && !editing && (
         <p className="flex items-center gap-1 mt-1 text-[11px] text-warning">
           <ShieldAlert className="w-3 h-3 shrink-0" />
-          Not encrypted: this download uses plain HTTP
+          Загрузка идёт по HTTP без шифрования
         </p>
       )}
     </div>
@@ -339,17 +337,17 @@ function SpeedLimitRow({ id, limit }: { id: string; limit: number }) {
 
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <span className="text-[11px] text-ink-muted shrink-0">Speed limit</span>
+      <span className="text-[11px] text-ink-muted shrink-0">Ограничение скорости</span>
       <span className="flex items-center gap-1.5">
         <input
           value={value}
           onChange={(e) => setValue(e.target.value.replace(/[^0-9]/g, ""))}
           onBlur={apply}
           onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-          placeholder="unlimited"
-          className="w-20 bg-white/[0.04] border border-white/[0.08] rounded-md text-xs text-ink text-right px-2 py-1 outline-none focus:border-accent/50 transition-colors tabular-nums placeholder:text-ink-faint"
+          placeholder="без ограничений"
+          className="w-20 bg-overlay/[0.04] border border-overlay/[0.08] rounded-md text-xs text-ink text-right px-2 py-1 outline-none focus:border-accent/50 transition-colors tabular-nums placeholder:text-ink-faint"
         />
-        <span className="text-[10px] text-ink-muted">KB/s</span>
+        <span className="text-[10px] text-ink-muted">КБ/с</span>
       </span>
     </div>
   );

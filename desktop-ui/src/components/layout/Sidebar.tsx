@@ -29,9 +29,9 @@ interface NavEntry {
 }
 
 const navItems: NavEntry[] = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "downloads", label: "Downloads", icon: Download },
-  { id: "settings", label: "Settings", icon: Settings },
+  { id: "dashboard", label: "Обзор", icon: LayoutDashboard },
+  { id: "downloads", label: "Загрузки", icon: Download },
+  { id: "settings", label: "Настройки", icon: Settings },
 ];
 
 export function Sidebar() {
@@ -44,7 +44,7 @@ export function Sidebar() {
         <LogoBadge className="w-7 h-7" />
         <div>
           <p className="text-sm font-bold text-ink leading-none">Apex</p>
-          <p className="text-[10px] text-ink-muted leading-none mt-0.5">Download Manager</p>
+          <p className="text-[10px] text-ink-muted leading-none mt-0.5">Менеджер загрузок</p>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export function Sidebar() {
                   "relative flex items-center gap-3 px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-left w-full",
                   active
                     ? "text-ink"
-                    : "text-ink-muted hover:text-ink hover:bg-white/[0.04]"
+                    : "text-ink-muted hover:text-ink hover:bg-overlay/[0.04]"
                 )}
               >
                 {/* Settings expands instead of taking the pill: its pages
@@ -70,7 +70,7 @@ export function Sidebar() {
                 {active && item.id !== "settings" && (
                   <motion.div
                     layoutId="sidebar-active"
-                    className="absolute inset-0 rounded-md bg-white/[0.06]"
+                    className="absolute inset-0 rounded-md bg-overlay/[0.06]"
                     transition={SPRING}
                   />
                 )}
@@ -131,7 +131,7 @@ function SettingsSubnav() {
       className="overflow-hidden"
     >
       <div className="pl-3 pr-0.5 pt-2 pb-1">
-        <label className="flex items-center gap-2 mb-1 px-2.5 py-1.5 rounded-md bg-black/25 border border-white/[0.06] focus-within:border-white/[0.14] transition-colors">
+        <label className="flex items-center gap-2 mb-1 px-2.5 py-1.5 rounded-md bg-black/25 border border-overlay/[0.06] focus-within:border-overlay/[0.14] transition-colors">
           <Search className="w-3.5 h-3.5 text-ink-muted shrink-0" />
           <input
             ref={searchRef}
@@ -143,8 +143,8 @@ function SettingsSubnav() {
                 e.currentTarget.blur();
               }
             }}
-            placeholder="Search settings"
-            aria-label="Search settings"
+            placeholder="Поиск настроек"
+            aria-label="Поиск настроек"
             spellCheck={false}
             className="flex-1 min-w-0 bg-transparent text-[13px] text-ink placeholder:text-ink-muted outline-none"
           />
@@ -152,12 +152,12 @@ function SettingsSubnav() {
             <button
               onClick={() => setQuery("")}
               className="text-ink-muted hover:text-ink"
-              title="Clear search"
+              title="Очистить поиск"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <kbd className="px-1.5 rounded border border-white/[0.1] text-[10px] text-ink-faint font-sans">
+            <kbd className="px-1.5 rounded border border-overlay/[0.1] text-[10px] text-ink-faint font-sans">
               /
             </kbd>
           )}
@@ -179,17 +179,17 @@ function SettingsSubnav() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative w-full flex items-center gap-2.5 px-2.5 py-[5px] rounded-md text-[13px] text-left transition-colors",
-                    active ? "text-ink" : "text-ink-muted hover:text-ink hover:bg-white/[0.03]"
+                    active ? "text-ink" : "text-ink-muted hover:text-ink hover:bg-overlay/[0.03]"
                   )}
                 >
                   {active && (
                     <motion.div
                       layoutId="settings-sub-active"
-                      className="absolute inset-0 rounded-md bg-white/[0.07] border border-white/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.04)]"
+                      className="absolute inset-0 rounded-md bg-overlay/[0.07] border border-overlay/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.04)]"
                       transition={SPRING}
                     />
                   )}
-                  <Icon className={cn("w-3.5 h-3.5 relative z-10", active && "text-accent")} />
+                  <Icon className={cn("w-3.5 h-3.5 relative z-10", active && "text-accent-ink")} />
                   <span className="relative z-10">{t.label}</span>
                 </button>
               );
@@ -208,14 +208,14 @@ function DiskUsageWidget() {
   const pct = Math.round((diskUsage.usedBytes / diskUsage.totalBytes) * 100);
 
   return (
-    <div className="mx-2 p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+    <div className="mx-2 p-3 rounded-lg bg-overlay/[0.03] border border-overlay/[0.06]">
       <div className="flex items-center gap-2 mb-2">
         <HardDrive className="w-3.5 h-3.5 text-ink-muted" />
         <span className="text-xs text-ink-muted font-medium">
-          Disk {diskUsage.label}
+          Диск {diskUsage.label}
         </span>
       </div>
-      <div className="h-1.5 bg-white/[0.08] rounded-full overflow-hidden mb-1.5">
+      <div className="h-1.5 bg-overlay/[0.08] rounded-full overflow-hidden mb-1.5">
         <motion.div
           className="h-full bg-accent rounded-full"
           initial={{ width: 0 }}
@@ -225,7 +225,7 @@ function DiskUsageWidget() {
       </div>
       <div className="flex justify-between">
         <span className="text-[10px] text-ink-muted">
-          {formatBytes(diskUsage.usedBytes)} used
+          {formatBytes(diskUsage.usedBytes)} занято
         </span>
         <span className="text-[10px] text-ink-muted">{pct}%</span>
       </div>

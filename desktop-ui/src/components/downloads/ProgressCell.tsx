@@ -25,7 +25,7 @@ export function ProgressCell({ progress, status, segments }: Props) {
   return (
     <div className="min-w-[120px]">
       <div className="flex items-center gap-2">
-        <div className="flex-1 h-1.5 bg-white/[0.07] rounded-full overflow-hidden">
+        <div className="flex-1 h-1.5 bg-overlay/[0.07] rounded-full overflow-hidden">
           <motion.div
             className={cn("h-full rounded-full", color)}
             // Mount at the real value: rows remount when they scroll back

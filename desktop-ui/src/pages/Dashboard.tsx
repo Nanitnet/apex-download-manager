@@ -21,24 +21,24 @@ export function DashboardPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.15 }}
-            className="rounded-[10px] bg-card border border-white/[0.06] overflow-hidden"
+            className="rounded-[10px] bg-card border border-overlay/[0.06] overflow-hidden"
           >
-            <div className="px-5 py-3 border-b border-white/[0.06]">
-              <h2 className="text-sm font-semibold text-ink">Recent Downloads</h2>
+            <div className="px-5 py-3 border-b border-overlay/[0.06]">
+              <h2 className="text-sm font-semibold text-ink">Недавние загрузки</h2>
             </div>
             {recent.length === 0 ? (
               <div className="py-8 flex flex-col items-center gap-3">
                 <LogoMark className="w-20 text-ink opacity-30 select-none" />
                 <p className="text-xs text-ink-faint text-center">
-                  No downloads yet
+                  Загрузок пока нет
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-white/[0.04]">
+              <div className="divide-y divide-overlay/[0.04]">
                 {recent.map((d) => (
                   <div
                     key={d.id}
-                    className="flex items-center gap-4 px-5 py-2.5 hover:bg-white/[0.02] transition-colors"
+                    className="flex items-center gap-4 px-5 py-2.5 hover:bg-overlay/[0.02] transition-colors"
                   >
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-ink font-medium truncate">{d.name}</p>

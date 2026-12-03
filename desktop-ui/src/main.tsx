@@ -6,6 +6,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import App from "./App";
 import { CapturePopup } from "./components/dialogs/CapturePopup";
 import { ProgressPopup } from "./components/dialogs/ProgressPopup";
+import { initializeTheme } from "./stores/themeStore";
 import "./index.css";
 
 // The same bundle serves three windows: the full app ("main"), the small
@@ -23,7 +24,7 @@ if ("__TAURI_INTERNALS__" in window) {
   });
 }
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+void initializeTheme().then(() => ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     {/* reducedMotion="user" disables framer animations when the OS asks;
         index.css handles the plain-CSS transitions the same way. */}
@@ -37,4 +38,4 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
       )}
     </MotionConfig>
   </React.StrictMode>,
-);
+));
